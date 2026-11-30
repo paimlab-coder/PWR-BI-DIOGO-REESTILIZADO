@@ -676,19 +676,36 @@ Total de leads no território: 8"><span class="pos">29</span><span class="nm">Re
         <button type="button" class="px-xlsx cac-sum" id="cac-sum">📘 SUMÁRIO – ENTENDA CADA CAMPO</button>
         <div id="cac-modal" class="cac-modal" hidden role="dialog" aria-modal="true" aria-label="Sumário da calculadora de CAC"><div class="cac-mb"><button type="button" class="px-btn" id="cac-x">Fechar ✕</button><h2>Sumário – entenda cada campo</h2><div id="cac-list"></div></div></div>
         <div class="px-anobar-w px-card"><div class="px-anobar" data-draw="cac-ano" data-source="lanos"></div></div>
-        <p class="px-lead">Amarra o <b>funil de leads</b> (com os filtros de ano, mês, origem e representante) às <b>OPs</b> e ao <b>custo da operação comercial</b>. Preencha os custos mensais; os volumes vêm do painel.</p>
-        <div class="px-card"><h2>Custos da operação (R$ por mês)</h2>
+        <p class="px-lead">Amarra o <b>funil de leads</b> (com os filtros de ano, mês, origem e representante) às <b>OPs</b> e ao <b>custo da operação comercial</b>. Preencha os custos mensais em <b>“Ver detalhe”</b> (abaixo dos indicadores); os volumes vêm do painel.</p>
+        <div id="cac-custos-holder" hidden><div class="px-card" id="cac-custos-card"><h2>Custos da operação (R$ por mês)</h2>
           <p class="note">Informe o salário base e um único % de encargos + benefícios (evita dupla contagem). “% p/ aquisição” = parcela do recurso dedicada a prospecção/venda de novos clientes.</p>
           <div class="cac-grid"><div class="cac-b"><h3>BDR</h3><label class="cac-f"><span>Quantidade de BDRs <i class="cac-u">[qtd]</i> <b class="cac-q" tabindex="0" role="button" title="Número de profissionais responsáveis pela prospecção.">?</b></span><input type="number" min="0" step="any" id="c-bq" value="" inputmode="decimal" placeholder="Ex.: 2"><small>Número de profissionais responsáveis pela prospecção. <em>Ex.: 2</em></small></label><label class="cac-f"><span>Salário base <i class="cac-u">[R$/mês]</i> <b class="cac-q" tabindex="0" role="button" title="Remuneração mensal bruta de cada profissional.">?</b></span><input type="number" min="0" step="any" id="c-bs" value="" inputmode="decimal" placeholder="Ex.: 4.500"><small>Remuneração mensal bruta de cada profissional. <em>Ex.: 4.500</em></small></label><label class="cac-f"><span>Encargos + benefícios (%) <i class="cac-u">[%]</i> <b class="cac-q" tabindex="0" role="button" title="Percentual adicional sobre o salário para chegar ao custo total do funcionário.">?</b></span><input type="number" min="0" step="any" id="c-be" value="" inputmode="decimal" placeholder="Ex.: 70 = 70% sobre o salário"><small>Percentual adicional sobre o salário para chegar ao custo total do funcionário. <em>Ex.: 70 = 70% sobre o salário</em></small></label><label class="cac-f"><span>% para aquisição (%) <i class="cac-u">[%]</i> <b class="cac-q" tabindex="0" role="button" title="Parcela do tempo e do custo do profissional dedicada à conquista de novos clientes.">?</b></span><input type="number" min="0" step="any" id="c-ba" value="" inputmode="decimal" placeholder="Ex.: 100 = dedicação integral"><small>Parcela do tempo e do custo do profissional dedicada à conquista de novos clientes. <em>Ex.: 100 = dedicação integral</em></small></label></div><div class="cac-b"><h3>SDR</h3><label class="cac-f"><span>Quantidade de SDRs <i class="cac-u">[qtd]</i> <b class="cac-q" tabindex="0" role="button" title="Número de profissionais responsáveis pelo primeiro contato, abordagem e qualificação.">?</b></span><input type="number" min="0" step="any" id="c-sq" value="" inputmode="decimal" placeholder="Ex.: 2"><small>Número de profissionais responsáveis pelo primeiro contato, abordagem e qualificação. <em>Ex.: 2</em></small></label><label class="cac-f"><span>Salário base <i class="cac-u">[R$/mês]</i> <b class="cac-q" tabindex="0" role="button" title="Remuneração mensal bruta por profissional.">?</b></span><input type="number" min="0" step="any" id="c-ss" value="" inputmode="decimal" placeholder="Ex.: 4.000"><small>Remuneração mensal bruta por profissional. <em>Ex.: 4.000</em></small></label><label class="cac-f"><span>Encargos + benefícios (%) <i class="cac-u">[%]</i> <b class="cac-q" tabindex="0" role="button" title="Percentual adicional sobre a remuneração.">?</b></span><input type="number" min="0" step="any" id="c-se" value="" inputmode="decimal" placeholder="Ex.: 70"><small>Percentual adicional sobre a remuneração. <em>Ex.: 70</em></small></label><label class="cac-f"><span>% para aquisição (%) <i class="cac-u">[%]</i> <b class="cac-q" tabindex="0" role="button" title="Parcela do trabalho dedicada à aquisição de novos clientes.">?</b></span><input type="number" min="0" step="any" id="c-sa" value="" inputmode="decimal" placeholder="Ex.: 100"><small>Parcela do trabalho dedicada à aquisição de novos clientes. <em>Ex.: 100</em></small></label></div><div class="cac-b"><h3>Representantes</h3><label class="cac-f"><span>Custo mensal total <i class="cac-u">[R$/mês]</i> <b class="cac-q" tabindex="0" role="button" title="Despesas mensais com os representantes, incluindo remuneração, comissões e demais custos considerados.">?</b></span><input type="number" min="0" step="any" id="c-rc" value="" inputmode="decimal" placeholder="Ex.: 60.000"><small>Despesas mensais com os representantes, incluindo remuneração, comissões e demais custos considerados. <em>Ex.: 60.000</em></small></label><label class="cac-f"><span>% para aquisição (%) <i class="cac-u">[%]</i> <b class="cac-q" tabindex="0" role="button" title="Parcela do custo dedicada à prospecção e conquista de novos clientes.">?</b></span><input type="number" min="0" step="any" id="c-ra" value="" inputmode="decimal" placeholder="Ex.: 30"><small>Parcela do custo dedicada à prospecção e conquista de novos clientes. <em>Ex.: 30</em></small></label></div><div class="cac-b"><h3>Gestão comercial</h3><label class="cac-f"><span>Custo mensal total <i class="cac-u">[R$/mês]</i> <b class="cac-q" tabindex="0" role="button" title="Custo da estrutura de liderança e gestão comercial.">?</b></span><input type="number" min="0" step="any" id="c-gc" value="" inputmode="decimal" placeholder="Ex.: 25.000"><small>Custo da estrutura de liderança e gestão comercial. <em>Ex.: 25.000</em></small></label><label class="cac-f"><span>% para aquisição (%) <i class="cac-u">[%]</i> <b class="cac-q" tabindex="0" role="button" title="Parcela do custo da gestão relacionada à aquisição de novos clientes.">?</b></span><input type="number" min="0" step="any" id="c-ga" value="" inputmode="decimal" placeholder="Ex.: 30"><small>Parcela do custo da gestão relacionada à aquisição de novos clientes. <em>Ex.: 30</em></small></label></div><div class="cac-b"><h3>Tecnologia e marketing</h3><label class="cac-f"><span>CRM, bases, APIs e ferramentas <i class="cac-u">[R$/mês]</i> <b class="cac-q" tabindex="0" role="button" title="Despesas mensais com sistemas, bases de dados, automações, ferramentas de prospecção e marketing.">?</b></span><input type="number" min="0" step="any" id="c-tc" value="" inputmode="decimal" placeholder="Ex.: 8.000"><small>Despesas mensais com sistemas, bases de dados, automações, ferramentas de prospecção e marketing. <em>Ex.: 8.000</em></small></label><label class="cac-f"><span>% para aquisição (%) <i class="cac-u">[%]</i> <b class="cac-q" tabindex="0" role="button" title="Parcela desses investimentos utilizada para gerar novos clientes.">?</b></span><input type="number" min="0" step="any" id="c-ta" value="" inputmode="decimal" placeholder="Ex.: 100"><small>Parcela desses investimentos utilizada para gerar novos clientes. <em>Ex.: 100</em></small></label></div><div class="cac-b"><h3>Período e ajustes</h3><label class="cac-f"><span>Meses <i class="cac-u">[meses]</i> <b class="cac-q" tabindex="0" role="button" title="Quantidade de meses considerados. Vazio = período identificado na base de dados (respeitando ano/mês filtrados).">?</b></span><input type="number" min="0" step="any" id="c-m" value="" inputmode="decimal"><small>Quantidade de meses considerados. Vazio = período identificado na base de dados (respeitando ano/mês filtrados). <em>Ex.: 12</em></small></label><label class="cac-f"><span>Margem de contribuição (%) <i class="cac-u">[%]</i> <b class="cac-q" tabindex="0" role="button" title="Percentual da receita que sobra após custos e despesas variáveis; estima o retorno da aquisição.">?</b></span><input type="number" min="0" step="any" id="c-mg" value="" inputmode="decimal" placeholder="Ex.: 25"><small>Percentual da receita que sobra após custos e despesas variáveis; estima o retorno da aquisição. <em>Ex.: 25</em></small></label><label class="cac-f"><span>Clientes novos <i class="cac-u">[qtd]</i> <b class="cac-q" tabindex="0" role="button" title="Clientes conquistados no período. Vazio = OPs com status Fechado Ganho.">?</b></span><input type="number" min="0" step="any" id="c-cl" value="" inputmode="decimal" placeholder="Ex.: 12"><small>Clientes conquistados no período. Vazio = OPs com status Fechado Ganho. <em>Ex.: 12</em></small></label><label class="cac-f"><span>OPs encaminhadas ao representante <i class="cac-u">[qtd]</i> <b class="cac-q" tabindex="0" role="button" title="Oportunidades enviadas para análise e atendimento dos representantes.">?</b></span><input type="number" min="0" step="any" id="c-enc" value="" inputmode="decimal" placeholder="Ex.: 80"><small>Oportunidades enviadas para análise e atendimento dos representantes. <em>Ex.: 80</em></small></label><label class="cac-f"><span>OPs aceitas pelo representante <i class="cac-u">[qtd]</i> <b class="cac-q" tabindex="0" role="button" title="Oportunidades efetivamente aceitas para atendimento pelos representantes.">?</b></span><input type="number" min="0" step="any" id="c-ace" value="" inputmode="decimal" placeholder="Ex.: 60"><small>Oportunidades efetivamente aceitas para atendimento pelos representantes. <em>Ex.: 60</em></small></label></div></div>
           <button type="button" class="px-xlsx" id="cac-csv">⬇ Exportar CSV</button>
-        </div>
+        </div></div>
         <div id="cac-out" data-draw="cac-out" data-source="lsel"></div>
         <div class="px-card px-fcard" id="cacr-filtros-card" style="position:static;margin-top:18px">
           <h2>CAC de fato — pelas OPs convertidas (Fechado ganho)</h2>
-          <p class="note">Usa as OPs da aba “Detalhe de OPs”. <b>CAC de fato</b> = investimento do período (custos informados acima × meses) atribuído à seleção ÷ nº de OPs em <b>Fechado ganho</b>. Os filtros abaixo são próprios desta seção e não alteram as outras abas.</p>
+          <p class="note">Usa as OPs da aba “Detalhe de OPs”. <b>CAC de fato</b> = (investimento do período, com os custos de “Ver detalhe” × meses, atribuído à seleção <b>+ DVEs, se marcadas</b>) ÷ nº de OPs em <b>Fechado ganho</b>. <b>Ano e mês vêm do filtro do topo da aba</b> (“Ano de criação / Mês de criação”); os demais filtros abaixo são próprios desta seção e não alteram as outras abas.</p>
           <div class="px-fbar" data-draw="cacr-filtros"></div>
           <div class="px-chips" data-draw="cacr-ativos"></div>
-          <div><button type="button" class="px-xlsx" id="cacr-csv">⬇ Exportar CSV (por origem)</button></div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;border-top:1px solid var(--px-line);padding-top:12px">
+            <button type="button" class="px-xlsx" id="k-dve-btn" aria-pressed="true">☑ Considerar DVEs (despesas variáveis) no CAC</button>
+            <div class="px-ms"><span class="px-ms-lab">DVE (% sobre o valor ganho)</span><input type="number" min="0" step="any" id="k-dve-pct" class="px-ms-btn" style="cursor:text;padding:7px 10px;width:150px" placeholder="Ex.: 3 (comissão, frete...)" title="Percentual do valor ganho que vira despesa variável (comissões, impostos sobre venda, frete etc.)."></div>
+            <div class="px-ms"><span class="px-ms-lab">DVE (R$ por OP ganha)</span><input type="number" min="0" step="any" id="k-dve-op" class="px-ms-btn" style="cursor:text;padding:7px 10px;width:150px" placeholder="Ex.: 500" title="Despesa variável fixa por OP ganha (R$)."></div>
+            <button type="button" class="px-xlsx" id="cacr-csv">⬇ Exportar CSV (por origem)</button>
+          </div>
+          <div id="cacr-ajuda" style="border-top:1px solid var(--px-line);margin-top:12px;padding-top:12px;font-size:.85rem;line-height:1.5">
+            <b>O que preencher e como entra na conta</b>
+            <ul style="margin:6px 0 0 18px;padding:0">
+              <li><b>Considerar DVEs</b> (botão): marcado, as despesas variáveis abaixo somam ao custo; desmarcado, são ignoradas e o CAC fica só com o investimento (salários e custos de “Ver detalhe”).</li>
+              <li><b>DVE (% sobre o valor ganho)</b>: parte do valor vendido que vira despesa da venda, como comissão, frete ou impostos sobre a venda. Ex.: 4 → cada R$ 100.000 ganhos somam R$ 4.000 ao custo.</li>
+              <li><b>DVE (R$ por OP ganha)</b>: despesa fixa por OP fechada, como visita técnica ou deslocamento. Ex.: 500 → 10 OPs ganhas somam R$ 5.000. Os dois campos de DVE são somados.</li>
+              <li><b>Valor mínimo da OP (R$)</b>: ignora OPs abaixo desse valor, tanto as criadas quanto as ganhas. Serve para tirar OPs pequenas que distorcem o ticket e o CAC. Vazio = considera todas.</li>
+              <li><b>Meses de custo</b>: quantos meses do custo mensal entram no investimento. Vazio = automático (nº de meses do período do filtro do topo; sem filtro, desde a primeira OP da base). Ex.: 1 mês de custo de R$ 8.000 → investimento de R$ 8.000.</li>
+              <li><b>Ano e mês</b>: filtro do topo da aba, único para a calculadora e para esta seção.</li>
+            </ul>
+            <div style="margin-top:6px;color:var(--px-muted,#667)">Os valores de DVE são premissas suas: confirme com o financeiro antes de levar o CAC para a direção. O ROI nunca inclui a DVE, porque a margem de contribuição já costuma descontá-la.</div>
+          </div>
         </div>
         <div id="cacr-out" data-draw="cacr-out"></div>
       </section>
@@ -1607,6 +1624,7 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
       f.push(av.length?'<b>Confiabilidade:</b> os dados ainda não sustentam uma conclusão firme ('+av.join('; ')+').':'<b>Confiabilidade:</b> há dados nos campos principais, mas revise as premissas de custo e o % para aquisição antes de decidir.');
       return '<div class="px-card"><h2>INTERPRETAÇÃO DOS RESULTADOS</h2><ul>'+f.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'; }
     function render(el){
+      { const hd=document.getElementById('cac-custos-holder'), cd=document.getElementById('cac-custos-card'); if(hd&&cd&&cd.parentNode!==hd) hd.appendChild(cd); }
       const c=calc(); last=c; if(!c){ el.replaceChildren(); return; } const l=c.l;
       const st=[['Leads gerados','BDR',l.leads,null,dv(c.bdr,l.leads)],['Trabalhados (saíram de Novo)','SDR',l.trabalhados,dv(l.trabalhados,l.leads),dv(c.sdr,l.trabalhados)],
         ['Qualificados (convertidos)','SDR',l.convertidos,dv(l.convertidos,l.trabalhados),dv(c.pre,l.convertidos)],
@@ -1620,11 +1638,12 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
         +k('Custo por oportunidade',BRL(dv(c.pre,c.ops_n)),IN(c.ops_n)+' OPs criadas')
         +k('Conversão OP → cliente',PC(dv(c.cli,c.ops_n)),'Aproveitamento pelos reps: '+PC(c.aprov))
         +k('ROI da aquisição',PC(c.roi),c.margem==null?'informe a margem (%)':'margem atribuída '+BRL(c.margem))+'</div>'
-        +'<details id="cac-funil" style="margin-top:14px"'+(window.__cacFunilOpen?' open':'')+'><summary class="px-xlsx" style="list-style:none;display:inline-block;cursor:pointer">▸ Ver detalhe — funil × custo por etapa, composição e interpretação</summary><div class="px-card" style="margin-top:12px"><h2>Funil × custo por etapa</h2><p class="note">Custo por etapa = custo da operação dividido pelo volume da etapa. '+(w>0?'Maior perda de eficiência: <b class="bad">'+st[w][0]+'</b> ('+PC(wv)+' da etapa anterior).':'Preencha os dados para identificar a etapa crítica.')+'</p><div class="px-tablewrap"><table class="px-table"><thead><tr><th>Etapa</th><th>Responsável</th><th>Volume</th><th>% da etapa anterior</th><th>Custo por unidade</th></tr></thead><tbody>'
+        +'<details id="cac-funil" style="margin-top:14px"'+(window.__cacFunilOpen?' open':'')+'><summary class="px-xlsx" style="list-style:none;display:inline-block;cursor:pointer">▸ Ver detalhe — custos da operação, funil × custo por etapa, composição e interpretação</summary><div id="cac-custos-slot" style="margin-top:12px"></div><div class="px-card" style="margin-top:12px"><h2>Funil × custo por etapa</h2><p class="note">Custo por etapa = custo da operação dividido pelo volume da etapa. '+(w>0?'Maior perda de eficiência: <b class="bad">'+st[w][0]+'</b> ('+PC(wv)+' da etapa anterior).':'Preencha os dados para identificar a etapa crítica.')+'</p><div class="px-tablewrap"><table class="px-table"><thead><tr><th>Etapa</th><th>Responsável</th><th>Volume</th><th>% da etapa anterior</th><th>Custo por unidade</th></tr></thead><tbody>'
         +st.map((r,i)=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+IN(r[2])+' <span class="cac-bar" style="width:'+Math.round(60*dv(r[2],st[0][2])||0)+'px"></span></td><td'+(i===w?' class="bad"':'')+'>'+PC(r[3])+'</td><td>'+BRL(r[4])+'</td></tr>').join('')+'</tbody></table></div></div>'
         +'<div class="px-card"><h2>Composição do investimento</h2><div class="px-tablewrap"><table class="px-table"><thead><tr><th>Recurso</th><th>Custo no período</th><th>% do total</th></tr></thead><tbody>'
         +[['BDR',c.bdr],['SDR',c.sdr],['Tecnologia e marketing',c.tec],['Representantes',c.rp],['Gestão comercial',c.ges]].map(r=>'<tr><td>'+r[0]+'</td><td>'+BRL(r[1])+'</td><td>'+PC(dv(r[1],c.total))+'</td></tr>').join('')
         +'</tbody></table></div><p class="note">Fórmulas: CAC = investimento total ÷ clientes novos · CPL/CPQL/CPO = custo de pré-vendas (BDR + SDR + tecnologia) ÷ leads / qualificados / OPs · ROI = (margem atribuída − investimento) ÷ investimento. Clientes = OPs “Fechado Ganho” no período (ou o valor informado). Divisões sem base mostram “—”. A análise por coorte (mês da OP × mês do fechamento) ainda não está nesta versão.</p></div>'+interp(c,st,w,wv)+'</details>';
+      { const sl=el.querySelector('#cac-custos-slot'), cd=document.getElementById('cac-custos-card'); if(sl&&cd) sl.appendChild(cd); }
       const fd=el.querySelector('#cac-funil'); if(fd) fd.addEventListener('toggle',()=>{ window.__cacFunilOpen=fd.open; });
     }
 
@@ -1638,97 +1657,124 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
     document.getElementById('cac-csv').addEventListener('click',()=>{ if(!last||!last.st) return; const r=[['Etapa','Responsável','Volume','% etapa anterior','Custo por unidade'],...last.st.map(x=>[x[0],x[1],x[2],x[3]==null?'':(x[3]*100).toFixed(1),x[4]==null?'':x[4].toFixed(2)]),[],['Investimento total',last.total],['CAC',dv(last.total,last.cli)??''],['Meses',last.M]];
       const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.join(';')).join('\n')],{type:'text/csv'})); a.download='cac_funil.csv'; a.click(); });
 
-    /* ===== CAC de fato: OPs convertidas (Fechado ganho) com filtros próprios (ano, mês, representante, origem, UF) ===== */
+    /* ===== CAC de fato: OPs convertidas (Fechado ganho) com filtros próprios + DVE opcional ===== */
     (function(){
       const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
       const HOJE_M='2026-11';
-      const DEFK={kano:['2026'],kmes:['11'],kreps:[],korig:[],kuf:[]};
-      const KL=['kano','kmes','kreps','korig','kuf'];
+      const DEFK={kreps:[],korig:[],kuf:[],kprob:[],kcria:[]};
+      const KL=['kreps','korig','kuf','kprob','kcria'];
       const lst=(v,d)=>v==null?d.slice():(Array.isArray(v)?v.map(String).filter(x=>x!==''):[]);
-      const kp=()=>{ const p=dash.params()||{}; const o={kbase:p.kbase==='cria'?'cria':'fech'}; KL.forEach(k=>{ o[k]=lst(p[k],DEFK[k]); }); return o; };
+      const kp=()=>{ const p=dash.params()||{}; const o={kbase:p.kbase==='cria'?'cria':'fech',kmodo:p.kmodo==='cli'?'cli':'op'}; KL.forEach(k=>{ o[k]=lst(p[k],DEFK[k]); }); o.kano=lst(p.l_ano,[]); o.kmes=lst(p.l_mesn,[]); return o; };  // ano/mês vêm do filtro único do topo da aba (l_ano / l_mesn)
       const dtk=(r,p)=>p.kbase==='cria'?(r.cm?r.cm+'-01':null):r.data;
       const okPer=(d,p)=>!!d&&(!p.kano.length||p.kano.indexOf(d.slice(0,4))>=0)&&(!p.kmes.length||p.kmes.indexOf(String(+d.slice(5,7)))>=0);
       const rowsK=()=>{ const q=dash.data('detops'); return q.status==='ok'?q.data:[]; };
-      const outros=(r,p)=>(!p.kreps.length||p.kreps.indexOf(r.rid)>=0)&&(!p.kuf.length||p.kuf.indexOf(r.uf)>=0);
+      const num=id=>{ const e=document.getElementById(id); return e&&e.value!==''&&isFinite(+e.value)?+e.value:null; };
+      const dveOn=()=>{ const b=document.getElementById('k-dve-btn'); return !b||b.getAttribute('aria-pressed')==='true'; };
+      const probKey=r=>r.prob==null?'sem':String(r.prob);
+      // filtros de atributo (valem para OPs criadas e ganhas): representante, UF, prob., valor mínimo, ano de criação
+      const outros=(r,p)=>(!p.kreps.length||p.kreps.indexOf(r.rid)>=0)&&(!p.kuf.length||p.kuf.indexOf(r.uf)>=0)&&(!p.kprob.length||p.kprob.indexOf(probKey(r))>=0)&&(!p.kcria.length||(r.cm&&p.kcria.indexOf(r.cm.slice(0,4))>=0))&&((num('k-vmin')==null)||((r.valor||0)>=num('k-vmin')));
       const dorig=(r,p)=>!p.korig.length||p.korig.indexOf(r.origem)>=0;
       const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
       const pesM=(q,s,e,a)=>(g(q)||0)*(g(s)||0)*(1+(g(e)||0)/100)*((g(a)??100)/100);
       const totM=(c,a)=>(g(c)||0)*((g(a)??100)/100);
+      // chave de cliente (aproximação): nome da OP sem o código "OP~n -", sem a unidade após " - ", sem acento/pontuação/sufixo societário
+      const ckey=r=>{ let s=String(r.op||'').replace(/^\s*OP~?\d+\s*[-–]\s*/,'').split(/\s+[-–]\s+/)[0]; s=s.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]+/g,' ').replace(/\b(LTDA|SA|S A|EIRELI|ME|EPP|CIA)\b/g,' ').replace(/\s+/g,' ').trim(); return s||String(r.op||''); };
+      let _fk=null,_fn=-1;
+      const firstWon=R=>{ if(_fk&&_fn===R.length) return _fk; const m=new Map(); R.filter(r=>r.fase==='Fechado Ganho'&&r.data).slice().sort((a,b)=>a.data<b.data?-1:a.data>b.data?1:(a.op<b.op?-1:1)).forEach(r=>{ const k=ckey(r); if(!m.has(k)) m.set(k,r); }); _fk=m; _fn=R.length; return m; };
       let klast=null;
 
       function kcalc(){
         const p=kp(), R=rowsK(), G='Fechado Ganho';
-        const gAll=R.filter(r=>r.fase===G&&okPer(dtk(r,p),p)&&outros(r,p));
+        const FW=firstWon(R);
+        const gOP=R.filter(r=>r.fase===G&&okPer(dtk(r,p),p)&&outros(r,p));
+        const gCli=gOP.filter(r=>FW.get(ckey(r))===r);
+        const gAll=p.kmodo==='cli'?gCli:gOP;
         const cAll=R.filter(r=>okPer(r.cm?r.cm+'-01':null,p)&&outros(r,p));
+        const cTot=R.filter(r=>okPer(r.cm?r.cm+'-01':null,p)).length;
         const gSel=gAll.filter(r=>dorig(r,p)), cSel=cAll.filter(r=>dorig(r,p));
-        // meses do período (para multiplicar o custo mensal)
         let mn='9999-99'; R.forEach(r=>{ if(r.cm&&r.cm<mn) mn=r.cm; }); let auto=0;
         if(mn!=='9999-99'){ let [y,mo]=mn.split('-').map(Number); while((y+'-'+String(mo).padStart(2,'0'))<=HOJE_M){ if(okPer(y+'-'+String(mo).padStart(2,'0')+'-01',p)) auto++; mo++; if(mo>12){ mo=1; y++; } } }
         auto=auto||1;
         const mi=document.getElementById('k-m'); if(mi) mi.placeholder='automático: '+auto;
-        const M=(mi&&mi.value!==''&&+mi.value>0)?+mi.value:auto;
+        const M=(num('k-m')>0)?num('k-m'):auto;
         const mensal=pesM('c-bq','c-bs','c-be','c-ba')+pesM('c-sq','c-ss','c-se','c-sa')+totM('c-tc','c-ta')+totM('c-rc','c-ra')+totM('c-gc','c-ga');
         const inv=mensal*M;
-        const share=cAll.length?cSel.length/cAll.length:null;
+        const share=cTot?cSel.length/cTot:null;
         const invSel=(inv>0&&share!=null)?inv*share:null;
         const valor=gSel.reduce((a,o)=>a+(o.valor||0),0);
         const mg=g('c-mg'); const margem=mg==null?null:valor*mg/100;
-        // por origem (respeita todos os filtros, menos o de origem)
+        // DVE (despesas variáveis): % sobre o valor ganho + R$ por OP ganha; só entra se o botão estiver marcado
+        const on=dveOn(), dpct=num('k-dve-pct')||0, dop=num('k-dve-op')||0;
+        const dveF=(v,n)=>on?dpct/100*v+dop*n:0;
+        const dve=dveF(valor,gSel.length);
+        const custo=(invSel==null&&!(dve>0))?null:(invSel||0)+dve;
+        const altF=gA=>{ const gs=gA.filter(r=>dorig(r,p)); const v=gs.reduce((a,o)=>a+(o.valor||0),0); const dd=dveF(v,gs.length); const ct=(invSel==null&&!(dd>0))?null:(invSel||0)+dd; return {n:gs.length,valor:v,custo:ct,cac:dv(ct,gs.length)}; };
+        const aOP=altF(gOP), aCli=altF(gCli);
         const m=new Map(); const ent=k=>{ let e=m.get(k); if(!e){ e={origem:k,c:0,g:0,v:0}; m.set(k,e); } return e; };
         cAll.forEach(r=>{ ent(r.origem).c++; }); gAll.forEach(r=>{ const e=ent(r.origem); e.g++; e.v+=(r.valor||0); });
-        const por=[...m.values()].map(e=>{ const iv=(inv>0&&cAll.length&&e.c>0)?inv*e.c/cAll.length:null; return Object.assign(e,{inv:iv,cac:dv(iv,e.g),conv:dv(e.g,e.c)}); }).sort((a,b)=>b.g-a.g||b.c-a.c);
+        const por=[...m.values()].map(e=>{ const iv=(cTot&&e.c>0)?inv*e.c/cTot:null; const dv0=dveF(e.v,e.g); const ct=(iv==null||(!(inv>0)&&!(dv0>0)))?null:iv+dv0;
+          return Object.assign(e,{inv:(inv>0?iv:null),dve:dv0,cac:e.g>0?dv(ct,e.g):null,conv:dv(e.g,e.c)}); }).sort((a,b)=>b.g-a.g||b.c-a.c);
         const semOrig=gAll.filter(r=>r.origem==='Não informada').length;
-        return {p,M,auto,mensal,inv,share,invSel,nG:gSel.length,nC:cSel.length,nGall:gAll.length,nCall:cAll.length,valor,margem,
-          cac:dv(invSel,gSel.length),porR1:dv(invSel,valor),roi:(margem!=null&&invSel>0)?(margem-invSel)/invSel:null,por,semOrig};
+        return {p,M,auto,mensal,inv,share,invSel,dve,custo,on,dpct,dop,nG:gSel.length,nC:cSel.length,nGall:gAll.length,nCtot:cTot,valor,margem,
+          aOP,aCli,cac:dv(custo,gSel.length),porR1:dv(custo,valor),roi:(margem!=null&&invSel>0)?(margem-invSel)/invSel:null,por,semOrig};
       }
 
       dash.draw('cacr-out',function(el){
         const c=kcalc(); klast=c; const p=c.p;
         const kk=(t,v,s)=>'<div class="px-kpi"><h3>'+t+'</h3><div class="px-kv" style="font-size:1.15rem;white-space:nowrap">'+v+'</div><div class="px-ks">'+s+'</div></div>';
         const per=(p.kmes.length?(p.kmes.length<=3?p.kmes.map(v=>MES[+v-1]).join(', '):p.kmes.length+' meses'):'todos os meses')+' de '+(p.kano.length?p.kano.join(', '):'todos os anos');
-        const sem=c.inv>0?'':' · informe os custos acima';
+        const sem=c.inv>0?'':' · informe os custos em “Ver detalhe”';
+        const dveTxt=c.on?((c.dpct||c.dop)?(c.dpct?c.dpct.toLocaleString('pt-BR')+'% do valor':'')+(c.dpct&&c.dop?' + ':'')+(c.dop?BRL(c.dop)+' por OP':''):'informe % ou R$ por OP'):'desconsideradas (botão desmarcado)';
         let h='<div class="px-kpis">'
-          +kk('OPs Fechado ganho',IN(c.nG),per+' ('+(p.kbase==='cria'?'pela criação':'pelo fechamento')+')')
+          +kk(p.kmodo==='cli'?'Clientes novos (1ª OP ganha)':'OPs Fechado ganho',IN(c.nG),per+' ('+(p.kbase==='cria'?'pela criação':'pelo fechamento')+')')
           +kk('Valor ganho',BRL(c.valor),'Ticket médio '+BRL(dv(c.valor,c.nG)))
-          +kk('Investimento atribuído',BRL(c.invSel),c.M+' mes'+(c.M===1?'':'es')+' · '+(c.share==null?'sem OPs criadas':PC(c.share)+' das OPs criadas ('+IN(c.nC)+' de '+IN(c.nCall)+')')+sem)
-          +kk('CAC de fato',BRL(c.cac),'investimento ÷ '+IN(c.nG)+' OPs ganhas')
-          +kk('Valor ganho por R$ 1 investido',c.porR1==null||c.porR1===0?'—':(1/c.porR1).toLocaleString('pt-BR',{maximumFractionDigits:0})+'×','valor ganho ÷ investimento atribuído')
-          +kk('ROI da aquisição',PC(c.roi),c.margem==null?'informe a margem (%) acima':'margem atribuída '+BRL(c.margem))
+          +kk('Investimento atribuído',BRL(c.invSel),c.M+' mes'+(c.M===1?'':'es')+' · '+(c.share==null?'sem OPs criadas':PC(c.share)+' das OPs criadas ('+IN(c.nC)+' de '+IN(c.nCtot)+')')+sem)
+          +kk('DVE considerada',c.on?BRL(c.dve):'—',dveTxt)
+          +kk('CAC de fato',BRL(c.cac),'('+(c.on?'investimento + DVE':'investimento')+') ÷ '+IN(c.nG)+(p.kmodo==='cli'?' clientes novos':' OPs ganhas'))
+          +kk('Valor ganho por R$ 1 de custo',c.porR1==null||c.porR1===0?'—':(1/c.porR1).toLocaleString('pt-BR',{maximumFractionDigits:0})+'×','valor ganho ÷ custo atribuído')
+          +kk('ROI da aquisição',PC(c.roi),c.margem==null?'informe a margem (%) em “Ver detalhe”':'margem '+BRL(c.margem)+' vs. investimento (sem DVE)')
           +'</div>';
-        // interpretação
         const f=[]; const pcOrig=dv(c.semOrig,c.nGall);
-        f.push('<b>Fato:</b> '+IN(c.nG)+' OPs em Fechado ganho no filtro, somando '+BRL(c.valor)+'.');
-        f.push(c.cac!=null?'<b>Fato:</b> CAC de fato de <b>'+BRL(c.cac)+'</b> por OP ganha ('+BRL(c.invSel)+' ÷ '+IN(c.nG)+').':(c.inv>0?'O CAC não pôde ser calculado: não há OPs ganhas ou OPs criadas nesta seleção.':'Nenhum custo foi informado; preencha os custos acima para calcular o CAC.'));
-        f.push('<b>Estimativa:</b> o custo não é medido por canal. Ele é rateado pela participação da seleção nas OPs <b>criadas</b> no mesmo período'+(c.share!=null?' ('+PC(c.share)+')':'')+'. Origens que criam muitas OPs e ganham poucas ficam com CAC mais alto.');
+        f.push('<b>Fato:</b> '+IN(c.nG)+(p.kmodo==='cli'?' clientes cuja 1ª OP ganha da base cai no filtro':' OPs em Fechado ganho no filtro')+', somando '+BRL(c.valor)+'.');
+        if(c.aOP.cac!=null&&c.aCli.cac!=null) f.push('<b>Comparativo:</b> CAC por OP ganha = <b>'+BRL(c.aOP.cac)+'</b> ('+IN(c.aOP.n)+' OPs) · CAC por cliente novo = <b>'+BRL(c.aCli.cac)+'</b> ('+IN(c.aCli.n)+' clientes; '+IN(c.aOP.n-c.aCli.n)+' OPs são recompra ou repetição de cliente já ganho). Diferença: '+PC(c.aCli.cac/c.aOP.cac-1)+'.');
+        if(p.kmodo==='cli'||c.aOP.n>c.aCli.n) f.push('<b>Hipótese:</b> “cliente” é identificado pelo nome da OP (sem a unidade, acento e sufixo LTDA/SA). A base não tem código de conta, então grafias muito diferentes podem contar como clientes distintos (CAC subestimado) e empresas diferentes com nome parecido podem ser unidas. “1ª OP ganha” vale só desde '+(function(){ let m='9999'; rowsK().forEach(r=>{ if(r.fase==='Fechado Ganho'&&r.data&&r.data<m) m=r.data; }); return m.split('-').reverse().join('/'); })()+', início dos dados; quem comprou antes disso aparece como novo.');
+        f.push(c.cac!=null?'<b>Fato:</b> CAC de fato de <b>'+BRL(c.cac)+'</b> por '+(p.kmodo==='cli'?'cliente novo':'OP ganha')+' ('+BRL(c.custo)+' ÷ '+IN(c.nG)+(c.on&&c.dve>0?', já com '+BRL(c.dve)+' de DVE':'')+').':(c.inv>0||c.dve>0?'O CAC não pôde ser calculado: não há OPs ganhas ou OPs criadas nesta seleção.':'Nenhum custo foi informado; preencha os custos em “Ver detalhe” para calcular o CAC.'));
+        f.push('<b>Estimativa:</b> o custo da operação não é medido por canal. Ele é rateado pela participação da seleção nas OPs <b>criadas</b> no período'+(c.share!=null?' ('+PC(c.share)+' das '+IN(c.nCtot)+' OPs)':'')+'. A DVE, quando marcada, é aplicada direto sobre as OPs ganhas da seleção, sem rateio.');
+        if(c.on&&c.dve>0) f.push('<b>Atenção:</b> a margem de contribuição já costuma descontar despesas variáveis. Por isso o ROI acima usa só o investimento (sem DVE), para não contar a despesa duas vezes.');
         if(pcOrig!=null&&pcOrig>=0.3) f.push('<b>Atenção:</b> '+PC(pcOrig)+' das OPs ganhas do período ('+IN(c.semOrig)+' de '+IN(c.nGall)+') estão com origem “Não informada”. Sem a origem preenchida no Salesforce, a leitura por canal fica incompleta.');
         if(c.nG>0&&c.nG<5) f.push('<b>Confiabilidade:</b> só '+c.nG+' OPs ganhas; o CAC é instável com tão poucas OPs.');
-        h+='<div class="px-card"><h2>CAC de fato por origem do lead</h2><p class="note">Respeita os filtros acima, exceto Origem (para comparar todas). Clique numa linha para filtrar a origem. “Ganhas ÷ criadas” compara OPs ganhas e criadas no mesmo período; não é conversão de coorte.</p><div class="px-tablewrap"><table class="px-table" id="cacr-tbl"><thead><tr><th>Origem do lead</th><th class="num">OPs criadas</th><th class="num">OPs ganhas</th><th class="num">Ganhas ÷ criadas</th><th class="num">Valor ganho</th><th class="num">Investimento rateado</th><th class="num">CAC de fato</th></tr></thead><tbody></tbody></table></div></div>'
+        h+='<div class="px-card"><h2>CAC de fato por origem do lead</h2><p class="note">Respeita os filtros acima, exceto Origem (para comparar todas). Clique numa linha para filtrar a origem. “Ganhas ÷ criadas” compara OPs ganhas e criadas no mesmo período; não é conversão de coorte.</p><div class="px-tablewrap"><table class="px-table" id="cacr-tbl"><thead><tr><th>Origem do lead</th><th class="num">OPs criadas</th><th class="num">'+(p.kmodo==='cli'?'Clientes novos':'OPs ganhas')+'</th><th class="num">Ganhas ÷ criadas</th><th class="num">Valor ganho</th><th class="num">Investimento rateado</th><th class="num">DVE</th><th class="num">CAC de fato</th></tr></thead><tbody></tbody></table></div></div>'
           +'<div class="px-card"><h2>INTERPRETAÇÃO DOS RESULTADOS</h2><ul>'+f.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
         el.innerHTML=h;
         const tb=el.querySelector('#cacr-tbl tbody'); const top=c.por.slice(0,15), resto=c.por.slice(15);
         const row=(e,click)=>{ const tr=document.createElement('tr'); const on=p.korig.indexOf(e.origem)>=0; if(click){ tr.style.cursor='pointer'; tr.title='Clique para filtrar esta origem'; tr.onclick=()=>{ const cur=p.korig.slice(); const i=cur.indexOf(e.origem); if(i>=0) cur.splice(i,1); else cur.push(e.origem); dash.setParams({korig:cur}); }; }
           if(on) tr.style.fontWeight='700';
-          tr.innerHTML='<td>'+esc(e.origem)+(on?' ✓':'')+'</td><td class="num">'+IN(e.c)+'</td><td class="num">'+IN(e.g)+'</td><td class="num">'+PC(e.conv)+'</td><td class="num">'+BRL(e.v)+'</td><td class="num">'+BRL(e.inv)+'</td><td class="num">'+BRL(e.cac)+'</td>'; return tb.appendChild(tr); };
+          tr.innerHTML='<td>'+esc(e.origem)+(on?' ✓':'')+'</td><td class="num">'+IN(e.c)+'</td><td class="num">'+IN(e.g)+'</td><td class="num">'+PC(e.conv)+'</td><td class="num">'+BRL(e.v)+'</td><td class="num">'+BRL(e.inv)+'</td><td class="num">'+(c.on?BRL(e.dve):'—')+'</td><td class="num">'+BRL(e.cac)+'</td>'; return tb.appendChild(tr); };
         top.forEach(e=>row(e,true));
-        if(resto.length){ const t={origem:'Demais origens ('+resto.length+')',c:0,g:0,v:0,inv:0}; resto.forEach(e=>{ t.c+=e.c; t.g+=e.g; t.v+=e.v; t.inv+=(e.inv||0); }); t.conv=dv(t.g,t.c); t.cac=(c.inv>0)?dv(t.inv,t.g):null; row(t,false); }
-        if(!c.por.length){ const tr=document.createElement('tr'); tr.innerHTML='<td colspan="7">Sem OPs nesta seleção.</td>'; tb.appendChild(tr); }
+        if(resto.length){ const t={origem:'Demais origens ('+resto.length+')',c:0,g:0,v:0,inv:0,dve:0,_k:false}; let okc=true; resto.forEach(e=>{ t.c+=e.c; t.g+=e.g; t.v+=e.v; t.inv+=(e.inv||0); t.dve+=e.dve; if(e.g>0&&e.cac==null) okc=false; }); t.conv=dv(t.g,t.c); t.cac=(c.inv>0||t.dve>0)?dv(t.inv+t.dve,t.g):null; row(t,false); }
+        if(!c.por.length){ const tr=document.createElement('tr'); tr.innerHTML='<td colspan="8">Sem OPs nesta seleção.</td>'; tb.appendChild(tr); }
       });
 
       dash.draw('cacr-filtros',function(el){
         const p=kp(), R=rowsK(), D=window.PX_DET, MS=window.PX_MULTI; if(!MS||!D) return;
         let clr=el.querySelector('.px-clear');
         if(!clr){ el.replaceChildren(); clr=document.createElement('button'); clr.type='button'; clr.className='px-btn px-clear'; clr.textContent='Limpar filtros';
-          clr.onclick=()=>dash.setParams({kano:[],kmes:[],kreps:[],korig:[],kuf:[]}); }
+          clr.onclick=()=>{ const v=document.getElementById('k-vmin'); if(v) v.value=''; dash.setParams({kreps:[],korig:[],kuf:[],kprob:[],kcria:[]}); }; }
         let bs=el.querySelector('.px-dbase');
         if(!bs){ bs=document.createElement('div'); bs.className='px-dbase';
-          const lb=Object.assign(document.createElement('span'),{className:'px-ms-lab',textContent:'Ano/Mês pela data de'});
+          const lb=Object.assign(document.createElement('span'),{className:'px-ms-lab',textContent:'Data da OP (período do topo)'});
           const sg=document.createElement('div'); sg.className='px-seg';
           [['fech','Fechamento'],['cria','Criação']].forEach(([k,t])=>{ const b=Object.assign(document.createElement('button'),{type:'button',textContent:t}); b.setAttribute('data-b',k); b.onclick=()=>dash.setParams({kbase:k}); sg.appendChild(b); });
           bs.append(lb,sg); el.insertBefore(bs,el.firstChild); }
         bs.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('data-b')===p.kbase?'true':'false'));
-        const anos=[...new Set(R.flatMap(r=>[r.cm&&r.cm.slice(0,4),r.data&&r.data.slice(0,4)]).filter(Boolean))].sort();
-        MS(el,{key:'k-ano',label:'Ano',opts:anos.map(a=>[a,a]),sel:p.kano,onChange:a=>dash.setParams({kano:a})});
-        MS(el,{key:'k-mes',label:'Mês',opts:MES.map((m,i)=>[String(i+1),m]),sel:p.kmes,onChange:a=>dash.setParams({kmes:a}),resumo:s=>s.length<=3?s.map(v=>MES[+v-1].slice(0,3)).join(', '):s.length+' meses'});
+        let ms=el.querySelector('.px-dmodo');
+        if(!ms){ ms=document.createElement('div'); ms.className='px-dbase px-dmodo';
+          const lb=Object.assign(document.createElement('span'),{className:'px-ms-lab',textContent:'Contar'});
+          const sg=document.createElement('div'); sg.className='px-seg';
+          [['op','Cada OP ganha'],['cli','Só 1ª OP ganha por cliente']].forEach(([k,t])=>{ const b=Object.assign(document.createElement('button'),{type:'button',textContent:t}); b.title=k==='cli'?'Conta cada cliente uma vez (a 1ª OP ganha da base, cliente identificado pelo nome da OP). Exclui recompra.':'Conta toda OP em Fechado ganho, inclusive recompra de cliente existente.'; b.setAttribute('data-m',k); b.onclick=()=>dash.setParams({kmodo:k}); sg.appendChild(b); });
+          ms.append(lb,sg); el.insertBefore(ms,bs.nextSibling); }
+        ms.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('data-m')===p.kmodo?'true':'false'));
+        const anosC=[...new Set(R.map(r=>r.cm&&r.cm.slice(0,4)).filter(Boolean))].sort();
         const reps=(dash.data('replist').data||[]).filter(r=>r.id&&r.id!=='r00').slice().sort((a,b)=>String(a.rep).localeCompare(String(b.rep),'pt-BR'));
         MS(el,{key:'k-rep',label:'Representante',opts:reps.map(r=>[r.id,r.rep]),sel:p.kreps,onChange:a=>dash.setParams({kreps:a})});
         const oc=new Map(); R.filter(r=>r.fase==='Fechado Ganho'&&okPer(dtk(r,p),p)&&outros(r,p)).forEach(r=>oc.set(r.origem,(oc.get(r.origem)||0)+1));
@@ -1739,25 +1785,33 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
           extras:[{label:'Inbound ADR',list:()=>origs.filter(o=>D.ADR_FORA.indexOf(o)<0)},{label:'Só com origem',list:()=>origs.filter(o=>o!=='Não informada')}]});
         const ufs=[...new Set(R.map(r=>r.uf).filter(Boolean))].sort();
         MS(el,{key:'k-uf',label:'UF',opts:ufs.map(u=>[u,u]),sel:p.kuf,todosTxt:'Todas',onChange:a=>dash.setParams({kuf:a}),resumo:s=>s.length<=4?s.join(', '):s.length+' UFs'});
-        let mw=el.querySelector('#k-m-w');
-        if(!mw){ mw=document.createElement('div'); mw.id='k-m-w'; mw.className='px-ms';
-          const lb=Object.assign(document.createElement('span'),{className:'px-ms-lab',textContent:'Meses de custo'});
-          const inp=document.createElement('input'); inp.type='number'; inp.min='0'; inp.step='any'; inp.id='k-m'; inp.className='px-ms-btn'; inp.style.cursor='text'; inp.style.padding='7px 10px';
-          inp.title='Nº de meses de custo considerados no período. Vazio = automático (meses do período filtrado).';
-          inp.addEventListener('input',()=>dash.draw('cacr-out')); mw.append(lb,inp); el.appendChild(mw); }
+        MS(el,{key:'k-prob',label:'Prob. fechamento',opts:[['25','25%'],['50','50%'],['75','75%'],['90','90%'],['0','0%'],['sem','Sem probabilidade']],sel:p.kprob,todosTxt:'Todas',onChange:a=>dash.setParams({kprob:a}),resumo:s=>s.map(v=>v==='sem'?'sem':v+'%').join(', ')});
+        MS(el,{key:'k-cria',label:'Ano de criação da OP',opts:anosC.map(a=>[a,a]),sel:p.kcria,todosTxt:'Todos',onChange:a=>dash.setParams({kcria:a})});
+        const inpBox=(id,label,title,ph)=>{ let w=el.querySelector('#'+id+'-w'); if(!w){ w=document.createElement('div'); w.id=id+'-w'; w.className='px-ms';
+            const lb=Object.assign(document.createElement('span'),{className:'px-ms-lab',textContent:label});
+            const inp=document.createElement('input'); inp.type='number'; inp.min='0'; inp.step='any'; inp.id=id; inp.className='px-ms-btn'; inp.style.cursor='text'; inp.style.padding='7px 10px'; inp.title=title; inp.placeholder=ph;
+            inp.addEventListener('input',()=>dash.draw('cacr-out')); w.append(lb,inp); el.appendChild(w); } };
+        inpBox('k-vmin','Valor mínimo da OP (R$)','Ignora OPs com valor abaixo deste número (criadas e ganhas). Vazio = sem mínimo.','Ex.: 10000');
+        inpBox('k-m','Meses de custo','Nº de meses de custo considerados no período. Vazio = automático (meses do período filtrado).','automático');
         el.appendChild(clr);
       });
       dash.draw('cacr-ativos',function(el){
         const p=kp(), D=window.PX_DET; if(!D) return; const reps=dash.data('replist').data||[];
         const nm=id=>{ const r=reps.find(x=>x.id===id); return r?r.rep:id; };
         const rs=(sel,fn,todos)=>!sel.length?todos:(sel.length<=3?sel.map(fn||(v=>v)).join(', '):sel.slice(0,2).map(fn||(v=>v)).join(', ')+' +'+(sel.length-2));
-        const t=['Visão: Fechado ganho','Ano: '+rs(p.kano,null,'todos')+(p.kbase==='cria'?' (criação)':' (fechamento)'),'Mês: '+rs(p.kmes,v=>MES[+v-1],'todos'),'Representante: '+rs(p.kreps,nm,'todos'),'Origem: '+rs(p.korig,null,'todas'),'UF: '+rs(p.kuf,null,'todas')];
+        const t=['Visão: '+(p.kmodo==='cli'?'1ª OP ganha por cliente':'Fechado ganho'),'Período (filtro do topo): '+rs(p.kmes,v=>MES[+v-1],'todos os meses')+' de '+rs(p.kano,null,'todos os anos')+(p.kbase==='cria'?' · pela criação da OP':' · pelo fechamento da OP'),'Representante: '+rs(p.kreps,nm,'todos'),'Origem: '+rs(p.korig,null,'todas'),'UF: '+rs(p.kuf,null,'todas'),'Prob.: '+rs(p.kprob,v=>v==='sem'?'sem prob.':v+'%','todas'),'Criação: '+rs(p.kcria,null,'todos')];
+        if(num('k-vmin')!=null) t.push('Valor mín.: '+BRL(num('k-vmin')));
+        t.push(dveOn()?'DVE: considerada':'DVE: desconsiderada');
         el.replaceChildren(...t.map(x=>{ const s=document.createElement('span'); s.className='px-chip'; s.textContent=x; return s; }));
       });
       IDS.forEach(i=>document.getElementById(i).addEventListener('input',()=>{ dash.draw('cacr-out'); }));
-      document.getElementById('cacr-csv').addEventListener('click',()=>{ if(!klast) return; const c=klast; const r=[['Origem do lead','OPs criadas','OPs ganhas','Ganhas/criadas (%)','Valor ganho (R$)','Investimento rateado (R$)','CAC de fato (R$)'],...c.por.map(e=>[e.origem,e.c,e.g,e.conv==null?'':(e.conv*100).toFixed(1),e.v.toFixed(2),e.inv==null?'':e.inv.toFixed(2),e.cac==null?'':e.cac.toFixed(2)]),[],['Seleção','OPs ganhas',c.nG,'','Valor ganho',c.valor.toFixed(2)],['Investimento atribuído',c.invSel==null?'':c.invSel.toFixed(2),'','CAC de fato',c.cac==null?'':c.cac.toFixed(2)],['Meses de custo',c.M]];
+      const tgl=()=>{ const b=document.getElementById('k-dve-btn'); const on=dveOn(); b.textContent=(on?'☑ ':'☐ ')+'Considerar DVEs (despesas variáveis) no CAC'; b.className=on?'px-xlsx':'px-btn'; };
+      document.getElementById('k-dve-btn').addEventListener('click',()=>{ const b=document.getElementById('k-dve-btn'); b.setAttribute('aria-pressed',dveOn()?'false':'true'); tgl(); dash.draw('cacr-out'); dash.draw('cacr-ativos'); }); tgl();
+      ['k-dve-pct','k-dve-op'].forEach(i=>document.getElementById(i).addEventListener('input',()=>{ dash.draw('cacr-out'); }));
+      document.getElementById('cacr-csv').addEventListener('click',()=>{ if(!klast) return; const c=klast; const r=[['Origem do lead','OPs criadas',(klast&&klast.p.kmodo==='cli')?'Clientes novos':'OPs ganhas','Ganhas/criadas (%)','Valor ganho (R$)','Investimento rateado (R$)','DVE (R$)','CAC de fato (R$)'],...c.por.map(e=>[e.origem,e.c,e.g,e.conv==null?'':(e.conv*100).toFixed(1),e.v.toFixed(2),e.inv==null?'':e.inv.toFixed(2),c.on?e.dve.toFixed(2):'',e.cac==null?'':e.cac.toFixed(2)]),[],['Seleção','OPs ganhas',c.nG,'','Valor ganho',c.valor.toFixed(2)],['Investimento atribuído',c.invSel==null?'':c.invSel.toFixed(2),'DVE considerada',c.on?c.dve.toFixed(2):'não','CAC de fato',c.cac==null?'':c.cac.toFixed(2)],['Meses de custo',c.M]];
         const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+r.map(x=>x.map(v=>String(v).indexOf(';')>=0?'"'+v+'"':v).join(';')).join('\n')],{type:'text/csv'})); a.download='cac_de_fato_por_origem.csv'; a.click(); });
     })();
+
   })();
   dash.draw('bases-cards',box=>{ const q=dash.data('bases'); if(q.status!=='ok'){ box.replaceChildren(); return; }
     box.replaceChildren(...q.data.map(b=>{ const bt=document.createElement('button'); bt.setAttribute('aria-current', b.id===window.PX_BASE?'true':'false');
