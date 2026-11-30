@@ -340,7 +340,7 @@
     <button role="tab" data-tab="pg-cac" aria-selected="false">CAC &amp; eficiência</button>
     <button role="tab" data-tab="pg-ops" aria-selected="false">Oportunidades &amp; forecast</button>
     <button role="tab" data-tab="pg-det" aria-selected="false">Detalhe de OPs</button>
-    <button role="tab" data-tab="pg-mapa" aria-selected="false">Mapa por UF</button>
+    <button role="tab" data-tab="pg-mapa" aria-selected="false">Heat map (Sellin - Pipeline aberto - Forecast Ponderado e Leads)</button>
     <button role="tab" data-tab="pg-bases" aria-selected="false">Bases de prospecção</button>
   </nav>
 
@@ -689,17 +689,44 @@ Total de leads no território: 8"><span class="pos">29</span><span class="nm">Re
           <div class="px-fbar" data-draw="cacr-filtros"></div>
           <div class="px-chips" data-draw="cacr-ativos"></div>
           <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;border-top:1px solid var(--px-line);padding-top:12px">
-            <button type="button" class="px-xlsx" id="k-dve-btn" aria-pressed="true">☑ Considerar DVEs (despesas variáveis) no CAC</button>
-            <div class="px-ms"><span class="px-ms-lab">DVE (% sobre o valor ganho)</span><input type="number" min="0" step="any" id="k-dve-pct" class="px-ms-btn" style="cursor:text;padding:7px 10px;width:150px" placeholder="Ex.: 3 (comissão, frete...)" title="Percentual do valor ganho que vira despesa variável (comissões, impostos sobre venda, frete etc.)."></div>
-            <div class="px-ms"><span class="px-ms-lab">DVE (R$ por OP ganha)</span><input type="number" min="0" step="any" id="k-dve-op" class="px-ms-btn" style="cursor:text;padding:7px 10px;width:150px" placeholder="Ex.: 500" title="Despesa variável fixa por OP ganha (R$)."></div>
+            <div class="px-ms"><button type="button" class="px-xlsx" id="k-dve-pbtn" aria-pressed="true">☑ DVE: % sobre o valor ganho (custo da venda)</button><input type="number" min="0" step="any" id="k-dve-pct" class="px-ms-btn" style="cursor:text;padding:7px 10px;width:100%;margin-top:6px" placeholder="Opcional. Ex.: 3" title="Percentual do valor ganho que vira despesa variável (comissões, impostos sobre venda, frete etc.). Vazio = R$ 0."></div>
+            <div class="px-ms"><button type="button" class="px-xlsx" id="k-dve-obtn" aria-pressed="true">☑ DVE: R$ por OP ganha (aquisição)</button><input type="number" min="0" step="any" id="k-dve-op" class="px-ms-btn" style="cursor:text;padding:7px 10px;width:100%;margin-top:6px" placeholder="Opcional. Ex.: 500" title="Despesa variável fixa por OP ganha (R$). Vazio = R$ 0."></div>
+            <details open id="cacr-dve-how" style="flex:1 1 100%;border:1px solid var(--px-line);border-radius:8px;padding:8px 12px;font-size:.85rem;line-height:1.5">
+              <summary style="cursor:pointer;font-weight:700">ⓘ Como medir o “DVE: R$ por OP ganha” (calculadora)</summary>
+              <p style="margin:8px 0 4px"><b>Conta:</b> DVE médio por OP ganha = <b>total das despesas variáveis específicas de conquistar o cliente ÷ OPs ganhas do mesmo período</b>. Não inclua salários nem custos fixos, que já entram em “Ver detalhe”. Exemplo: R$ 12.000 + 5.000 + 4.000 + 3.000 = R$ 24.000 ÷ 60 OPs = R$ 400 por OP ganha.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin-top:8px">
+                <div style="flex:1 1 320px;min-width:280px">
+                  <label style="font-weight:700;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="radio" name="k-hw-src" value="det" checked> Opção 1: detalhar as despesas (editável)</label>
+                  <table class="px-table" style="margin:6px 0"><tbody>
+                    <tr><td style="text-align:left">Viagens comerciais</td><td class="num"><input type="number" min="0" step="any" id="k-hw-i1" class="px-ms-btn" style="cursor:text;padding:6px 10px;width:130px" placeholder="R$"></td></tr>
+                    <tr><td style="text-align:left">Hospedagens</td><td class="num"><input type="number" min="0" step="any" id="k-hw-i2" class="px-ms-btn" style="cursor:text;padding:6px 10px;width:130px" placeholder="R$"></td></tr>
+                    <tr><td style="text-align:left">Combustível/pedágios</td><td class="num"><input type="number" min="0" step="any" id="k-hw-i3" class="px-ms-btn" style="cursor:text;padding:6px 10px;width:130px" placeholder="R$"></td></tr>
+                    <tr><td style="text-align:left">Outras despesas específicas</td><td class="num"><input type="number" min="0" step="any" id="k-hw-i4" class="px-ms-btn" style="cursor:text;padding:6px 10px;width:130px" placeholder="R$"></td></tr>
+                    <tr style="font-weight:700"><td style="text-align:left">Total detalhado</td><td class="num" id="k-hw-sum">R$ 0</td></tr></tbody></table>
+                </div>
+                <div style="flex:1 1 280px;min-width:260px;background:rgba(255,184,0,.16);border:1px solid rgba(255,184,0,.55);border-radius:8px;padding:10px 12px">
+                  <label style="font-weight:700;display:flex;gap:6px;align-items:center;cursor:pointer"><input type="radio" name="k-hw-src" value="mac"> Opção 2: valor macro (estimativa)</label>
+                  <p style="margin:4px 0 6px;font-size:.8rem">Use quando não tiver o detalhamento. Informe o total estimado das despesas do período (R$).</p>
+                  <input type="number" min="0" step="any" id="k-hw-macro" class="px-ms-btn" style="cursor:text;padding:6px 10px;width:100%" placeholder="Ex.: 24000">
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:10px;padding-top:10px;border-top:1px dashed var(--px-line)">
+                <div class="px-ms"><span class="px-ms-lab">Total das despesas do período (R$)</span><input type="text" readonly id="k-hw-tot" class="px-ms-btn" style="padding:7px 10px;width:200px;font-weight:700;cursor:default" placeholder="soma da opção escolhida"></div>
+                <div class="px-ms"><span class="px-ms-lab">OPs ganhas (da seleção na tela)</span><input type="number" min="0" step="1" id="k-hw-n" class="px-ms-btn" style="cursor:text;padding:7px 10px;width:170px" placeholder="automático" title="Preenchido automaticamente com as OPs ganhas do filtro mostrado na tela. Pode ser editado."></div>
+                <button type="button" class="px-btn" id="k-hw-auto" title="Voltar a usar as OPs ganhas do filtro da tela">↺ usar a da tela</button>
+                <span id="k-hw-res" style="font-weight:700"></span>
+              </div>
+              <div style="font-size:.78rem;opacity:.8;margin-top:4px">O resultado é aplicado sozinho no campo “DVE: R$ por OP ganha” e acompanha o filtro da tela. Se você digitar direto nesse campo, a calculadora para de sobrescrevê-lo até você mexer nela de novo. Valores de despesa são seus: confirme com o financeiro.</div>
+            </details>
             <button type="button" class="px-xlsx" id="cacr-csv">⬇ Exportar CSV (por origem)</button>
           </div>
           <div id="cacr-ajuda" style="border-top:1px solid var(--px-line);margin-top:12px;padding-top:12px;font-size:.85rem;line-height:1.5">
             <b>O que preencher e como entra na conta</b>
             <ul style="margin:6px 0 0 18px;padding:0">
-              <li><b>Considerar DVEs</b> (botão): marcado, as despesas variáveis abaixo somam ao custo; desmarcado, são ignoradas e o CAC fica só com o investimento (salários e custos de “Ver detalhe”).</li>
-              <li><b>DVE (% sobre o valor ganho)</b>: parte do valor vendido que vira despesa da venda, como comissão, frete ou impostos sobre a venda. Ex.: 4 → cada R$ 100.000 ganhos somam R$ 4.000 ao custo.</li>
-              <li><b>DVE (R$ por OP ganha)</b>: despesa fixa por OP fechada, como visita técnica ou deslocamento. Ex.: 500 → 10 OPs ganhas somam R$ 5.000. Os dois campos de DVE são somados.</li>
+              <li><b>Duas leituras de CAC.</b> <b>CAC de fato</b> (principal, para a direção) = (investimento + DVE por OP) ÷ OPs ganhas. <b>CAC + custo da venda</b> (segunda leitura) = CAC de fato + DVE em % sobre o valor ganho.</li>
+              <li><b>DVEs são opcionais.</b> Cada uma tem o seu botão ☑/☐. Campo vazio ou desmarcado conta R$ 0 e o CAC calcula normalmente só com o investimento (custos de “Ver detalhe”).</li>
+              <li><b>DVE: R$ por OP ganha (aquisição)</b>: despesa fixa por OP fechada ligada a conquistar o cliente, como visita técnica ou deslocamento. Ex.: 500 → 10 OPs ganhas somam R$ 5.000. Entra no CAC de fato.</li>
+              <li><b>DVE: % sobre o valor ganho (custo da venda)</b>: comissão, frete ou impostos sobre a venda. Ex.: 4 → cada R$ 100.000 ganhos somam R$ 4.000. Por ser proporcional ao ticket, fica só na segunda leitura (“CAC + custo da venda”), para não distorcer a eficiência da prospecção.</li>
               <li><b>Valor mínimo da OP (R$)</b>: ignora OPs abaixo desse valor, tanto as criadas quanto as ganhas. Serve para tirar OPs pequenas que distorcem o ticket e o CAC. Vazio = considera todas.</li>
               <li><b>Meses de custo</b>: quantos meses do custo mensal entram no investimento. Vazio = automático (nº de meses do período do filtro do topo; sem filtro, desde a primeira OP da base). Ex.: 1 mês de custo de R$ 8.000 → investimento de R$ 8.000.</li>
               <li><b>Ano e mês</b>: filtro do topo da aba, único para a calculadora e para esta seção.</li>
@@ -870,12 +897,12 @@ Total de leads no território: 8"><span class="pos">29</span><span class="nm">Re
       <section class="px-tab" id="pg-mapa" role="tabpanel" hidden="">
         <div class="px-xf vazio" id="xf-mapa" data-draw="xf-mapa"></div>
         <div class="px-card" id="mapa">
-          <h2>Mapa por UF</h2>
-          <p class="note" id="mapa-note">Mapa em blocos: cada quadrado é uma UF, na posição aproximada do mapa. Cor mais forte = valor maior.</p>
+          <h2>Heat map (Sellin - Pipeline aberto - Forecast Ponderado e Leads)</h2>
+          <p class="note" id="mapa-note">Mapa coroplético: cada UF no contorno real; cor mais forte = valor maior. UFs pequenas do litoral têm rótulo ao lado. Passe o mouse para ver os números.</p>
           <div class="px-maptools">
-          <button class="px-geo" id="btn-geo" type="button" aria-pressed="false" title="Alternar entre mapa em blocos e mapa coroplético">
+          <button class="px-geo" id="btn-geo" type="button" aria-pressed="true" title="Alternar entre mapa em blocos e mapa coroplético">
             <svg class="px-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M3.8 7h16.4M3.8 17h16.4" opacity=".55"></path><ellipse cx="12" cy="12" rx="10" ry="10"><animate attributeName="rx" values="10;0;10" dur="3s" repeatCount="indefinite"></animate></ellipse><ellipse cx="12" cy="12" rx="10" ry="10"><animate attributeName="rx" values="10;0;10" dur="3s" begin="-1s" repeatCount="indefinite"></animate></ellipse><ellipse cx="12" cy="12" rx="10" ry="10"><animate attributeName="rx" values="10;0;10" dur="3s" begin="-2s" repeatCount="indefinite"></animate></ellipse></svg>
-            <span>Mapa coroplético</span>
+            <span>Voltar ao mapa em blocos</span>
           </button>
           <div class="px-seg" role="group" aria-label="Métrica do mapa">
             <button data-map="sellin" aria-pressed="true">Sell-in</button>
@@ -1031,7 +1058,7 @@ window.PX = (function(){
   const BRGEO={"AC":"M43,238L29,238L29,235L26,230L13,229L16,224L17,222L8,212L6,207L4,206L5,203L0,200L1,197L5,196L4,193L21,200L57,209L84,223L115,237L108,242L100,246L99,249L93,249L90,253L82,256L82,254L72,253L64,252L58,255L55,253L53,254L53,231L55,229Z","AL":"M562,231L559,227L566,220L578,227L588,226L593,220L598,221L602,220L607,221L587,246L579,240L578,238Z","AP":"M345,100L339,100L336,96L334,88L331,85L329,85L328,82L326,76L326,71L322,68L321,63L318,60L314,60L308,55L301,55L300,44L302,44L302,46L311,49L316,45L320,47L323,46L324,48L330,48L335,43L338,33L347,20L351,18L352,21L351,14L358,22L359,34L364,49L368,54L376,56L377,62L373,63L376,64L368,72L363,79L360,80L354,86L348,94L348,98Z","AM":"M166,48L177,52L175,57L178,61L181,70L179,71L180,74L179,83L183,91L180,94L187,100L190,104L194,104L195,93L200,90L204,91L207,95L214,93L213,89L218,79L236,79L237,87L239,89L238,92L243,95L244,98L255,107L264,110L270,116L274,116L275,119L246,183L243,186L248,196L244,204L245,208L243,218L194,219L192,217L189,220L186,219L185,216L183,216L182,212L179,211L176,208L174,207L164,207L161,211L157,213L158,215L154,218L155,222L144,222L140,229L137,226L129,231L126,229L119,229L117,232L112,235L84,223L57,209L21,200L4,193L5,188L14,182L12,177L17,170L18,162L33,152L48,150L51,146L58,146L60,149L64,148L72,103L72,98L69,94L69,90L62,85L62,73L71,71L74,72L76,72L76,69L74,66L65,66L65,56L70,54L92,55L90,53L91,51L95,55L103,49L108,57L108,64L112,63L121,71L123,71L132,67L133,68L132,71L133,72L136,68L138,68L139,65L146,63L150,59L152,59L155,57L156,52L166,49Z","BA":"M528,366L528,362L523,359L523,356L522,356L523,348L527,347L527,343L532,339L533,336L528,331L516,328L510,330L510,326L503,319L499,320L482,312L477,314L471,313L470,311L472,307L465,305L460,307L455,311L444,316L441,320L438,320L436,321L439,313L439,308L434,301L433,296L436,291L434,289L436,285L434,282L435,277L432,275L432,271L436,268L433,266L436,263L431,262L428,259L431,253L434,252L433,250L441,243L443,243L448,250L452,252L456,252L462,247L466,248L473,239L473,235L471,229L474,228L479,229L482,228L486,231L492,230L495,227L499,226L502,226L504,225L504,222L508,221L510,218L517,220L518,225L520,226L519,229L521,230L526,228L527,224L532,223L533,220L541,215L544,218L550,219L552,222L554,220L554,222L557,224L559,229L562,230L562,234L566,240L566,248L562,250L559,249L558,252L562,257L563,260L567,263L571,263L567,271L557,285L554,286L554,281L552,281L551,279L550,283L549,283L549,280L548,282L549,283L551,284L547,292L546,292L545,294L546,294L547,297L546,304L547,300L548,300L545,312L549,332L543,353L544,361L539,365L536,371Z","CE":"M574,157L567,161L560,174L558,177L555,176L553,180L553,181L554,182L551,191L554,196L551,201L547,204L545,204L541,200L537,197L523,197L522,194L525,188L520,186L519,183L515,166L517,163L515,158L516,151L511,141L509,134L512,127L524,125L531,126L554,140L568,153L573,155Z","DF":"M417,334L402,334L403,325L415,325L417,327Z","ES":"M502,412L502,404L504,402L510,402L513,393L516,390L516,385L514,381L512,380L517,379L515,376L515,373L513,371L516,368L519,368L517,365L524,364L536,371L535,377L535,390L534,393L531,395L527,403L526,403L527,404L525,409L521,413L519,413L516,420L504,417L504,412Z","GO":"M417,334L417,327L415,325L403,325L402,334L417,334L415,342L418,344L419,349L413,357L417,359L416,363L417,367L407,374L402,371L392,371L385,376L381,375L378,376L375,376L370,377L366,384L364,384L362,387L361,390L358,387L346,383L336,378L330,377L332,373L327,372L325,354L328,348L334,342L337,335L340,332L346,330L349,320L358,316L362,302L361,297L366,290L368,281L371,277L369,283L385,288L390,278L394,288L396,286L404,286L403,288L410,290L411,287L414,290L418,287L434,282L436,285L434,289L436,291L434,292L433,297L435,304L439,307L438,313L436,316L433,316L429,313L428,319L424,318L423,321L424,322L423,326L424,331Z","MA":"M459,129L456,133L462,128L464,121L468,120L466,124L463,125L464,126L466,125L465,127L470,122L477,121L477,119L485,120L496,126L500,126L500,125L502,125L503,128L496,136L492,136L484,148L486,152L485,156L487,164L483,169L482,172L483,176L487,180L485,186L484,187L478,188L473,186L468,187L458,196L448,200L445,202L443,210L438,221L441,229L438,243L435,241L432,241L427,234L429,230L425,228L424,224L420,223L423,219L424,214L430,213L430,206L428,205L422,207L414,199L414,195L410,194L414,191L416,180L414,168L409,166L408,164L404,164L401,162L394,165L409,153L413,153L417,145L420,143L423,135L427,130L428,126L427,125L431,121L431,117L434,112L432,109L434,108L435,102L438,99L439,102L441,100L442,103L443,102L446,102L446,106L448,103L447,109L449,108L450,105L455,104L454,107L456,107L458,110L460,111L461,114L458,118L462,115L463,118L459,122L458,129Z","MT":"M207,296L213,292L215,286L218,284L221,279L221,271L218,268L217,264L220,260L219,256L213,255L212,254L195,254L196,245L194,240L196,232L194,227L196,221L194,219L242,218L245,208L244,204L248,196L255,211L256,218L264,223L265,226L268,226L269,229L371,236L366,249L363,261L365,263L364,266L365,268L365,279L366,282L367,284L366,290L361,297L360,310L356,317L353,317L349,320L346,330L340,332L333,344L328,348L325,358L327,366L316,366L313,365L314,361L316,360L318,354L311,360L306,361L304,358L302,358L299,360L294,361L289,358L288,356L279,353L274,355L270,355L264,362L258,364L252,357L250,358L244,354L243,344L245,342L245,338L216,338L215,325L210,319L215,319L214,311L211,304L213,301L211,298Z","MS":"M359,394L359,403L355,404L350,409L350,413L346,418L346,421L343,425L343,427L338,434L328,440L326,444L319,447L317,454L313,456L311,465L309,467L303,462L296,466L290,465L287,446L287,443L284,437L278,437L275,433L271,436L268,437L250,434L253,415L248,402L252,398L248,395L254,383L255,383L254,381L258,369L254,362L258,364L264,362L270,355L274,355L279,353L288,356L289,358L294,361L299,360L302,358L304,358L307,361L311,360L318,354L316,360L314,361L313,365L316,366L327,366L328,372L332,373L330,377L336,378L346,383L358,387L361,390Z","MG":"M528,366L524,364L517,365L519,368L516,368L513,371L515,373L515,376L517,379L512,380L514,381L516,385L516,390L513,393L510,402L504,402L502,404L502,412L498,415L498,415L494,425L495,427L483,433L472,433L447,443L442,442L442,445L439,447L432,447L430,443L431,443L431,441L427,439L427,429L429,423L426,421L422,422L418,414L420,409L417,406L418,402L415,398L408,399L408,401L405,401L402,399L401,401L393,401L392,406L391,405L390,401L387,404L386,399L382,397L377,398L370,397L367,395L359,400L360,390L362,390L363,385L366,384L370,377L375,376L378,376L381,375L385,376L392,371L402,371L407,374L417,367L416,363L417,359L413,357L419,349L418,344L415,342L417,334L424,331L423,326L424,322L423,321L424,318L428,319L429,313L433,316L437,315L436,321L439,319L441,320L444,316L464,305L472,307L470,311L471,313L477,314L482,312L499,320L503,319L510,326L510,329L518,328L528,331L532,334L533,336L532,339L527,343L527,347L524,348L522,352L521,356L523,356L523,359L528,362Z","PA":"M371,236L274,230L269,229L268,226L265,226L264,223L256,218L255,211L252,201L247,192L244,190L243,186L246,183L275,119L274,116L269,116L264,110L255,107L249,102L244,98L243,95L238,92L239,89L237,87L235,62L237,64L239,62L242,62L242,60L245,58L250,59L254,56L257,56L260,52L264,51L268,53L274,52L282,54L283,50L279,47L282,43L286,45L297,43L301,45L301,55L308,55L314,60L318,60L321,63L322,68L326,71L326,76L328,82L329,85L331,85L334,88L336,96L339,100L345,100L344,104L340,103L333,107L339,106L340,108L355,101L359,97L362,97L362,103L365,110L362,112L357,110L354,108L351,114L352,117L353,118L352,114L354,110L357,111L359,114L358,116L359,120L362,121L359,118L360,114L360,113L362,114L364,117L362,113L364,110L368,111L368,112L375,110L381,111L386,109L383,117L383,122L388,112L391,111L395,105L399,108L400,105L403,105L399,105L399,102L401,103L401,97L405,93L407,94L410,92L410,94L413,92L416,95L415,91L417,91L421,94L422,93L422,96L424,93L425,95L428,95L428,98L434,97L433,100L435,99L436,101L434,108L432,109L434,111L433,115L431,117L431,121L427,125L428,126L427,130L423,135L420,143L417,145L413,153L409,153L394,165L400,166L404,169L401,171L403,174L402,177L399,178L399,181L396,184L396,186L387,190L388,195L385,199L388,203L386,213L382,219L379,221L374,227ZM392,105L388,107L383,107L380,110L379,108L378,110L374,109L369,111L366,110L362,103L363,100L366,99L364,99L362,97L363,92L366,93L364,90L365,86L370,84L380,86L388,84L400,86L400,88L398,96ZM345,105L346,100L349,99L350,94L353,91L356,90L357,93L355,98ZM376,83L369,82L369,79L379,77L381,78ZM377,84L382,81L385,83L380,85ZM366,83L361,86L360,86L359,86L360,84L364,82ZM371,77L370,74L374,72L375,74ZM357,97L358,93L362,91L362,93ZM368,79L367,79L369,73L370,77Z","PB":"M611,199L608,197L605,197L599,202L585,205L583,208L578,211L576,209L576,206L572,206L575,203L575,200L578,199L577,197L572,196L563,203L558,204L557,202L554,203L551,200L554,196L552,194L551,190L555,181L560,183L565,180L566,178L575,176L575,177L570,186L573,186L574,188L581,187L582,191L585,189L585,185L586,185L586,181L587,180L594,183L610,183L611,193L612,191L612,194L612,199Z","PR":"M397,500L389,500L383,504L376,500L366,500L362,504L356,505L355,508L356,511L353,512L352,510L344,510L341,508L331,506L326,506L323,504L318,505L314,494L311,491L305,494L303,493L309,472L307,468L311,465L313,456L317,454L319,447L329,442L340,442L342,441L350,443L355,443L362,447L375,447L381,453L382,463L387,472L386,477L397,477L399,479L397,483L398,484L400,481L403,481L403,486L405,488L403,491L403,489L404,488L400,488L399,491L395,490L395,491L400,493L398,496L394,498L397,498Z","PE":"M559,227L557,223L554,221L554,220L552,222L550,219L544,218L541,215L533,220L532,223L527,223L526,228L521,230L519,229L520,226L518,225L517,220L510,218L522,208L523,204L521,202L521,197L537,197L541,200L545,204L551,201L554,203L557,202L558,204L563,203L574,195L578,198L575,200L575,203L572,206L576,206L576,209L578,211L583,208L585,205L599,202L605,197L612,200L611,204L612,206L607,221L602,220L598,221L593,220L588,226L578,227L566,220Z","PI":"M506,127L510,128L512,129L509,135L516,151L515,158L517,163L515,166L517,175L520,186L525,188L522,194L523,197L520,198L521,202L523,204L522,208L510,218L508,221L504,222L504,224L502,226L499,226L489,231L485,230L482,228L479,229L476,227L471,229L473,235L473,238L469,245L465,248L460,248L456,252L452,252L448,250L443,243L438,243L441,229L438,221L444,210L446,202L448,200L458,196L468,187L473,186L478,188L484,187L485,186L487,180L483,176L482,172L483,169L487,164L485,156L486,152L484,148L492,136L496,135L502,129L502,125Z","RJ":"M469,451L469,449L475,449L471,447L465,450L463,447L458,451L458,453L461,454L457,455L455,452L456,449L464,446L466,444L465,442L459,442L456,439L472,433L483,433L496,427L494,425L498,415L498,415L502,412L504,412L505,417L516,420L515,425L516,432L504,438L500,442L499,447L483,448L484,444L483,443L480,445L481,449Z","RN":"M610,183L594,183L587,180L586,181L586,185L585,185L585,189L582,191L581,187L574,188L573,186L570,186L575,177L575,176L566,178L565,180L560,183L555,181L553,181L554,177L558,177L560,174L567,161L574,157L583,161L594,161L602,162L606,169Z","RS":"M322,639L320,637L320,628L327,620L319,615L314,606L308,603L303,597L293,593L288,586L284,590L281,590L281,585L269,572L265,572L262,576L257,575L256,574L261,570L261,567L265,565L272,555L275,554L277,549L283,541L286,542L285,539L290,536L292,533L297,532L300,527L308,525L312,521L319,521L322,519L324,520L333,522L340,522L344,524L345,526L349,526L358,532L365,542L379,543L380,545L376,547L375,553L372,558L374,559L374,557L376,556L380,558L364,589L358,596L346,605L343,610L343,606L342,603L346,604L355,597L357,590L360,591L360,587L364,584L364,579L366,579L365,574L360,578L355,571L354,573L356,578L355,585L354,582L352,589L344,594L343,601L340,602L341,606L340,608L342,610L338,616L334,627Z","RO":"M191,294L186,288L176,286L172,283L171,280L167,281L162,277L158,278L151,277L148,273L141,269L140,266L138,266L138,263L135,258L136,254L134,245L136,241L135,233L132,235L124,234L115,237L112,235L117,232L119,229L126,229L129,231L137,226L140,229L144,222L155,222L154,218L158,215L157,213L161,211L164,207L174,207L176,208L179,211L182,212L183,216L185,216L186,219L189,220L190,218L193,218L196,221L194,227L196,232L194,240L196,245L195,254L212,254L213,255L219,256L220,260L217,264L218,268L221,271L221,277L218,283L215,286L213,292L207,296L203,293Z","RR":"M235,62L236,79L218,79L213,89L214,93L207,95L204,91L200,90L195,93L194,104L190,104L187,100L180,94L183,91L179,83L180,74L179,71L181,70L178,61L175,57L177,52L171,51L170,48L167,48L166,45L156,44L157,40L153,33L153,26L147,21L144,16L146,16L147,18L154,18L156,22L162,21L164,22L167,21L174,27L176,25L176,19L181,17L185,19L195,16L195,14L198,12L203,12L205,9L209,7L210,5L207,1L217,1L219,4L218,9L217,12L224,14L223,17L226,22L221,27L219,38L221,45L223,47L223,53L225,54L224,55L231,61Z","SC":"M384,552L379,558L378,557L377,557L376,556L374,557L374,559L372,558L375,553L376,547L380,545L379,543L365,542L358,532L349,526L345,526L344,524L340,522L333,522L324,520L322,519L319,521L315,520L317,515L318,505L323,504L326,506L331,506L341,508L344,510L352,510L353,512L356,510L355,507L356,505L362,504L366,500L376,500L383,504L389,500L397,500L397,503L396,504L394,501L394,505L397,508L395,512L397,519L398,521L396,521L396,529L397,532L396,539L394,543L393,541L394,544L393,546ZM397,532L398,525L400,524L400,528Z","SP":"M405,488L403,486L403,481L400,481L398,484L397,484L399,479L397,477L386,477L387,472L382,463L381,453L375,447L362,447L355,443L350,443L342,441L340,442L329,442L326,444L328,440L338,434L343,427L343,425L346,421L346,418L350,413L350,409L355,404L359,403L360,399L366,396L377,398L382,397L386,399L387,404L390,401L391,405L392,406L393,401L401,401L402,399L405,401L408,401L408,399L415,398L418,402L417,406L420,409L418,414L422,422L426,421L429,423L427,429L426,437L431,441L431,443L430,443L432,447L441,446L442,442L447,443L456,439L459,442L465,442L466,444L463,446L457,448L455,452L457,455L454,455L452,457L447,459L447,463L439,462L433,466L431,463L431,466L406,483L408,485ZM449,465L446,464L448,461L449,462Z","SE":"M570,262L567,263L563,260L562,257L558,252L559,249L562,250L566,248L566,239L562,234L562,231L578,238L579,240L587,246L580,250L578,253L577,253L577,252L576,250L575,250L577,251L577,253L575,255L574,254L575,257L572,261L573,257L572,257Z","TO":"M434,282L418,287L414,290L411,287L410,290L403,288L404,286L396,286L394,288L390,278L385,288L369,283L371,277L367,283L366,282L364,266L365,263L363,261L366,249L374,227L379,221L382,219L386,213L388,203L385,199L388,195L387,190L396,186L397,182L399,181L400,178L402,177L403,174L402,171L404,169L400,166L395,165L398,163L408,164L409,166L414,168L416,180L414,191L410,194L414,195L415,199L422,207L428,205L430,206L430,213L424,214L423,219L420,223L424,224L425,228L429,230L428,234L432,241L441,243L433,250L434,252L431,253L428,259L431,262L436,263L433,266L436,268L432,272L432,276L435,278Z"};
   const BRLAB={"AC":[53,226],"AL":[583,234],"AP":[344,58],"AM":[145,147],"BA":[504,278],"CE":[541,164],"DF":[414,326],"ES":[524,392],"GO":[366,350],"MA":[448,170],"MT":[283,285],"MS":[301,411],"MG":[458,374],"PA":[326,145],"PB":[582,194],"PR":[347,474],"PE":[563,213],"PI":[494,191],"RJ":[487,436],"RN":[584,175],"RS":[323,566],"RO":[165,250],"RR":[200,52],"SC":[376,530],"SP":[395,437],"SE":[576,247],"TO":[400,226]};
   const BRCALL={"RN":[640,168],"PB":[640,192],"PE":[640,216],"AL":[640,240],"SE":[640,264],"ES":[560,404],"RJ":[520,456],"DF":[440,312]};
-  window.PX_GEOD={BRGEO,BRLAB,BRCALL};
+  window.PX_GEOD={BRGEO,BRLAB,BRCALL}; window.PX_GEO=true;
 })();
 
 // ===== Filtros por clique (cada aba filtra só a si mesma) e cálculos a partir das linhas =====
@@ -1669,7 +1696,8 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
       const okPer=(d,p)=>!!d&&(!p.kano.length||p.kano.indexOf(d.slice(0,4))>=0)&&(!p.kmes.length||p.kmes.indexOf(String(+d.slice(5,7)))>=0);
       const rowsK=()=>{ const q=dash.data('detops'); return q.status==='ok'?q.data:[]; };
       const num=id=>{ const e=document.getElementById(id); return e&&e.value!==''&&isFinite(+e.value)?+e.value:null; };
-      const dveOn=()=>{ const b=document.getElementById('k-dve-btn'); return !b||b.getAttribute('aria-pressed')==='true'; };
+      const tOn=id=>{ const b=document.getElementById(id); return !b||b.getAttribute('aria-pressed')==='true'; };
+      const dveOn=()=>tOn('k-dve-pbtn')||tOn('k-dve-obtn');
       const probKey=r=>r.prob==null?'sem':String(r.prob);
       // filtros de atributo (valem para OPs criadas e ganhas): representante, UF, prob., valor mínimo, ano de criação
       const outros=(r,p)=>(!p.kreps.length||p.kreps.indexOf(r.rid)>=0)&&(!p.kuf.length||p.kuf.indexOf(r.uf)>=0)&&(!p.kprob.length||p.kprob.indexOf(probKey(r))>=0)&&(!p.kcria.length||(r.cm&&p.kcria.indexOf(r.cm.slice(0,4))>=0))&&((num('k-vmin')==null)||((r.valor||0)>=num('k-vmin')));
@@ -1704,62 +1732,176 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
         const valor=gSel.reduce((a,o)=>a+(o.valor||0),0);
         const mg=g('c-mg'); const margem=mg==null?null:valor*mg/100;
         // DVE (despesas variáveis): % sobre o valor ganho + R$ por OP ganha; só entra se o botão estiver marcado
-        const on=dveOn(), dpct=num('k-dve-pct')||0, dop=num('k-dve-op')||0;
-        const dveF=(v,n)=>on?dpct/100*v+dop*n:0;
-        const dve=dveF(valor,gSel.length);
-        const custo=(invSel==null&&!(dve>0))?null:(invSel||0)+dve;
-        const altF=gA=>{ const gs=gA.filter(r=>dorig(r,p)); const v=gs.reduce((a,o)=>a+(o.valor||0),0); const dd=dveF(v,gs.length); const ct=(invSel==null&&!(dd>0))?null:(invSel||0)+dd; return {n:gs.length,valor:v,custo:ct,cac:dv(ct,gs.length)}; };
+        const onP=tOn('k-dve-pbtn'), onO=tOn('k-dve-obtn'); const on=onP||onO;
+        const dpct=onP?(num('k-dve-pct')||0):0, dop=onO?(num('k-dve-op')||0):0;   // campo vazio ou desmarcado = R$ 0; o CAC calcula normalmente
+        // CAC principal = investimento + DVE R$/OP (custo de aquisição). 2ª leitura = + DVE % do valor ganho (custo da venda).
+        const dveF=(v,n)=>({aq:dop*n,vd:dpct/100*v});
+        const cstF=(inv0,d)=>({a:(inv0==null&&!(d.aq>0))?null:(inv0||0)+d.aq, b:(inv0==null&&!(d.aq+d.vd>0))?null:(inv0||0)+d.aq+d.vd});
+        const dd0=dveF(valor,gSel.length), dve=dd0.aq, dveV=dd0.vd;
+        const cs0=cstF(invSel,dd0), custo=cs0.a, custoV=cs0.b;
+        const altF=gA=>{ const gs=gA.filter(r=>dorig(r,p)); const v=gs.reduce((a,o)=>a+(o.valor||0),0); const ct=cstF(invSel,dveF(v,gs.length)); return {n:gs.length,valor:v,custo:ct.a,cac:dv(ct.a,gs.length),cacV:dv(ct.b,gs.length)}; };
         const aOP=altF(gOP), aCli=altF(gCli);
         const m=new Map(); const ent=k=>{ let e=m.get(k); if(!e){ e={origem:k,c:0,g:0,v:0}; m.set(k,e); } return e; };
         cAll.forEach(r=>{ ent(r.origem).c++; }); gAll.forEach(r=>{ const e=ent(r.origem); e.g++; e.v+=(r.valor||0); });
-        const por=[...m.values()].map(e=>{ const iv=(cTot&&e.c>0)?inv*e.c/cTot:null; const dv0=dveF(e.v,e.g); const ct=(iv==null||(!(inv>0)&&!(dv0>0)))?null:iv+dv0;
-          return Object.assign(e,{inv:(inv>0?iv:null),dve:dv0,cac:e.g>0?dv(ct,e.g):null,conv:dv(e.g,e.c)}); }).sort((a,b)=>b.g-a.g||b.c-a.c);
+        const por=[...m.values()].map(e=>{ const iv=(cTot&&e.c>0)?inv*e.c/cTot:null; const d0=dveF(e.v,e.g); const ct=(iv==null)?{a:(d0.aq>0?d0.aq:null),b:(d0.aq+d0.vd>0?d0.aq+d0.vd:null)}:cstF(inv>0?iv:null,d0);
+          return Object.assign(e,{inv:(inv>0?iv:null),dve:d0.aq,dveV:d0.vd,cac:e.g>0?dv(ct.a,e.g):null,cacV:e.g>0?dv(ct.b,e.g):null,conv:dv(e.g,e.c)}); }).sort((a,b)=>b.g-a.g||b.c-a.c);
         const semOrig=gAll.filter(r=>r.origem==='Não informada').length;
-        return {p,M,auto,mensal,inv,share,invSel,dve,custo,on,dpct,dop,nG:gSel.length,nC:cSel.length,nGall:gAll.length,nCtot:cTot,valor,margem,
-          aOP,aCli,cac:dv(custo,gSel.length),porR1:dv(custo,valor),roi:(margem!=null&&invSel>0)?(margem-invSel)/invSel:null,por,semOrig};
+        return {gRows:gAll,p,M,auto,mensal,inv,share,invSel,dve,dveV,custo,custoV,on,onP,onO,dpct,dop,nG:gSel.length,nC:cSel.length,nGall:gAll.length,nCtot:cTot,valor,margem,
+          aOP,aCli,cac:dv(custo,gSel.length),cacV:dv(custoV,gSel.length),porR1:dv(custo,valor),roi:(margem!=null&&invSel>0)?(margem-invSel)/invSel:null,por,semOrig};
+      }
+
+      // ===== Detalhe das OPs por origem + mapa (heat map por UF) =====
+      const OPEN=new Set();
+      const GLOBE='<svg class="px-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M3.8 7h16.4M3.8 17h16.4" opacity=".55"></path><ellipse cx="12" cy="12" rx="10" ry="10"><animate attributeName="rx" values="10;0;10" dur="3s" repeatCount="indefinite"></animate></ellipse><ellipse cx="12" cy="12" rx="10" ry="10"><animate attributeName="rx" values="10;0;10" dur="3s" begin="-1s" repeatCount="indefinite"></animate></ellipse><ellipse cx="12" cy="12" rx="10" ry="10"><animate attributeName="rx" values="10;0;10" dur="3s" begin="-2s" repeatCount="indefinite"></animate></ellipse></svg>';
+      const opNum=r=>{ const m=String(r.op||'').match(/^\s*(OP~?\d+)\s*[-–]?\s*(.*)$/); return m?[m[1],m[2]]:['',String(r.op||'')]; };
+      const SEMUF='Sem UF na base';
+      const curto=v=>v>=1e9?(v/1e9).toLocaleString('pt-BR',{maximumFractionDigits:1})+' bi':v>=1e6?(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':v>=1e3?Math.round(v/1e3)+' mil':String(Math.round(v));
+      const mk=(tag,css,txt)=>{ const e=document.createElement(tag); if(css) e.style.cssText=css; if(txt!=null) e.textContent=txt; return e; };
+
+      function tabelaOPs(rows,max){
+        const w=mk('div','max-height:280px;overflow:auto;border:1px solid var(--px-line);border-radius:8px');
+        const t=document.createElement('table'); t.className='px-table'; t.style.margin='0';
+        t.innerHTML='<thead><tr><th style="text-align:left">OP</th><th style="text-align:left">Cliente / descrição</th><th class="num">Valor</th><th class="num">Fechamento</th><th style="text-align:left" title="A exportação de OPs do Salesforce traz só a UF; cidade e país não constam na base.">Cidade</th><th>UF</th><th style="text-align:left">Representante</th></tr></thead>';
+        const tb=document.createElement('tbody');
+        rows.slice().sort((a,b)=>(b.valor||0)-(a.valor||0)).slice(0,max||300).forEach(r=>{ const [n,d]=opNum(r); const tr=document.createElement('tr');
+          tr.innerHTML='<td style="text-align:left;white-space:nowrap">'+esc(n)+'</td><td style="text-align:left">'+esc(d)+'</td><td class="num">'+BRL(r.valor)+'</td><td class="num">'+esc((r.data||'').split('-').reverse().join('/'))+'</td><td style="text-align:left;opacity:.6" title="Cidade não consta na base de OPs">—</td><td>'+esc(r.uf||'—')+'</td><td style="text-align:left">'+esc(r.rep||'')+'</td>'; tb.appendChild(tr); });
+        t.appendChild(tb); w.appendChild(t); return w;
+      }
+      function btnMapa(label,onclick){ const b=document.createElement('button'); b.type='button'; b.className='px-geo'; b.innerHTML=GLOBE+'<span>'+label+'</span>'; b.onclick=onclick; return b; }
+
+      function mapModal(titulo,rows){
+        const G=window.PX_GEOD, root=document.querySelector('.px')||document.body;
+        const old=document.getElementById('cacr-map'); if(old) old.remove();
+        const m=mk('div','position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:2vh 2vw'); m.id='cacr-map'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.setAttribute('aria-label',titulo);
+        const box=mk('div','background:var(--px-bg);color:var(--px-fg);border-radius:12px;width:min(1240px,96vw);height:min(840px,94vh);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4);font-family:var(--px-sans)');
+        const head=mk('div','display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--px-line)');
+        const ttl=mk('div','font-weight:700;font-size:1.05rem;flex:1;min-width:220px',titulo);
+        const seg=document.createElement('div'); seg.className='px-seg';
+        let metric='v', sel=null;
+        const bv=mk('button',null,'Valor ganho'), bn=mk('button',null,'Nº de OPs'); [bv,bn].forEach(b=>{ b.type='button'; seg.appendChild(b); });
+        const zin=mk('button',null,'＋'), zout=mk('button',null,'－'), zres=mk('button',null,'Centralizar'); const zs=document.createElement('div'); zs.className='px-seg'; [zin,zout,zres].forEach(b=>{ b.type='button'; zs.appendChild(b); });
+        const x=mk('button',null,'Fechar ✕'); x.type='button'; x.className='px-btn';
+        head.append(ttl,seg,zs,x);
+        const body=mk('div','display:flex;flex:1;min-height:0;flex-wrap:wrap');
+        const left=mk('div','flex:1 1 560px;min-width:320px;position:relative;overflow:hidden'); const right=mk('div','flex:0 0 380px;max-width:100%;border-left:1px solid var(--px-line);overflow:auto;padding:12px 14px');
+        body.append(left,right); box.append(head,body); m.appendChild(box); root.appendChild(m);
+        const close=()=>{ document.removeEventListener('keydown',esck); m.remove(); }; const esck=e=>{ if(e.key==='Escape') close(); };
+        document.addEventListener('keydown',esck); x.onclick=close; m.addEventListener('mousedown',e=>{ if(e.target===m) close(); }); x.focus();
+        // agrega por UF
+        const by=new Map(); rows.forEach(r=>{ const k=r.uf||SEMUF; let e=by.get(k); if(!e){ e={uf:k,n:0,v:0,rows:[]}; by.set(k,e); } e.n++; e.v+=(r.valor||0); e.rows.push(r); });
+        const tot={n:rows.length,v:rows.reduce((a,r)=>a+(r.valor||0),0)};
+        const val=e=>e?(metric==='v'?e.v:e.n):0; const fmt=v=>metric==='v'?'R$ '+curto(v):IN(v);
+        const tip=mk('div','position:absolute;pointer-events:none;background:var(--px-tip,var(--px-panel));color:var(--px-fg);border:1px solid var(--px-line);border-radius:8px;padding:8px 10px;font-size:.8rem;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:3'); tip.hidden=true; left.appendChild(tip);
+        let zoomB=null, svgSel=null;
+        function draw(){
+          [bv,bn].forEach((b,i)=>b.setAttribute('aria-pressed',(i===0)===(metric==='v')?'true':'false'));
+          left.querySelectorAll('svg').forEach(s=>s.remove());
+          const mx=Math.max(1,...[...by.values()].filter(e=>e.uf!==SEMUF).map(val)); const op=v=>v>0?(0.14+0.86*Math.sqrt(v/mx)):1;
+          if(typeof d3==='undefined'||!G){ left.appendChild(mk('p','padding:20px','Mapa indisponível neste navegador.')); return; }
+          const svg=d3.select(left).append('svg').attr('width','100%').attr('height','100%').attr('viewBox','0 0 700 640').attr('role','img').attr('aria-label','Heat map do Brasil por UF: '+titulo).style('display','block');
+          const g=svg.append('g'); svgSel=svg;
+          Object.entries(G.BRGEO).forEach(([uf,dp])=>{ const e=by.get(uf), v=val(e);
+            g.append('path').attr('d',dp).style('fill',v>0?'var(--px-a1)':'var(--px-panel2)').style('fill-opacity',op(v)).style('stroke',sel===uf?'var(--px-fg)':'var(--px-panel)').style('stroke-width',sel===uf?2.6:1.2).style('stroke-linejoin','round').style('cursor','pointer')
+              .on('pointermove',function(ev){ d3.select(this).style('stroke','var(--px-a2)').style('stroke-width',2.4).raise(); const r=left.getBoundingClientRect(); tip.hidden=false; tip.innerHTML='<b>'+uf+'</b>'+(e?'<br>'+IN(e.n)+' OPs · '+BRL(e.v)+'<br>'+PC(tot.v?e.v/tot.v:null)+' do valor · '+PC(tot.n?e.n/tot.n:null)+' das OPs':'<br>sem OPs'); tip.style.left=Math.min(ev.clientX-r.left+14,r.width-200)+'px'; tip.style.top=(ev.clientY-r.top+14)+'px'; })
+              .on('pointerleave',function(){ d3.select(this).style('stroke',sel===uf?'var(--px-fg)':'var(--px-panel)').style('stroke-width',sel===uf?2.6:1.2); tip.hidden=true; })
+              .on('click',()=>{ sel=(sel===uf?null:uf); draw(); side(); });
+          });
+          const lg=g.append('g').style('pointer-events','none').style('font-size','11px').style('font-weight','600');
+          Object.entries(G.BRLAB).forEach(([uf,[x0,y0]])=>{ const e=by.get(uf), v=val(e); const strong=v>0&&Math.sqrt(v/mx)>0.55; const c=G.BRCALL[uf];
+            if(c){ lg.append('line').attr('x1',x0).attr('y1',y0).attr('x2',c[0]-12).attr('y2',c[1]-4).style('stroke','var(--px-muted)').style('stroke-width',0.8); lg.append('text').attr('x',c[0]-9).attr('y',c[1]).style('fill','var(--px-fg)').text(uf+'  '+(v?(metric==='v'?curto(v):v):'—')); lg.append('circle').attr('cx',x0).attr('cy',y0).attr('r',1.8).style('fill','var(--px-fg)'); }
+            else{ lg.append('text').attr('x',x0).attr('y',y0).attr('text-anchor','middle').style('fill',strong?'#FFFFFF':'var(--px-fg)').text(uf); if(v) lg.append('text').attr('x',x0).attr('y',y0+13).attr('text-anchor','middle').style('fill',strong?'#FFFFFF':'var(--px-fg)').style('font-weight','400').text(metric==='v'?curto(v):v); } });
+          const L=svg.append('g').attr('transform','translate(18,570)').style('font-size','11px'); L.append('text').attr('y',-8).style('fill','var(--px-muted)').text((metric==='v'?'Valor ganho':'Nº de OPs')+' por UF');
+          [0,0.25,0.5,0.75,1].forEach((f,i)=>{ L.append('rect').attr('x',i*34).attr('width',32).attr('height',12).attr('rx',2).style('fill',f?'var(--px-a1)':'var(--px-panel2)').style('fill-opacity',f?op(f*f*mx):1).style('stroke','var(--px-line)'); });
+          L.append('text').attr('y',28).style('fill','var(--px-muted)').text('0'); L.append('text').attr('x',170).attr('y',28).attr('text-anchor','end').style('fill','var(--px-muted)').text(fmt(mx));
+          zoomB=d3.zoom().scaleExtent([1,8]).on('zoom',ev=>g.attr('transform',ev.transform)); svg.call(zoomB);
+        }
+        function side(){
+          right.replaceChildren();
+          const list=[...by.values()].sort((a,b)=>val(b)-val(a)); const mx=Math.max(1,...list.map(val));
+          right.appendChild(mk('div','font-size:.85rem;margin-bottom:8px','<b>'+IN(tot.n)+' OPs</b> · '+BRL(tot.v)+' · '+by.size+' região(ões)')).innerHTML='<b>'+IN(tot.n)+' OPs</b> · '+BRL(tot.v)+' · '+by.size+' região(ões)';
+          right.appendChild(mk('div','font-size:.75rem;color:var(--px-muted);margin-bottom:10px','A base de OPs traz só a UF. Cidade e país não constam na exportação do Salesforce, por isso o mapa é por UF. “'+SEMUF+'” reúne OPs sem UF preenchida (inclui possível exterior).'));
+          list.forEach(e=>{ const b=mk('button','display:block;width:100%;text-align:left;background:'+(sel===e.uf?'var(--px-soft,rgba(0,0,0,.06))':'transparent')+';border:0;border-bottom:1px solid var(--px-line);padding:6px 2px;cursor:pointer;color:inherit;font:inherit;font-size:.82rem'); b.type='button';
+            b.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(e.uf)+'</b><span>'+IN(e.n)+(e.n===1?' OP':' OPs')+' · '+BRL(e.v)+'</span></div><div style="height:5px;border-radius:3px;background:var(--px-panel2);margin-top:4px"><div style="height:5px;border-radius:3px;background:var(--px-a1);width:'+Math.max(2,100*val(e)/mx)+'%"></div></div>';
+            b.onclick=()=>{ sel=(sel===e.uf?null:e.uf); draw(); side(); }; right.appendChild(b); });
+          if(sel&&by.get(sel)){ right.appendChild(mk('div','margin:14px 0 6px;font-weight:700','OPs em '+sel+' ('+IN(by.get(sel).n)+')')); right.appendChild(tabelaOPs(by.get(sel).rows,300)); }
+        }
+        bv.onclick=()=>{ metric='v'; draw(); side(); }; bn.onclick=()=>{ metric='n'; draw(); side(); };
+        zin.onclick=()=>svgSel&&svgSel.transition().duration(200).call(zoomB.scaleBy,1.5); zout.onclick=()=>svgSel&&svgSel.transition().duration(200).call(zoomB.scaleBy,1/1.5); zres.onclick=()=>svgSel&&svgSel.transition().duration(200).call(zoomB.transform,d3.zoomIdentity);
+        draw(); side();
       }
 
       dash.draw('cacr-out',function(el){
         const c=kcalc(); klast=c; const p=c.p;
-        const kk=(t,v,s)=>'<div class="px-kpi"><h3>'+t+'</h3><div class="px-kv" style="font-size:1.15rem;white-space:nowrap">'+v+'</div><div class="px-ks">'+s+'</div></div>';
+        const kk=(t,v,s)=>'<div class="px-kpi"><h3>'+t+'</h3><div class="px-kv" style="font-size:1rem;white-space:nowrap">'+v+'</div><div class="px-ks">'+s+'</div></div>';
         const per=(p.kmes.length?(p.kmes.length<=3?p.kmes.map(v=>MES[+v-1]).join(', '):p.kmes.length+' meses'):'todos os meses')+' de '+(p.kano.length?p.kano.join(', '):'todos os anos');
         const sem=c.inv>0?'':' · informe os custos em “Ver detalhe”';
-        const dveTxt=c.on?((c.dpct||c.dop)?(c.dpct?c.dpct.toLocaleString('pt-BR')+'% do valor':'')+(c.dpct&&c.dop?' + ':'')+(c.dop?BRL(c.dop)+' por OP':''):'informe % ou R$ por OP'):'desconsideradas (botão desmarcado)';
+        const dveTxt=!c.onO?'desmarcada':(c.dop?BRL(c.dop)+' × '+IN(c.nG)+' OPs':'sem valor informado (conta R$ 0)');
+        const dveVTxt=!c.onP?'desmarcada':(c.dpct?c.dpct.toLocaleString('pt-BR')+'% sobre '+BRL(c.valor):'sem valor informado (conta R$ 0)');
         let h='<div class="px-kpis">'
           +kk(p.kmodo==='cli'?'Clientes novos (1ª OP ganha)':'OPs Fechado ganho',IN(c.nG),per+' ('+(p.kbase==='cria'?'pela criação':'pelo fechamento')+')')
           +kk('Valor ganho',BRL(c.valor),'Ticket médio '+BRL(dv(c.valor,c.nG)))
           +kk('Investimento atribuído',BRL(c.invSel),c.M+' mes'+(c.M===1?'':'es')+' · '+(c.share==null?'sem OPs criadas':PC(c.share)+' das OPs criadas ('+IN(c.nC)+' de '+IN(c.nCtot)+')')+sem)
-          +kk('DVE considerada',c.on?BRL(c.dve):'—',dveTxt)
-          +kk('CAC de fato',BRL(c.cac),'('+(c.on?'investimento + DVE':'investimento')+') ÷ '+IN(c.nG)+(p.kmodo==='cli'?' clientes novos':' OPs ganhas'))
+          +kk('DVE por OP (aquisição)',c.onO?BRL(c.dve):'—',dveTxt)
+          +kk('CAC de fato',BRL(c.cac),'('+(c.onO&&c.dve>0?'investimento + DVE por OP':'investimento')+') ÷ '+IN(c.nG)+(p.kmodo==='cli'?' clientes novos':' OPs ganhas'))
+          +kk('CAC + custo da venda',c.onP?BRL(c.cacV):'—',c.onP?('CAC + DVE %: '+dveVTxt):'DVE em % desmarcada')
           +kk('Valor ganho por R$ 1 de custo',c.porR1==null||c.porR1===0?'—':(1/c.porR1).toLocaleString('pt-BR',{maximumFractionDigits:0})+'×','valor ganho ÷ custo atribuído')
-          +kk('ROI da aquisição',PC(c.roi),c.margem==null?'informe a margem (%) em “Ver detalhe”':'margem '+BRL(c.margem)+' vs. investimento (sem DVE)')
+          +kk('ROI da aquisição',PC(c.roi),c.margem==null?'informe a margem (%) em “Ver detalhe”':'margem '+BRL(c.margem)+' vs. investimento (sem DVEs)')
           +'</div>';
         const f=[]; const pcOrig=dv(c.semOrig,c.nGall);
         f.push('<b>Fato:</b> '+IN(c.nG)+(p.kmodo==='cli'?' clientes cuja 1ª OP ganha da base cai no filtro':' OPs em Fechado ganho no filtro')+', somando '+BRL(c.valor)+'.');
         if(c.aOP.cac!=null&&c.aCli.cac!=null) f.push('<b>Comparativo:</b> CAC por OP ganha = <b>'+BRL(c.aOP.cac)+'</b> ('+IN(c.aOP.n)+' OPs) · CAC por cliente novo = <b>'+BRL(c.aCli.cac)+'</b> ('+IN(c.aCli.n)+' clientes; '+IN(c.aOP.n-c.aCli.n)+' OPs são recompra ou repetição de cliente já ganho). Diferença: '+PC(c.aCli.cac/c.aOP.cac-1)+'.');
         if(p.kmodo==='cli'||c.aOP.n>c.aCli.n) f.push('<b>Hipótese:</b> “cliente” é identificado pelo nome da OP (sem a unidade, acento e sufixo LTDA/SA). A base não tem código de conta, então grafias muito diferentes podem contar como clientes distintos (CAC subestimado) e empresas diferentes com nome parecido podem ser unidas. “1ª OP ganha” vale só desde '+(function(){ let m='9999'; rowsK().forEach(r=>{ if(r.fase==='Fechado Ganho'&&r.data&&r.data<m) m=r.data; }); return m.split('-').reverse().join('/'); })()+', início dos dados; quem comprou antes disso aparece como novo.');
-        f.push(c.cac!=null?'<b>Fato:</b> CAC de fato de <b>'+BRL(c.cac)+'</b> por '+(p.kmodo==='cli'?'cliente novo':'OP ganha')+' ('+BRL(c.custo)+' ÷ '+IN(c.nG)+(c.on&&c.dve>0?', já com '+BRL(c.dve)+' de DVE':'')+').':(c.inv>0||c.dve>0?'O CAC não pôde ser calculado: não há OPs ganhas ou OPs criadas nesta seleção.':'Nenhum custo foi informado; preencha os custos em “Ver detalhe” para calcular o CAC.'));
-        f.push('<b>Estimativa:</b> o custo da operação não é medido por canal. Ele é rateado pela participação da seleção nas OPs <b>criadas</b> no período'+(c.share!=null?' ('+PC(c.share)+' das '+IN(c.nCtot)+' OPs)':'')+'. A DVE, quando marcada, é aplicada direto sobre as OPs ganhas da seleção, sem rateio.');
-        if(c.on&&c.dve>0) f.push('<b>Atenção:</b> a margem de contribuição já costuma descontar despesas variáveis. Por isso o ROI acima usa só o investimento (sem DVE), para não contar a despesa duas vezes.');
+        f.push(c.cac!=null?'<b>Fato:</b> CAC de fato de <b>'+BRL(c.cac)+'</b> por '+(p.kmodo==='cli'?'cliente novo':'OP ganha')+' ('+BRL(c.custo)+' ÷ '+IN(c.nG)+(c.onO&&c.dve>0?', já com '+BRL(c.dve)+' de DVE por OP':'')+'). É o número principal.':(c.inv>0||c.dve>0||c.dveV>0?'O CAC não pôde ser calculado: não há OPs ganhas ou OPs criadas nesta seleção.':'Nenhum custo foi informado; preencha os custos em “Ver detalhe” para calcular o CAC.'));
+        if(c.onP&&c.cacV!=null) f.push('<b>Fato:</b> CAC + custo da venda de <b>'+BRL(c.cacV)+'</b> ('+BRL(c.custoV)+' ÷ '+IN(c.nG)+'), somando '+BRL(c.dveV)+' de DVE em % sobre o valor ganho. Segunda leitura: o % é proporcional ao ticket e mede custo da venda, não eficiência da prospecção.');
+        f.push('<b>Estimativa:</b> o custo da operação não é medido por canal. Ele é rateado pela participação da seleção nas OPs <b>criadas</b> no período'+(c.share!=null?' ('+PC(c.share)+' das '+IN(c.nCtot)+' OPs)':'')+'. As DVEs, quando marcadas, são aplicadas direto sobre as OPs ganhas da seleção, sem rateio.');
+        if(c.on&&(c.dve>0||c.dveV>0)) f.push('<b>Atenção:</b> a margem de contribuição já costuma descontar despesas variáveis. Por isso o ROI acima usa só o investimento (sem DVE), para não contar a despesa duas vezes.');
         if(pcOrig!=null&&pcOrig>=0.3) f.push('<b>Atenção:</b> '+PC(pcOrig)+' das OPs ganhas do período ('+IN(c.semOrig)+' de '+IN(c.nGall)+') estão com origem “Não informada”. Sem a origem preenchida no Salesforce, a leitura por canal fica incompleta.');
         if(c.nG>0&&c.nG<5) f.push('<b>Confiabilidade:</b> só '+c.nG+' OPs ganhas; o CAC é instável com tão poucas OPs.');
-        h+='<div class="px-card"><h2>CAC de fato por origem do lead</h2><p class="note">Respeita os filtros acima, exceto Origem (para comparar todas). Clique numa linha para filtrar a origem. “Ganhas ÷ criadas” compara OPs ganhas e criadas no mesmo período; não é conversão de coorte.</p><div class="px-tablewrap"><table class="px-table" id="cacr-tbl"><thead><tr><th>Origem do lead</th><th class="num">OPs criadas</th><th class="num">'+(p.kmodo==='cli'?'Clientes novos':'OPs ganhas')+'</th><th class="num">Ganhas ÷ criadas</th><th class="num">Valor ganho</th><th class="num">Investimento rateado</th><th class="num">DVE</th><th class="num">CAC de fato</th></tr></thead><tbody></tbody></table></div></div>'
+        h+='<div class="px-card"><h2>CAC de fato por origem do lead</h2><p class="note">Respeita os filtros acima. Sem filtro de origem, lista todas as origens (clique numa linha para filtrá-la); com “Origem do lead” filtrada, mostra só as origens escolhidas. “Ganhas ÷ criadas” compara OPs ganhas e criadas no mesmo período; não é conversão de coorte.</p><div id="cacr-tfil" style="margin:8px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><label style="display:inline-flex;gap:6px;align-items:center;font-weight:600;cursor:pointer"><input type="checkbox" id="cacr-all"> Marcar todas</label><span class="note" style="margin:0">Marque as origens que entram no CAC médio do rodapé. Use ▸ para ver as OPs de cada origem.</span><span id="cacr-mapall-w"></span></div><div class="px-tablewrap"><table class="px-table" id="cacr-tbl"><thead><tr><th style="width:1%"></th><th style="text-align:left">Origem do lead</th><th class="num">OPs criadas</th><th class="num">'+(p.kmodo==='cli'?'Clientes novos':'OPs ganhas')+'</th><th class="num">Ganhas ÷ criadas</th><th class="num">Valor ganho</th><th class="num">Investimento rateado</th><th class="num" title="DVE em R$ por OP ganha (custo de aquisição)">DVE por OP</th><th class="num" title="DVE em % sobre o valor ganho (custo da venda)">DVE % (venda)</th><th class="num" title="(investimento rateado + DVE por OP) ÷ OPs ganhas. Número principal.">CAC de fato</th><th class="num" title="CAC de fato + DVE em % sobre o valor ganho. Segunda leitura.">CAC + custo da venda</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div></div>'
           +'<div class="px-card"><h2>INTERPRETAÇÃO DOS RESULTADOS</h2><ul>'+f.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
         el.innerHTML=h;
-        const tb=el.querySelector('#cacr-tbl tbody'); const top=c.por.slice(0,15), resto=c.por.slice(15);
-        const row=(e,click)=>{ const tr=document.createElement('tr'); const on=p.korig.indexOf(e.origem)>=0; if(click){ tr.style.cursor='pointer'; tr.title='Clique para filtrar esta origem'; tr.onclick=()=>{ const cur=p.korig.slice(); const i=cur.indexOf(e.origem); if(i>=0) cur.splice(i,1); else cur.push(e.origem); dash.setParams({korig:cur}); }; }
-          if(on) tr.style.fontWeight='700';
-          tr.innerHTML='<td>'+esc(e.origem)+(on?' ✓':'')+'</td><td class="num">'+IN(e.c)+'</td><td class="num">'+IN(e.g)+'</td><td class="num">'+PC(e.conv)+'</td><td class="num">'+BRL(e.v)+'</td><td class="num">'+BRL(e.inv)+'</td><td class="num">'+(c.on?BRL(e.dve):'—')+'</td><td class="num">'+BRL(e.cac)+'</td>'; return tb.appendChild(tr); };
+        const tb=el.querySelector('#cacr-tbl tbody'), tf=el.querySelector('#cacr-tbl tfoot');
+        const rawT=(dash.params()||{}).ktab; const incl=Array.isArray(rawT)?new Set(rawT):null; const isIn=e=>!incl||incl.has(e.origem);
+        const shown=p.korig.length?c.por.filter(e=>p.korig.indexOf(e.origem)>=0):c.por;   // com filtro “Origem do lead”, a tabela mostra só as origens filtradas
+        const allO=shown.map(e=>e.origem);
+        const setT=arr=>dash.setParams({ktab:(arr.length===allO.length)?null:arr});
+        const vis=shown.filter(isIn), top=shown;
+        const ca=el.querySelector('#cacr-all'); if(ca){ ca.checked=vis.length===shown.length&&shown.length>0; ca.indeterminate=vis.length>0&&vis.length<shown.length; ca.onchange=()=>setT(ca.checked?allO:[]); }
+        const mw=el.querySelector('#cacr-mapall-w'); if(mw){ mw.replaceChildren(btnMapa('Ver no mapa (origens marcadas)',()=>mapModal('Heat map das OPs ganhas · '+(vis.length===shown.length&&!p.korig.length?'todas as origens':vis.length+' origem(ns) marcada(s)'),(c.gRows||[]).filter(r=>vis.some(e=>e.origem===r.origem))))); }
+        const row=(e,click)=>{ const tr=document.createElement('tr'); const on=p.korig.indexOf(e.origem)>=0; if(click&&!p.korig.length){ tr.style.cursor='pointer'; tr.title='Clique para filtrar esta origem nos indicadores acima'; tr.onclick=()=>{ const cur=p.korig.slice(); const i=cur.indexOf(e.origem); if(i>=0) cur.splice(i,1); else cur.push(e.origem); dash.setParams({korig:cur}); }; }
+          if(on) tr.style.fontWeight='700'; if(!isIn(e)) tr.style.opacity='.45';
+          tr.innerHTML='<td><input type="checkbox" class="cacr-ck"'+(isIn(e)?' checked':'')+' title="Incluir no CAC médio do rodapé"></td><td style="text-align:left"><button type="button" class="cacr-tg" aria-expanded="'+(OPEN.has(e.origem)?'true':'false')+'" title="Ver as OPs desta origem" style="border:0;background:transparent;cursor:pointer;color:inherit;font:inherit;padding:0 6px 0 0">'+(OPEN.has(e.origem)?'▾':'▸')+'</button>'+esc(e.origem)+(on?' ✓':'')+'</td><td class="num">'+IN(e.c)+'</td><td class="num">'+IN(e.g)+'</td><td class="num">'+PC(e.conv)+'</td><td class="num">'+BRL(e.v)+'</td><td class="num">'+BRL(e.inv)+'</td><td class="num">'+(c.onO?BRL(e.dve):'—')+'</td><td class="num">'+(c.onP?BRL(e.dveV):'—')+'</td><td class="num" style="font-weight:700">'+BRL(e.cac)+'</td><td class="num">'+(c.onP?BRL(e.cacV):'—')+'</td>'; const ck=tr.querySelector('.cacr-ck'); ck.onclick=ev=>ev.stopPropagation(); ck.onchange=()=>{ const cur=new Set(incl||allO); if(ck.checked) cur.add(e.origem); else cur.delete(e.origem); setT([...cur]); }; const tg=tr.querySelector('.cacr-tg'); tg.onclick=ev=>{ ev.stopPropagation(); if(OPEN.has(e.origem)) OPEN.delete(e.origem); else OPEN.add(e.origem); dash.draw('cacr-out'); };
+          tb.appendChild(tr);
+          if(OPEN.has(e.origem)){ const rs=(c.gRows||[]).filter(r=>r.origem===e.origem); const dt=document.createElement('tr'); const td=document.createElement('td'); td.colSpan=11; td.style.cssText='background:var(--px-panel2);padding:10px 14px;text-align:left';
+            td.appendChild(mk('div','margin-bottom:8px;font-size:.85rem','<b>'+esc(e.origem)+'</b>: '+IN(rs.length)+' OPs ganhas · '+BRL(rs.reduce((a,r)=>a+(r.valor||0),0))+' · cidade não consta na base de OPs (só UF)')).innerHTML='<b>'+esc(e.origem)+'</b>: '+IN(rs.length)+' OPs ganhas · '+BRL(rs.reduce((a,r)=>a+(r.valor||0),0))+' · cidade não consta na base de OPs (só UF)';
+            if(rs.length){ td.appendChild(tabelaOPs(rs,300)); const bw=mk('div','margin-top:10px'); bw.appendChild(btnMapa('Ver no mapa',()=>mapModal('Heat map das OPs ganhas · '+e.origem,rs))); td.appendChild(bw); } else td.appendChild(mk('div','font-size:.85rem','Sem OPs ganhas nesta origem no filtro.'));
+            dt.appendChild(td); tb.appendChild(dt); }
+          return tr; };
         top.forEach(e=>row(e,true));
-        if(resto.length){ const t={origem:'Demais origens ('+resto.length+')',c:0,g:0,v:0,inv:0,dve:0,_k:false}; let okc=true; resto.forEach(e=>{ t.c+=e.c; t.g+=e.g; t.v+=e.v; t.inv+=(e.inv||0); t.dve+=e.dve; if(e.g>0&&e.cac==null) okc=false; }); t.conv=dv(t.g,t.c); t.cac=(c.inv>0||t.dve>0)?dv(t.inv+t.dve,t.g):null; row(t,false); }
-        if(!c.por.length){ const tr=document.createElement('tr'); tr.innerHTML='<td colspan="8">Sem OPs nesta seleção.</td>'; tb.appendChild(tr); }
+        if(!shown.length){ const tr=document.createElement('tr'); tr.innerHTML='<td colspan="11">Sem OPs nesta seleção.</td>'; tb.appendChild(tr); }
+        else{
+          // rodapé: CAC do conjunto exibido (todas as origens ou só as marcadas no filtro da tabela)
+          const T={c:0,g:0,v:0,inv:0,dve:0,dveV:0}; vis.forEach(e=>{ T.c+=e.c; T.g+=e.g; T.v+=e.v; T.inv+=(e.inv||0); T.dve+=e.dve; T.dveV+=e.dveV; });
+          const cA=(c.inv>0||T.dve>0)?T.inv+T.dve:null, cB=(c.inv>0||T.dve+T.dveV>0)?T.inv+T.dve+T.dveV:null;
+          const cacP=(cA!=null&&T.g>0)?cA/T.g:null, cacPV=(cB!=null&&T.g>0)?cB/T.g:null;
+          const cs=vis.filter(e=>e.g>0&&e.cac!=null).map(e=>e.cac); const med=cs.length?cs.reduce((a,b)=>a+b,0)/cs.length:null;
+          const lab=vis.length===shown.length?(p.korig.length?'Total das '+vis.length+' origens filtradas':'Total de todas as origens ('+vis.length+')'):'Total das '+vis.length+' origens marcadas';
+          const f1=document.createElement('tr'); f1.style.fontWeight='700'; f1.style.borderTop='2px solid var(--px-line)';
+          f1.innerHTML='<td></td><td style="text-align:left">'+esc(lab)+'</td><td class="num">'+IN(T.c)+'</td><td class="num">'+IN(T.g)+'</td><td class="num">'+PC(dv(T.g,T.c))+'</td><td class="num">'+BRL(T.v)+'</td><td class="num">'+(c.inv>0?BRL(T.inv):'—')+'</td><td class="num">'+(c.onO?BRL(T.dve):'—')+'</td><td class="num">'+(c.onP?BRL(T.dveV):'—')+'</td><td class="num">'+BRL(cacP)+'</td><td class="num">'+(c.onP?BRL(cacPV):'—')+'</td>';
+          const f2=document.createElement('tr'); f2.style.fontWeight='700';
+          f2.innerHTML='<td colspan="9" style="text-align:left">CAC médio das origens marcadas (ponderado: custo total ÷ '+IN(T.g)+' OPs ganhas)</td><td class="num">'+BRL(cacP)+'</td><td class="num">'+(c.onP?BRL(cacPV):'—')+'</td>';
+          const f3=document.createElement('tr');
+          f3.innerHTML='<td colspan="9" style="text-align:left">Média simples dos CACs por origem ('+cs.length+' origens com OP ganha; cada origem pesa igual, qualquer volume)</td><td class="num">'+BRL(med)+'</td><td></td>';
+          tf.append(f1,f2,f3);
+        }
+        if(window.__cacrHw) setTimeout(()=>window.__cacrHw(false),0);
       });
 
       dash.draw('cacr-filtros',function(el){
         const p=kp(), R=rowsK(), D=window.PX_DET, MS=window.PX_MULTI; if(!MS||!D) return;
         let clr=el.querySelector('.px-clear');
         if(!clr){ el.replaceChildren(); clr=document.createElement('button'); clr.type='button'; clr.className='px-btn px-clear'; clr.textContent='Limpar filtros';
-          clr.onclick=()=>{ const v=document.getElementById('k-vmin'); if(v) v.value=''; dash.setParams({kreps:[],korig:[],kuf:[],kprob:[],kcria:[]}); }; }
+          clr.onclick=()=>{ const v=document.getElementById('k-vmin'); if(v) v.value=''; dash.setParams({ktab:null,kreps:[],korig:[],kuf:[],kprob:[],kcria:[]}); }; }
         let bs=el.querySelector('.px-dbase');
         if(!bs){ bs=document.createElement('div'); bs.className='px-dbase';
           const lb=Object.assign(document.createElement('span'),{className:'px-ms-lab',textContent:'Data da OP (período do topo)'});
@@ -1801,14 +1943,36 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
         const rs=(sel,fn,todos)=>!sel.length?todos:(sel.length<=3?sel.map(fn||(v=>v)).join(', '):sel.slice(0,2).map(fn||(v=>v)).join(', ')+' +'+(sel.length-2));
         const t=['Visão: '+(p.kmodo==='cli'?'1ª OP ganha por cliente':'Fechado ganho'),'Período (filtro do topo): '+rs(p.kmes,v=>MES[+v-1],'todos os meses')+' de '+rs(p.kano,null,'todos os anos')+(p.kbase==='cria'?' · pela criação da OP':' · pelo fechamento da OP'),'Representante: '+rs(p.kreps,nm,'todos'),'Origem: '+rs(p.korig,null,'todas'),'UF: '+rs(p.kuf,null,'todas'),'Prob.: '+rs(p.kprob,v=>v==='sem'?'sem prob.':v+'%','todas'),'Criação: '+rs(p.kcria,null,'todos')];
         if(num('k-vmin')!=null) t.push('Valor mín.: '+BRL(num('k-vmin')));
-        t.push(dveOn()?'DVE: considerada':'DVE: desconsiderada');
+        t.push('DVE % do valor: '+(tOn('k-dve-pbtn')?'considerada':'desconsiderada')); t.push('DVE R$ por OP: '+(tOn('k-dve-obtn')?'considerada':'desconsiderada'));
         el.replaceChildren(...t.map(x=>{ const s=document.createElement('span'); s.className='px-chip'; s.textContent=x; return s; }));
       });
       IDS.forEach(i=>document.getElementById(i).addEventListener('input',()=>{ dash.draw('cacr-out'); }));
-      const tgl=()=>{ const b=document.getElementById('k-dve-btn'); const on=dveOn(); b.textContent=(on?'☑ ':'☐ ')+'Considerar DVEs (despesas variáveis) no CAC'; b.className=on?'px-xlsx':'px-btn'; };
-      document.getElementById('k-dve-btn').addEventListener('click',()=>{ const b=document.getElementById('k-dve-btn'); b.setAttribute('aria-pressed',dveOn()?'false':'true'); tgl(); dash.draw('cacr-out'); dash.draw('cacr-ativos'); }); tgl();
+      [['k-dve-pbtn','DVE: % sobre o valor ganho'],['k-dve-obtn','DVE: R$ por OP ganha']].forEach(([id,tx])=>{ const b=document.getElementById(id);
+        const tgl=()=>{ const on=tOn(id); b.textContent=(on?'☑ ':'☐ ')+tx; b.className=on?'px-xlsx':'px-btn'; const inp=document.getElementById(id==='k-dve-pbtn'?'k-dve-pct':'k-dve-op'); if(inp){ inp.disabled=!on; inp.style.opacity=on?'1':'.5'; } };
+        b.addEventListener('click',()=>{ b.setAttribute('aria-pressed',tOn(id)?'false':'true'); tgl(); dash.draw('cacr-out'); dash.draw('cacr-ativos'); }); tgl(); });
+      // Calculadora do DVE por OP: detalhado (editável) ou valor macro; OPs ganhas automáticas pelo filtro da tela
+      let hwAuto=true, hwNMan=false;
+      function hwSync(fromCalc){
+        const I=['k-hw-i1','k-hw-i2','k-hw-i3','k-hw-i4'].map(id=>num(id)||0), sum=I.reduce((a,b)=>a+b,0), mac=num('k-hw-macro')||0;
+        const sumEl=document.getElementById('k-hw-sum'); if(!sumEl) return; sumEl.textContent=BRL(sum);
+        const rd=document.querySelector('input[name="k-hw-src"]:checked'); let src=rd?rd.value:'det';
+        const tot=src==='det'?sum:mac; document.getElementById('k-hw-tot').value=tot>0?tot.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'';
+        const nEl=document.getElementById('k-hw-n'); if(!hwNMan&&klast){ nEl.value=klast.nG||''; }
+        const n=num('k-hw-n')>0?num('k-hw-n'):(klast?klast.nG:0); const r=document.getElementById('k-hw-res');
+        if(!(tot>0)){ r.textContent=''; return; }
+        if(!(n>0)){ r.textContent='Sem OPs ganhas na seleção da tela: não dá para dividir.'; return; }
+        const v=Math.round(tot/n*100)/100; r.textContent=BRL(tot)+' ÷ '+IN(n)+' OPs = '+v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+' por OP ganha';
+        if(hwAuto){ const f=document.getElementById('k-dve-op'); if(num('k-dve-op')!==v){ f.value=v; dash.draw('cacr-out'); dash.draw('cacr-ativos'); } const b=document.getElementById('k-dve-obtn'); if(fromCalc&&b&&b.getAttribute('aria-pressed')!=='true') b.click(); }
+      }
+      window.__cacrHw=hwSync;
+      ['k-hw-i1','k-hw-i2','k-hw-i3','k-hw-i4'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{ const r=document.querySelector('input[name="k-hw-src"][value="det"]'); r.checked=true; hwAuto=true; hwSync(true); }));
+      document.getElementById('k-hw-macro').addEventListener('input',()=>{ document.querySelector('input[name="k-hw-src"][value="mac"]').checked=true; hwAuto=true; hwSync(true); });
+      document.querySelectorAll('input[name="k-hw-src"]').forEach(r=>r.addEventListener('change',()=>{ hwAuto=true; hwSync(true); }));
+      document.getElementById('k-hw-n').addEventListener('input',()=>{ hwNMan=true; hwAuto=true; hwSync(true); });
+      document.getElementById('k-hw-auto').addEventListener('click',()=>{ hwNMan=false; hwAuto=true; hwSync(true); });
+      document.getElementById('k-dve-op').addEventListener('input',()=>{ hwAuto=false; });
       ['k-dve-pct','k-dve-op'].forEach(i=>document.getElementById(i).addEventListener('input',()=>{ dash.draw('cacr-out'); }));
-      document.getElementById('cacr-csv').addEventListener('click',()=>{ if(!klast) return; const c=klast; const r=[['Origem do lead','OPs criadas',(klast&&klast.p.kmodo==='cli')?'Clientes novos':'OPs ganhas','Ganhas/criadas (%)','Valor ganho (R$)','Investimento rateado (R$)','DVE (R$)','CAC de fato (R$)'],...c.por.map(e=>[e.origem,e.c,e.g,e.conv==null?'':(e.conv*100).toFixed(1),e.v.toFixed(2),e.inv==null?'':e.inv.toFixed(2),c.on?e.dve.toFixed(2):'',e.cac==null?'':e.cac.toFixed(2)]),[],['Seleção','OPs ganhas',c.nG,'','Valor ganho',c.valor.toFixed(2)],['Investimento atribuído',c.invSel==null?'':c.invSel.toFixed(2),'DVE considerada',c.on?c.dve.toFixed(2):'não','CAC de fato',c.cac==null?'':c.cac.toFixed(2)],['Meses de custo',c.M]];
+      document.getElementById('cacr-csv').addEventListener('click',()=>{ if(!klast) return; const c=klast; const r=[['Origem do lead','OPs criadas',(klast&&klast.p.kmodo==='cli')?'Clientes novos':'OPs ganhas','Ganhas/criadas (%)','Valor ganho (R$)','Investimento rateado (R$)','DVE por OP (R$)','DVE % do valor (R$)','CAC de fato (R$)','CAC + custo da venda (R$)'],...(c.p.korig.length?c.por.filter(e=>c.p.korig.indexOf(e.origem)>=0):c.por).map(e=>[e.origem,e.c,e.g,e.conv==null?'':(e.conv*100).toFixed(1),e.v.toFixed(2),e.inv==null?'':e.inv.toFixed(2),c.onO?e.dve.toFixed(2):'',c.onP?e.dveV.toFixed(2):'',e.cac==null?'':e.cac.toFixed(2),(c.onP&&e.cacV!=null)?e.cacV.toFixed(2):'']),[],['Seleção','OPs ganhas',c.nG,'','Valor ganho',c.valor.toFixed(2)],['Investimento atribuído',c.invSel==null?'':c.invSel.toFixed(2),'DVE por OP',c.onO?c.dve.toFixed(2):'não','DVE % do valor',c.onP?c.dveV.toFixed(2):'não','CAC de fato',c.cac==null?'':c.cac.toFixed(2),'CAC + custo da venda',(c.onP&&c.cacV!=null)?c.cacV.toFixed(2):''],['Meses de custo',c.M]];
         const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+r.map(x=>x.map(v=>String(v).indexOf(';')>=0?'"'+v+'"':v).join(';')).join('\n')],{type:'text/csv'})); a.download='cac_de_fato_por_origem.csv'; a.click(); });
     })();
 
