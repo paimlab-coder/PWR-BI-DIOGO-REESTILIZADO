@@ -683,6 +683,14 @@ Total de leads no território: 8"><span class="pos">29</span><span class="nm">Re
           <button type="button" class="px-xlsx" id="cac-csv">⬇ Exportar CSV</button>
         </div>
         <div id="cac-out" data-draw="cac-out" data-source="lsel"></div>
+        <div class="px-card px-fcard" id="cacr-filtros-card" style="position:static;margin-top:18px">
+          <h2>CAC de fato — pelas OPs convertidas (Fechado ganho)</h2>
+          <p class="note">Usa as OPs da aba “Detalhe de OPs”. <b>CAC de fato</b> = investimento do período (custos informados acima × meses) atribuído à seleção ÷ nº de OPs em <b>Fechado ganho</b>. Os filtros abaixo são próprios desta seção e não alteram as outras abas.</p>
+          <div class="px-fbar" data-draw="cacr-filtros"></div>
+          <div class="px-chips" data-draw="cacr-ativos"></div>
+          <div><button type="button" class="px-xlsx" id="cacr-csv">⬇ Exportar CSV (por origem)</button></div>
+        </div>
+        <div id="cacr-out" data-draw="cacr-out"></div>
       </section>
       <section class="px-tab" id="pg-ops" role="tabpanel" hidden="">
         <div class="px-xf vazio" id="xf-ops" data-draw="xf-ops"></div>
@@ -1612,11 +1620,12 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
         +k('Custo por oportunidade',BRL(dv(c.pre,c.ops_n)),IN(c.ops_n)+' OPs criadas')
         +k('Conversão OP → cliente',PC(dv(c.cli,c.ops_n)),'Aproveitamento pelos reps: '+PC(c.aprov))
         +k('ROI da aquisição',PC(c.roi),c.margem==null?'informe a margem (%)':'margem atribuída '+BRL(c.margem))+'</div>'
-        +'<div class="px-card"><h2>Funil × custo por etapa</h2><p class="note">Custo por etapa = custo da operação dividido pelo volume da etapa. '+(w>0?'Maior perda de eficiência: <b class="bad">'+st[w][0]+'</b> ('+PC(wv)+' da etapa anterior).':'Preencha os dados para identificar a etapa crítica.')+'</p><div class="px-tablewrap"><table class="px-table"><thead><tr><th>Etapa</th><th>Responsável</th><th>Volume</th><th>% da etapa anterior</th><th>Custo por unidade</th></tr></thead><tbody>'
+        +'<details id="cac-funil" style="margin-top:14px"'+(window.__cacFunilOpen?' open':'')+'><summary class="px-xlsx" style="list-style:none;display:inline-block;cursor:pointer">▸ Ver detalhe — funil × custo por etapa, composição e interpretação</summary><div class="px-card" style="margin-top:12px"><h2>Funil × custo por etapa</h2><p class="note">Custo por etapa = custo da operação dividido pelo volume da etapa. '+(w>0?'Maior perda de eficiência: <b class="bad">'+st[w][0]+'</b> ('+PC(wv)+' da etapa anterior).':'Preencha os dados para identificar a etapa crítica.')+'</p><div class="px-tablewrap"><table class="px-table"><thead><tr><th>Etapa</th><th>Responsável</th><th>Volume</th><th>% da etapa anterior</th><th>Custo por unidade</th></tr></thead><tbody>'
         +st.map((r,i)=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+IN(r[2])+' <span class="cac-bar" style="width:'+Math.round(60*dv(r[2],st[0][2])||0)+'px"></span></td><td'+(i===w?' class="bad"':'')+'>'+PC(r[3])+'</td><td>'+BRL(r[4])+'</td></tr>').join('')+'</tbody></table></div></div>'
         +'<div class="px-card"><h2>Composição do investimento</h2><div class="px-tablewrap"><table class="px-table"><thead><tr><th>Recurso</th><th>Custo no período</th><th>% do total</th></tr></thead><tbody>'
         +[['BDR',c.bdr],['SDR',c.sdr],['Tecnologia e marketing',c.tec],['Representantes',c.rp],['Gestão comercial',c.ges]].map(r=>'<tr><td>'+r[0]+'</td><td>'+BRL(r[1])+'</td><td>'+PC(dv(r[1],c.total))+'</td></tr>').join('')
-        +'</tbody></table></div><p class="note">Fórmulas: CAC = investimento total ÷ clientes novos · CPL/CPQL/CPO = custo de pré-vendas (BDR + SDR + tecnologia) ÷ leads / qualificados / OPs · ROI = (margem atribuída − investimento) ÷ investimento. Clientes = OPs “Fechado Ganho” no período (ou o valor informado). Divisões sem base mostram “—”. A análise por coorte (mês da OP × mês do fechamento) ainda não está nesta versão.</p></div>'+interp(c,st,w,wv);
+        +'</tbody></table></div><p class="note">Fórmulas: CAC = investimento total ÷ clientes novos · CPL/CPQL/CPO = custo de pré-vendas (BDR + SDR + tecnologia) ÷ leads / qualificados / OPs · ROI = (margem atribuída − investimento) ÷ investimento. Clientes = OPs “Fechado Ganho” no período (ou o valor informado). Divisões sem base mostram “—”. A análise por coorte (mês da OP × mês do fechamento) ainda não está nesta versão.</p></div>'+interp(c,st,w,wv)+'</details>';
+      const fd=el.querySelector('#cac-funil'); if(fd) fd.addEventListener('toggle',()=>{ window.__cacFunilOpen=fd.open; });
     }
 
     const SUM=[["O que é CAC?", "Custo de Aquisição de Cliente: quanto, em média, custa conquistar um novo cliente.", "Mostra se a operação comercial é eficiente e sustentável.", "Investimento de R$ 300 mil e 6 clientes novos = CAC de R$ 50 mil."], ["O que é investimento total?", "Soma do custo (na parcela dedicada à aquisição) de BDR, SDR, representantes, gestão, tecnologia e marketing no período.", "É a base de todos os custos unitários.", "BDR + SDR + ferramentas + parte dos representantes e da gestão."], ["O que é BDR?", "Business Development Representative: prospecta empresas e origina leads e oportunidades.", "Abastece o início do funil.", "O BDR liga para indústrias que podem precisar de porta-pallet."], ["O que é SDR?", "Sales Development Representative: recebe o lead, faz o primeiro contato e qualifica.", "Evita que o representante perca tempo com leads fracos.", "O SDR confirma necessidade, prazo e porte e encaminha a OP."], ["O que são representantes?", "Profissionais que atendem as oportunidades, enviam orçamentos e negociam até o fechamento.", "Respondem pelas etapas finais e pelos clientes conquistados.", "O representante recebe a OP, solicita o orçamento e acompanha a proposta."], ["O que é percentual de aquisição?", "Parcela do custo de um recurso dedicada a conquistar clientes novos.", "Evita contar como aquisição o que é atendimento da base atual.", "Representante com 30% do tempo em novos clientes: 30%."], ["O que são encargos e benefícios?", "Percentual sobre o salário que representa o custo real do funcionário (impostos, vale, plano etc.).", "Mostra o custo total sem lançar encargos e benefícios duas vezes.", "Salário de R$ 4.000 com 70% = custo de R$ 6.800 por mês."], ["O que é margem de contribuição?", "Percentual da receita que sobra após custos e despesas variáveis.", "Mede o retorno da aquisição; o faturamento bruto não substitui a margem.", "Venda de R$ 1 milhão com margem de 25% = R$ 250 mil."], ["O que é lead?", "Contato ou empresa que demonstrou interesse ou foi identificada como potencial.", "É a entrada do funil.", "Formulário do site ou contato de feira."], ["O que é lead qualificado?", "Lead que o SDR confirmou ter necessidade e perfil. No painel, usa-se o lead convertido.", "Mostra a qualidade do que o BDR gera.", "Empresa com projeto de armazenagem e prazo definido."], ["O que é oportunidade (OP)?", "Negociação comercial aberta, com potencial de venda.", "Quando o trabalho de engenharia e orçamento começa.", "OP de um sistema pushback para um centro de distribuição."], ["O que significa OP aceita?", "OP encaminhada que o representante aceitou atender.", "Mede o aproveitamento do trabalho do SDR pelos representantes.", "80 OPs encaminhadas e 60 aceitas = 75,00%."], ["O que significa OP Fechado Ganho?", "OP que virou venda, ou seja, cliente conquistado.", "Define o número de clientes novos usado no CAC.", "Pedido fechado de um mezanino."], ["O que é CPL?", "Custo por lead: custo de pré-vendas ÷ leads gerados.", "Mede o custo de gerar interesse.", "R$ 30 mil ÷ 600 leads = R$ 50."], ["O que é CPQL?", "Custo por lead qualificado: custo de pré-vendas ÷ leads qualificados.", "Mostra o custo de gerar contatos com potencial real.", "R$ 30 mil ÷ 150 = R$ 200."], ["O que é CPO?", "Custo por oportunidade: custo de pré-vendas ÷ OPs geradas.", "Mostra quanto custa colocar uma negociação em andamento.", "R$ 30 mil ÷ 60 OPs = R$ 500."], ["O que é conversão OP → cliente?", "Percentual das OPs que viram clientes.", "Indica a eficiência das etapas de orçamento, proposta e negociação.", "6 clientes ÷ 60 OPs = 10,00%."], ["O que é ROI da aquisição?", "(Margem atribuída − investimento) ÷ investimento. Se for negativo, a aquisição ainda não se pagou.", "Mostra se o investimento retornou em margem.", "Margem de R$ 450 mil e investimento de R$ 300 mil = 50,00%."], ["O que significa custo por etapa?", "Custo da operação dividido pelo volume de cada etapa do funil.", "Mostra onde cada unidade é mais cara. Não é o mesmo que a etapa com mais perda.", "A etapa pode ter custo alto por unidade e perder poucos itens."], ["Como interpretar os resultados?", "Veja o CAC, a etapa de maior perda percentual e o ROI juntos, e observe o aviso de confiabilidade.", "Priorizar onde melhorar: qualificação, aproveitamento ou fechamento.", "Conversão baixa de OP em cliente aponta para orçamento e negociação."]]; const lst=document.getElementById('cac-list'), md=document.getElementById('cac-modal');
@@ -1628,6 +1637,127 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
     IDS.forEach(i=>document.getElementById(i).addEventListener('input',()=>{ render(document.getElementById('cac-out')); }));
     document.getElementById('cac-csv').addEventListener('click',()=>{ if(!last||!last.st) return; const r=[['Etapa','Responsável','Volume','% etapa anterior','Custo por unidade'],...last.st.map(x=>[x[0],x[1],x[2],x[3]==null?'':(x[3]*100).toFixed(1),x[4]==null?'':x[4].toFixed(2)]),[],['Investimento total',last.total],['CAC',dv(last.total,last.cli)??''],['Meses',last.M]];
       const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+r.map(x=>x.join(';')).join('\n')],{type:'text/csv'})); a.download='cac_funil.csv'; a.click(); });
+
+    /* ===== CAC de fato: OPs convertidas (Fechado ganho) com filtros próprios (ano, mês, representante, origem, UF) ===== */
+    (function(){
+      const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+      const HOJE_M='2026-11';
+      const DEFK={kano:['2026'],kmes:['11'],kreps:[],korig:[],kuf:[]};
+      const KL=['kano','kmes','kreps','korig','kuf'];
+      const lst=(v,d)=>v==null?d.slice():(Array.isArray(v)?v.map(String).filter(x=>x!==''):[]);
+      const kp=()=>{ const p=dash.params()||{}; const o={kbase:p.kbase==='cria'?'cria':'fech'}; KL.forEach(k=>{ o[k]=lst(p[k],DEFK[k]); }); return o; };
+      const dtk=(r,p)=>p.kbase==='cria'?(r.cm?r.cm+'-01':null):r.data;
+      const okPer=(d,p)=>!!d&&(!p.kano.length||p.kano.indexOf(d.slice(0,4))>=0)&&(!p.kmes.length||p.kmes.indexOf(String(+d.slice(5,7)))>=0);
+      const rowsK=()=>{ const q=dash.data('detops'); return q.status==='ok'?q.data:[]; };
+      const outros=(r,p)=>(!p.kreps.length||p.kreps.indexOf(r.rid)>=0)&&(!p.kuf.length||p.kuf.indexOf(r.uf)>=0);
+      const dorig=(r,p)=>!p.korig.length||p.korig.indexOf(r.origem)>=0;
+      const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      const pesM=(q,s,e,a)=>(g(q)||0)*(g(s)||0)*(1+(g(e)||0)/100)*((g(a)??100)/100);
+      const totM=(c,a)=>(g(c)||0)*((g(a)??100)/100);
+      let klast=null;
+
+      function kcalc(){
+        const p=kp(), R=rowsK(), G='Fechado Ganho';
+        const gAll=R.filter(r=>r.fase===G&&okPer(dtk(r,p),p)&&outros(r,p));
+        const cAll=R.filter(r=>okPer(r.cm?r.cm+'-01':null,p)&&outros(r,p));
+        const gSel=gAll.filter(r=>dorig(r,p)), cSel=cAll.filter(r=>dorig(r,p));
+        // meses do período (para multiplicar o custo mensal)
+        let mn='9999-99'; R.forEach(r=>{ if(r.cm&&r.cm<mn) mn=r.cm; }); let auto=0;
+        if(mn!=='9999-99'){ let [y,mo]=mn.split('-').map(Number); while((y+'-'+String(mo).padStart(2,'0'))<=HOJE_M){ if(okPer(y+'-'+String(mo).padStart(2,'0')+'-01',p)) auto++; mo++; if(mo>12){ mo=1; y++; } } }
+        auto=auto||1;
+        const mi=document.getElementById('k-m'); if(mi) mi.placeholder='automático: '+auto;
+        const M=(mi&&mi.value!==''&&+mi.value>0)?+mi.value:auto;
+        const mensal=pesM('c-bq','c-bs','c-be','c-ba')+pesM('c-sq','c-ss','c-se','c-sa')+totM('c-tc','c-ta')+totM('c-rc','c-ra')+totM('c-gc','c-ga');
+        const inv=mensal*M;
+        const share=cAll.length?cSel.length/cAll.length:null;
+        const invSel=(inv>0&&share!=null)?inv*share:null;
+        const valor=gSel.reduce((a,o)=>a+(o.valor||0),0);
+        const mg=g('c-mg'); const margem=mg==null?null:valor*mg/100;
+        // por origem (respeita todos os filtros, menos o de origem)
+        const m=new Map(); const ent=k=>{ let e=m.get(k); if(!e){ e={origem:k,c:0,g:0,v:0}; m.set(k,e); } return e; };
+        cAll.forEach(r=>{ ent(r.origem).c++; }); gAll.forEach(r=>{ const e=ent(r.origem); e.g++; e.v+=(r.valor||0); });
+        const por=[...m.values()].map(e=>{ const iv=(inv>0&&cAll.length&&e.c>0)?inv*e.c/cAll.length:null; return Object.assign(e,{inv:iv,cac:dv(iv,e.g),conv:dv(e.g,e.c)}); }).sort((a,b)=>b.g-a.g||b.c-a.c);
+        const semOrig=gAll.filter(r=>r.origem==='Não informada').length;
+        return {p,M,auto,mensal,inv,share,invSel,nG:gSel.length,nC:cSel.length,nGall:gAll.length,nCall:cAll.length,valor,margem,
+          cac:dv(invSel,gSel.length),porR1:dv(invSel,valor),roi:(margem!=null&&invSel>0)?(margem-invSel)/invSel:null,por,semOrig};
+      }
+
+      dash.draw('cacr-out',function(el){
+        const c=kcalc(); klast=c; const p=c.p;
+        const kk=(t,v,s)=>'<div class="px-kpi"><h3>'+t+'</h3><div class="px-kv" style="font-size:1.15rem;white-space:nowrap">'+v+'</div><div class="px-ks">'+s+'</div></div>';
+        const per=(p.kmes.length?(p.kmes.length<=3?p.kmes.map(v=>MES[+v-1]).join(', '):p.kmes.length+' meses'):'todos os meses')+' de '+(p.kano.length?p.kano.join(', '):'todos os anos');
+        const sem=c.inv>0?'':' · informe os custos acima';
+        let h='<div class="px-kpis">'
+          +kk('OPs Fechado ganho',IN(c.nG),per+' ('+(p.kbase==='cria'?'pela criação':'pelo fechamento')+')')
+          +kk('Valor ganho',BRL(c.valor),'Ticket médio '+BRL(dv(c.valor,c.nG)))
+          +kk('Investimento atribuído',BRL(c.invSel),c.M+' mes'+(c.M===1?'':'es')+' · '+(c.share==null?'sem OPs criadas':PC(c.share)+' das OPs criadas ('+IN(c.nC)+' de '+IN(c.nCall)+')')+sem)
+          +kk('CAC de fato',BRL(c.cac),'investimento ÷ '+IN(c.nG)+' OPs ganhas')
+          +kk('Valor ganho por R$ 1 investido',c.porR1==null||c.porR1===0?'—':(1/c.porR1).toLocaleString('pt-BR',{maximumFractionDigits:0})+'×','valor ganho ÷ investimento atribuído')
+          +kk('ROI da aquisição',PC(c.roi),c.margem==null?'informe a margem (%) acima':'margem atribuída '+BRL(c.margem))
+          +'</div>';
+        // interpretação
+        const f=[]; const pcOrig=dv(c.semOrig,c.nGall);
+        f.push('<b>Fato:</b> '+IN(c.nG)+' OPs em Fechado ganho no filtro, somando '+BRL(c.valor)+'.');
+        f.push(c.cac!=null?'<b>Fato:</b> CAC de fato de <b>'+BRL(c.cac)+'</b> por OP ganha ('+BRL(c.invSel)+' ÷ '+IN(c.nG)+').':(c.inv>0?'O CAC não pôde ser calculado: não há OPs ganhas ou OPs criadas nesta seleção.':'Nenhum custo foi informado; preencha os custos acima para calcular o CAC.'));
+        f.push('<b>Estimativa:</b> o custo não é medido por canal. Ele é rateado pela participação da seleção nas OPs <b>criadas</b> no mesmo período'+(c.share!=null?' ('+PC(c.share)+')':'')+'. Origens que criam muitas OPs e ganham poucas ficam com CAC mais alto.');
+        if(pcOrig!=null&&pcOrig>=0.3) f.push('<b>Atenção:</b> '+PC(pcOrig)+' das OPs ganhas do período ('+IN(c.semOrig)+' de '+IN(c.nGall)+') estão com origem “Não informada”. Sem a origem preenchida no Salesforce, a leitura por canal fica incompleta.');
+        if(c.nG>0&&c.nG<5) f.push('<b>Confiabilidade:</b> só '+c.nG+' OPs ganhas; o CAC é instável com tão poucas OPs.');
+        h+='<div class="px-card"><h2>CAC de fato por origem do lead</h2><p class="note">Respeita os filtros acima, exceto Origem (para comparar todas). Clique numa linha para filtrar a origem. “Ganhas ÷ criadas” compara OPs ganhas e criadas no mesmo período; não é conversão de coorte.</p><div class="px-tablewrap"><table class="px-table" id="cacr-tbl"><thead><tr><th>Origem do lead</th><th class="num">OPs criadas</th><th class="num">OPs ganhas</th><th class="num">Ganhas ÷ criadas</th><th class="num">Valor ganho</th><th class="num">Investimento rateado</th><th class="num">CAC de fato</th></tr></thead><tbody></tbody></table></div></div>'
+          +'<div class="px-card"><h2>INTERPRETAÇÃO DOS RESULTADOS</h2><ul>'+f.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>';
+        el.innerHTML=h;
+        const tb=el.querySelector('#cacr-tbl tbody'); const top=c.por.slice(0,15), resto=c.por.slice(15);
+        const row=(e,click)=>{ const tr=document.createElement('tr'); const on=p.korig.indexOf(e.origem)>=0; if(click){ tr.style.cursor='pointer'; tr.title='Clique para filtrar esta origem'; tr.onclick=()=>{ const cur=p.korig.slice(); const i=cur.indexOf(e.origem); if(i>=0) cur.splice(i,1); else cur.push(e.origem); dash.setParams({korig:cur}); }; }
+          if(on) tr.style.fontWeight='700';
+          tr.innerHTML='<td>'+esc(e.origem)+(on?' ✓':'')+'</td><td class="num">'+IN(e.c)+'</td><td class="num">'+IN(e.g)+'</td><td class="num">'+PC(e.conv)+'</td><td class="num">'+BRL(e.v)+'</td><td class="num">'+BRL(e.inv)+'</td><td class="num">'+BRL(e.cac)+'</td>'; return tb.appendChild(tr); };
+        top.forEach(e=>row(e,true));
+        if(resto.length){ const t={origem:'Demais origens ('+resto.length+')',c:0,g:0,v:0,inv:0}; resto.forEach(e=>{ t.c+=e.c; t.g+=e.g; t.v+=e.v; t.inv+=(e.inv||0); }); t.conv=dv(t.g,t.c); t.cac=(c.inv>0)?dv(t.inv,t.g):null; row(t,false); }
+        if(!c.por.length){ const tr=document.createElement('tr'); tr.innerHTML='<td colspan="7">Sem OPs nesta seleção.</td>'; tb.appendChild(tr); }
+      });
+
+      dash.draw('cacr-filtros',function(el){
+        const p=kp(), R=rowsK(), D=window.PX_DET, MS=window.PX_MULTI; if(!MS||!D) return;
+        let clr=el.querySelector('.px-clear');
+        if(!clr){ el.replaceChildren(); clr=document.createElement('button'); clr.type='button'; clr.className='px-btn px-clear'; clr.textContent='Limpar filtros';
+          clr.onclick=()=>dash.setParams({kano:[],kmes:[],kreps:[],korig:[],kuf:[]}); }
+        let bs=el.querySelector('.px-dbase');
+        if(!bs){ bs=document.createElement('div'); bs.className='px-dbase';
+          const lb=Object.assign(document.createElement('span'),{className:'px-ms-lab',textContent:'Ano/Mês pela data de'});
+          const sg=document.createElement('div'); sg.className='px-seg';
+          [['fech','Fechamento'],['cria','Criação']].forEach(([k,t])=>{ const b=Object.assign(document.createElement('button'),{type:'button',textContent:t}); b.setAttribute('data-b',k); b.onclick=()=>dash.setParams({kbase:k}); sg.appendChild(b); });
+          bs.append(lb,sg); el.insertBefore(bs,el.firstChild); }
+        bs.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('data-b')===p.kbase?'true':'false'));
+        const anos=[...new Set(R.flatMap(r=>[r.cm&&r.cm.slice(0,4),r.data&&r.data.slice(0,4)]).filter(Boolean))].sort();
+        MS(el,{key:'k-ano',label:'Ano',opts:anos.map(a=>[a,a]),sel:p.kano,onChange:a=>dash.setParams({kano:a})});
+        MS(el,{key:'k-mes',label:'Mês',opts:MES.map((m,i)=>[String(i+1),m]),sel:p.kmes,onChange:a=>dash.setParams({kmes:a}),resumo:s=>s.length<=3?s.map(v=>MES[+v-1].slice(0,3)).join(', '):s.length+' meses'});
+        const reps=(dash.data('replist').data||[]).filter(r=>r.id&&r.id!=='r00').slice().sort((a,b)=>String(a.rep).localeCompare(String(b.rep),'pt-BR'));
+        MS(el,{key:'k-rep',label:'Representante',opts:reps.map(r=>[r.id,r.rep]),sel:p.kreps,onChange:a=>dash.setParams({kreps:a})});
+        const oc=new Map(); R.filter(r=>r.fase==='Fechado Ganho'&&okPer(dtk(r,p),p)&&outros(r,p)).forEach(r=>oc.set(r.origem,(oc.get(r.origem)||0)+1));
+        p.korig.forEach(o=>{ if(!oc.has(o)) oc.set(o,0); });
+        const origs=[...oc.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+        MS(el,{key:'k-orig',label:'Origem do lead',opts:origs.map(o=>[o,o+' ('+oc.get(o)+')']),sel:p.korig,todosTxt:'Todas',onChange:a=>dash.setParams({korig:a}),
+          resumo:s=>D.ehADR(s,origs)?'Inbound ADR':s.length+' selecionadas',
+          extras:[{label:'Inbound ADR',list:()=>origs.filter(o=>D.ADR_FORA.indexOf(o)<0)},{label:'Só com origem',list:()=>origs.filter(o=>o!=='Não informada')}]});
+        const ufs=[...new Set(R.map(r=>r.uf).filter(Boolean))].sort();
+        MS(el,{key:'k-uf',label:'UF',opts:ufs.map(u=>[u,u]),sel:p.kuf,todosTxt:'Todas',onChange:a=>dash.setParams({kuf:a}),resumo:s=>s.length<=4?s.join(', '):s.length+' UFs'});
+        let mw=el.querySelector('#k-m-w');
+        if(!mw){ mw=document.createElement('div'); mw.id='k-m-w'; mw.className='px-ms';
+          const lb=Object.assign(document.createElement('span'),{className:'px-ms-lab',textContent:'Meses de custo'});
+          const inp=document.createElement('input'); inp.type='number'; inp.min='0'; inp.step='any'; inp.id='k-m'; inp.className='px-ms-btn'; inp.style.cursor='text'; inp.style.padding='7px 10px';
+          inp.title='Nº de meses de custo considerados no período. Vazio = automático (meses do período filtrado).';
+          inp.addEventListener('input',()=>dash.draw('cacr-out')); mw.append(lb,inp); el.appendChild(mw); }
+        el.appendChild(clr);
+      });
+      dash.draw('cacr-ativos',function(el){
+        const p=kp(), D=window.PX_DET; if(!D) return; const reps=dash.data('replist').data||[];
+        const nm=id=>{ const r=reps.find(x=>x.id===id); return r?r.rep:id; };
+        const rs=(sel,fn,todos)=>!sel.length?todos:(sel.length<=3?sel.map(fn||(v=>v)).join(', '):sel.slice(0,2).map(fn||(v=>v)).join(', ')+' +'+(sel.length-2));
+        const t=['Visão: Fechado ganho','Ano: '+rs(p.kano,null,'todos')+(p.kbase==='cria'?' (criação)':' (fechamento)'),'Mês: '+rs(p.kmes,v=>MES[+v-1],'todos'),'Representante: '+rs(p.kreps,nm,'todos'),'Origem: '+rs(p.korig,null,'todas'),'UF: '+rs(p.kuf,null,'todas')];
+        el.replaceChildren(...t.map(x=>{ const s=document.createElement('span'); s.className='px-chip'; s.textContent=x; return s; }));
+      });
+      IDS.forEach(i=>document.getElementById(i).addEventListener('input',()=>{ dash.draw('cacr-out'); }));
+      document.getElementById('cacr-csv').addEventListener('click',()=>{ if(!klast) return; const c=klast; const r=[['Origem do lead','OPs criadas','OPs ganhas','Ganhas/criadas (%)','Valor ganho (R$)','Investimento rateado (R$)','CAC de fato (R$)'],...c.por.map(e=>[e.origem,e.c,e.g,e.conv==null?'':(e.conv*100).toFixed(1),e.v.toFixed(2),e.inv==null?'':e.inv.toFixed(2),e.cac==null?'':e.cac.toFixed(2)]),[],['Seleção','OPs ganhas',c.nG,'','Valor ganho',c.valor.toFixed(2)],['Investimento atribuído',c.invSel==null?'':c.invSel.toFixed(2),'','CAC de fato',c.cac==null?'':c.cac.toFixed(2)],['Meses de custo',c.M]];
+        const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+r.map(x=>x.map(v=>String(v).indexOf(';')>=0?'"'+v+'"':v).join(';')).join('\n')],{type:'text/csv'})); a.download='cac_de_fato_por_origem.csv'; a.click(); });
+    })();
   })();
   dash.draw('bases-cards',box=>{ const q=dash.data('bases'); if(q.status!=='ok'){ box.replaceChildren(); return; }
     box.replaceChildren(...q.data.map(b=>{ const bt=document.createElement('button'); bt.setAttribute('aria-current', b.id===window.PX_BASE?'true':'false');
@@ -1839,6 +1969,7 @@ dash.calc('dlist', {inputs:['detops'], title:'Detalhe de OPs — lista',
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape') document.querySelectorAll('.px-ms-pop').forEach(x => { x.hidden = true; }); });
   }
 
+  window.PX_MULTI = multi;
   // Barra de visão (botões)
   dash.draw('det-views', el => {
     const p = D.prm();
