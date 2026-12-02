@@ -35,6 +35,27 @@
   let tmr=null; window.addEventListener('resize',()=>{ clearTimeout(tmr); tmr=setTimeout(drawAll,150); });
 })();
 </script>
+<style id="cac-arte-css">
+#cac-arte[hidden],#ranking[hidden]{display:none!important}
+#cac-arte svg{overflow:visible;display:block;max-width:300px;margin:6px auto 0}
+#cac-arte .cl{font:700 11px system-ui,sans-serif;fill:var(--px-muted);letter-spacing:.06em;text-transform:uppercase}
+#cac-arte .cw{font:600 12px system-ui,sans-serif;fill:#fff}
+#cac-arte .cc circle{fill:url(#ccg);stroke:#b9820a;stroke-width:1}
+#cac-arte .cc text{font:800 9px system-ui,sans-serif;fill:#7a5300;text-anchor:middle}
+#cac-arte .cc{animation:cacfall 4.2s cubic-bezier(.5,0,.8,.6) infinite;transform:translate(var(--x),0);opacity:0}
+@keyframes cacfall{0%{transform:translate(var(--x),-10px) rotateY(0);opacity:0}10%{opacity:1}70%{opacity:1;transform:translate(calc(var(--x) * .55),95px) rotateY(540deg)}100%{transform:translate(calc(var(--x) * .2),135px) rotateY(900deg);opacity:0}}
+#cac-arte .ld{fill:#fff;opacity:0;animation:cacld 4.2s ease-in infinite;transform:translate(var(--x),0)}
+@keyframes cacld{0%{transform:translate(var(--x),-60px);opacity:0}15%{opacity:.95}55%{opacity:.9;transform:translate(calc(var(--x) * .35),70px)}80%{opacity:.9;transform:translate(0,150px)}100%{transform:translate(0,200px);opacity:0}}
+#cac-arte .sheen{animation:cacsheen 5s linear infinite}
+@keyframes cacsheen{from{transform:translateX(0) skewX(-20deg)}to{transform:translateX(330px) skewX(-20deg)}}
+#cac-arte .pulse{transform-origin:center;transform-box:fill-box;animation:cacpulse 2.1s ease-out infinite}
+@keyframes cacpulse{0%{transform:scale(.8);opacity:.5}100%{transform:scale(1.5);opacity:0}}
+#cac-arte .cust{animation:cacpop 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes cacpop{0%,55%{transform:translate(130px,398px) scale(1)}70%{transform:translate(130px,398px) scale(1.12)}85%,100%{transform:translate(130px,398px) scale(1)}}
+#cac-arte .drip{stroke-dasharray:4 5;animation:cacdash 1s linear infinite}
+@keyframes cacdash{to{stroke-dashoffset:-9}}
+@media (prefers-reduced-motion:reduce){#cac-arte *{animation:none!important}#cac-arte .cc,#cac-arte .ld{opacity:.9}}
+</style>
 </head>
 <body>
 <div id="dash-root">
@@ -350,13 +371,6 @@
 .px-kpi[role=button]:hover{outline:2px solid var(--px-a1);outline-offset:-2px}.px-kpi[role=button]:focus-visible{outline:3px solid var(--px-a2)}
 .px-table tr[aria-current=true]{background:var(--px-soft)}
 
-/* ===== Temas extras (tendencias de mercado) ===== */
-/* Esmeralda Noturno: modo escuro slate + esmeralda e azul-ceu (estilo SaaS moderno) */
-.px.t-esmeralda{--px-bg:#0B1220;--px-panel:#111B2E;--px-panel2:#16233B;--px-fg:#E8EEF8;--px-muted:#93A4BF;--px-line:#24324D;--px-a1:#10B981;--px-a2:#38BDF8;--px-a3:#6EE7B7;--px-soft:#1F3B4D;--px-good:#34D399;--px-bad:#FB7185;--px-sel:rgba(16,185,129,.16);--px-on:#04231A;--px-serif:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--px-sans:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--px-tip:#16233B;--px-logo:#FFFFFF}
-/* Indigo Vibrante: claro com indigo + rosa (estilo fintech/produto) */
-.px.t-indigo{--px-bg:#F5F6FE;--px-panel:#FFFFFF;--px-panel2:#F2F3FD;--px-fg:#1B1840;--px-muted:#625F85;--px-line:#E3E5F6;--px-a1:#4F46E5;--px-a2:#EC4899;--px-a3:#A5B4FC;--px-soft:#DFE3FA;--px-good:#0F8A5F;--px-bad:#C2263F;--px-sel:rgba(79,70,229,.08);--px-on:#FFFFFF;--px-serif:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--px-sans:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--px-tip:#FFFFFF;--px-logo:#06418A}
-/* Teal & Ambar: claro quente com verde-petroleo + ambar (estilo sustentavel/premium) */
-.px.t-teal{--px-bg:#F3F1EB;--px-panel:#FFFFFF;--px-panel2:#F8F6F0;--px-fg:#12302B;--px-muted:#5E716D;--px-line:#E2DED3;--px-a1:#0F766E;--px-a2:#D97706;--px-a3:#8FCFC7;--px-soft:#D8E8E4;--px-good:#15803D;--px-bad:#B91C1C;--px-sel:rgba(15,118,110,.09);--px-on:#FFFFFF;--px-serif:Georgia,'Times New Roman',serif;--px-sans:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--px-tip:#FFFFFF;--px-logo:#06418A}
 
 .px-mbar{display:flex;flex-direction:column;gap:8px;margin:10px 0 2px}
 .px-mrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
@@ -381,11 +395,6 @@
 /* filtros Origem e Pipeline: mesmo rotulo, mesma grade */
 #leads-origens .px-xf-lbl,#leads-pipeline .px-xf-lbl{display:inline-block;min-width:78px}
 #leads-origens,#leads-pipeline{padding-left:16px;padding-right:16px}
-/* Azul Executivo com acento Indigo Vibrante nos filtros de leads e do mapa */
-.px.t-marinho #leads-origens .px-obtn[aria-pressed=true],.px.t-marinho #leads-pipeline .px-obtn[aria-pressed=true],.px.t-marinho #mapa-prod .px-obtn[aria-pressed=true],
-.px.t-marinho .px-modal .px-mb[aria-pressed=true],.px.t-marinho .px-orig-todas[aria-pressed=true]{background:#4F46E5;border-color:#4F46E5;color:#FFFFFF}
-.px.t-marinho .px-modal .px-mb:hover,.px.t-marinho #leads-pipeline .px-obtn:hover,.px.t-marinho #leads-origens .px-obtn:hover{border-color:#4F46E5}
-.px.t-marinho .px-modal .px-mb-cta{color:#4F46E5}
 </style>
 
 <div class="px t-marinho" id="painel">
@@ -431,9 +440,6 @@
       <button class="px-tbtn" data-theme="t-marinho" aria-pressed="true"><i style="background:linear-gradient(135deg,#FFFFFF 50%,#06418A 50%)"></i>Azul Executivo</button>
       <button class="px-tbtn" data-theme="t-grafite" aria-pressed="false"><i style="background:linear-gradient(135deg,#06418A 50%,#FF8C0A 50%)"></i>Azul Noturno</button>
       <button class="px-tbtn" data-theme="t-paim" aria-pressed="false"><i style="background:linear-gradient(135deg,#FFF9F2 50%,#FF8C0A 50%)"></i>Laranja Bertolini</button>
-      <button class="px-tbtn" data-theme="t-esmeralda" aria-pressed="false"><i style="background:linear-gradient(135deg,#0B1220 50%,#10B981 50%)"></i>Esmeralda Noturno</button>
-      <button class="px-tbtn" data-theme="t-indigo" aria-pressed="false"><i style="background:linear-gradient(135deg,#4F46E5 50%,#EC4899 50%)"></i>Índigo Vibrante</button>
-      <button class="px-tbtn" data-theme="t-teal" aria-pressed="false"><i style="background:linear-gradient(135deg,#0F766E 50%,#D97706 50%)"></i>Teal &amp; Âmbar</button>
     </div>
   </div>
 
@@ -642,7 +648,33 @@ Nutrindo: 0
 Parados há +60 dias: 3
 Total de leads no território: 8"><span class="pos">29</span><span class="nm">Região Sudeste</span><span class="vl">3 · 0,1%</span><span class="bar stk" style="width: 0.2%;"><i style="width: 100%; background: var(--px-bad);"></i></span><span class="sub">3 Novo · 0 em atendimento · 3 parados +60d</span></button></li></ul>
     </aside>
-
+    <aside class="px-card" id="cac-arte" hidden aria-label="Ilustração animada do custo de aquisição de cliente">
+      <h2>Custo de aquisição de cliente</h2>
+      <p class="note">Todo real investido em marketing e vendas entra pelo topo; só uma parte dos leads chega a cliente.</p>
+      <svg viewBox="0 0 260 470" width="100%" role="img" aria-label="Moedas e leads entram num funil; no fim, poucos viram clientes">
+        <defs>
+          <linearGradient id="cfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--px-a2)" stop-opacity=".55"/><stop offset=".55" stop-color="var(--px-a1)" stop-opacity=".75"/><stop offset="1" stop-color="var(--px-a1)"/></linearGradient>
+          <radialGradient id="ccg" cx=".35" cy=".3"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".6" stop-color="#f2b61f"/><stop offset="1" stop-color="#b9820a"/></radialGradient>
+          <filter id="csh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".25"/></filter>
+          <clipPath id="ccl"><path d="M30 120 H230 L160 300 V350 H100 V300 Z"/></clipPath>
+        </defs>
+        <g transform="translate(0,6)">
+          <g class="coins" transform="translate(130,0)"><g class="cc" style="--x:-70px;animation-delay:0s"><circle r="11"/><text y="4">R$</text></g><g class="cc" style="--x:-28px;animation-delay:0.9s"><circle r="11"/><text y="4">R$</text></g><g class="cc" style="--x:24px;animation-delay:1.8s"><circle r="11"/><text y="4">R$</text></g><g class="cc" style="--x:66px;animation-delay:0.45s"><circle r="11"/><text y="4">R$</text></g><g class="cc" style="--x:-48px;animation-delay:2.6s"><circle r="11"/><text y="4">R$</text></g><g class="cc" style="--x:48px;animation-delay:3.3s"><circle r="11"/><text y="4">R$</text></g><g class="cc" style="--x:0px;animation-delay:1.35s"><circle r="11"/><text y="4">R$</text></g></g>
+          <path d="M30 120 H230 L160 300 V350 H100 V300 Z" fill="url(#cfg)" filter="url(#csh)"/>
+          <g clip-path="url(#ccl)"><g transform="translate(0,95)"><circle class="ld" r="3.2" style="--x:-46px;animation-delay:0.2s" cx="130" cy="0"/><circle class="ld" r="3.2" style="--x:-14px;animation-delay:1.1s" cx="130" cy="0"/><circle class="ld" r="3.2" style="--x:30px;animation-delay:0.7s" cx="130" cy="0"/><circle class="ld" r="3.2" style="--x:52px;animation-delay:1.9s" cx="130" cy="0"/><circle class="ld" r="3.2" style="--x:-30px;animation-delay:2.4s" cx="130" cy="0"/><circle class="ld" r="3.2" style="--x:8px;animation-delay:2.9s" cx="130" cy="0"/><circle class="ld" r="3.2" style="--x:-56px;animation-delay:3.4s" cx="130" cy="0"/><circle class="ld" r="3.2" style="--x:40px;animation-delay:3.8s" cx="130" cy="0"/></g><rect class="sheen" x="-60" y="110" width="40" height="260" fill="#fff" opacity=".18" transform="skewX(-20)"/></g>
+          <path d="M30 120 H230" stroke="var(--px-fg)" stroke-opacity=".25" stroke-width="2"/>
+          <text x="130" y="112" text-anchor="middle" class="cl">Investimento</text>
+          <text x="130" y="168" text-anchor="middle" class="cw">Leads</text>
+          <text x="130" y="232" text-anchor="middle" class="cw">Oportunidades</text>
+          <text x="130" y="298" text-anchor="middle" class="cw" opacity="0">.</text>
+          <g class="cust" transform="translate(130,398)"><circle r="30" fill="var(--px-good)" opacity=".18" class="pulse"/><circle r="22" fill="var(--px-good)"/><circle cy="-6" r="6.5" fill="#fff"/><path d="M-11 12 q11 -15 22 0 z" fill="#fff"/></g>
+          <path class="drip" d="M130 352 V368" stroke="var(--px-good)" stroke-width="3" stroke-linecap="round"/>
+          <text x="130" y="448" text-anchor="middle" class="cl">Cliente novo</text>
+        </g>
+      </svg>
+      <p class="note" style="margin-top:6px"><b>CAC</b> = investimento ÷ clientes novos no período. Quanto mais estreito o funil, mais caro cada cliente.</p>
+    </aside>
+    
     <div class="px-main">
       <!-- ============ SELL-IN ============ -->
       <!-- ============ ATUALIZAR DADOS ============ -->
@@ -1363,6 +1395,13 @@ dash.calc('osel', {inputs:['detops'], title:'Oportunidades da seleção', descri
     const va = F.soma(ab, x => x.valor), pond = F.soma(ab, x => (x.valor || 0) * (x.prob || 0) / 100), vg = F.soma(ga, x => x.valor), vf = F.soma(fe, x => x.valor);
     return [{abertas: ab.length, valor_aberto: va, ponderado: pond, pct_ponderado: va ? pond / va : null, ganhas: ga.length, valor_ganho: vg, ticket_ganho: ga.length ? vg / ga.length : null,
       win_rate: fe.length ? ga.length / fe.length : null, win_rate_valor: vf ? vg / vf : null, vencidas: ve.length, valor_vencido: F.soma(ve, x => x.valor), ops: r.length}]; }});
+dash.calc('orank', {inputs:['detops', 'replist'], title:'Ranking de OPs por representante', description:'OPs abertas, pipeline, forecast ponderado, ganhas e perdidas por representante (território do cliente), com os filtros da aba Oportunidades (sem o filtro de representante, para listar todos).',
+  fn: (ops, reps) => { const F = window.PX_F; const p = Object.assign({}, F.prm(), {rep: 'r00'}); const r = F.of(ops, p); const nome = new Map(reps.map(x => [x.id, x.rep])); const M = new Map();
+    r.forEach(x => { if (!M.has(x.rid)) M.set(x.rid, {id: x.rid, rep: nome.get(x.rid) || x.rep || x.rid, ops: 0, abertas: 0, valor_aberto: 0, ponderado: 0, ganhas: 0, valor_ganho: 0, perdidas: 0, vencidas: 0}); const g = M.get(x.rid); g.ops++;
+      if (x.fase === 'Fechado Ganho') { g.ganhas++; g.valor_ganho += x.valor || 0; } else if (x.fase === 'Fechado Perdido') g.perdidas++;
+      else { g.abertas++; g.valor_aberto += x.valor || 0; g.ponderado += (x.valor || 0) * (x.prob || 0) / 100; if (x.data && x.data < F.HOJE) g.vencidas++; } });
+    const tot = d3.sum([...M.values()], g => g.valor_aberto);
+    return [...M.values()].map(g => Object.assign(g, {share: tot ? g.valor_aberto / tot : null})).sort((a, b) => b.valor_aberto - a.valor_aberto); }});
 dash.calc('ofases', {inputs:['detops'], title:'OPs por fase', description:'Quantidade e valor de OPs por fase.',
   fn: (ops) => { const F = window.PX_F; const p = F.prm(); const r = F.of(ops, p, {fase: true});
     return F.FASES.map(f => { const a = r.filter(x => x.fase === f); return {nome: f, qtd: a.length, valor: F.soma(a, x => x.valor), on: F.on(p.o_fase, f)}; }).filter(x => x.qtd); }});
@@ -1421,7 +1460,7 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
   window.PX_BASE = window.PX_BASE || 'b0';
   document.querySelectorAll('#temas [data-theme]').forEach(b=>b.addEventListener('click',()=>{
     const th=b.getAttribute('data-theme');
-    document.querySelectorAll('#painel').forEach(p=>{ p.classList.remove('t-grafite','t-marinho','t-paim','t-esmeralda','t-indigo','t-teal'); p.classList.add(th); });
+    document.querySelectorAll('#painel').forEach(p=>{ p.classList.remove('t-grafite','t-marinho','t-paim'); p.classList.add(th); });
     document.querySelectorAll('#temas [data-theme]').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
   }));
   function openTab(id){
@@ -1430,6 +1469,7 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
     if(!found) return;
     document.querySelectorAll('#abas [data-tab]').forEach(b=>b.setAttribute('aria-selected', b.getAttribute('data-tab')===id?'true':'false'));
     if(dash.setLink) dash.setLink(id);
+    { const rk=document.getElementById('ranking'), ar=document.getElementById('cac-arte'); if(rk&&ar){ rk.hidden = id==='pg-cac'; ar.hidden = id!=='pg-cac'; } }
   }
   document.querySelectorAll('#abas [data-tab]').forEach(b=>b.addEventListener('click',()=>openTab(b.getAttribute('data-tab'))));
   if(location.hash && document.getElementById(location.hash.slice(1)) && location.hash.startsWith('#pg-')) openTab(location.hash.slice(1));
@@ -1442,7 +1482,7 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
   document.querySelectorAll('#mapa [data-map]').forEach(b=>b.addEventListener('click',()=>{
     window.PX_MAP=b.getAttribute('data-map');
     document.querySelectorAll('#mapa [data-map]').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
-    dash.draw('ch-mapa');
+    dash.draw('ch-mapa'); dash.draw('rank');
   }));
   const geoBtn=document.getElementById('btn-geo');
   if(geoBtn){ geoBtn.addEventListener('click',()=>{ window.PX_GEO=!window.PX_GEO; geoBtn.setAttribute('aria-pressed',window.PX_GEO?'true':'false');
@@ -1622,9 +1662,39 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
       const sub=document.createElement('span'); sub.className='sub'; sub.textContent=P.int(r.Novo)+' Novo · '+P.int(r.aberto-r.Novo)+' em atendimento · '+P.int(r.parado)+' parados +60d';
       b.append(pos,nm,vl,bar,sub); b.onclick=()=>dash.setParams({rep: r.id===cur?'r00':r.id}); li.appendChild(b); return li; }));
   }
+  const RKX = () => ({tit: document.getElementById('rank-tit'), note: document.getElementById('rank-note'), lg: document.getElementById('rank-lg')});
+  function rankLinhas(ul, rows, cfg){ const cur = dash.params().rep || 'r00'; const mx = d3.max(rows, cfg.val) || 1;
+    if (!rows.length) { ul.replaceChildren(Object.assign(document.createElement('li'), {className: 'px-msg', textContent: cfg.vazio || 'Sem dados com os filtros atuais.'})); return; }
+    ul.replaceChildren(...rows.map((r, i) => { const li = document.createElement('li'); const b = document.createElement('button'); b.setAttribute('aria-current', cfg.on(r, cur) ? 'true' : 'false'); if (cfg.tip) b.title = cfg.tip(r);
+      const pos = document.createElement('span'); pos.className = 'pos'; pos.textContent = String(i + 1).padStart(2, '0'); const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = cfg.nome(r);
+      const vl = document.createElement('span'); vl.className = 'vl'; vl.textContent = cfg.valor(r); const bar = document.createElement('span'); bar.className = 'bar'; bar.style.width = (100 * cfg.val(r) / mx).toFixed(1) + '%';
+      const f = document.createElement('i'); f.style.width = (cfg.inner ? 100 * cfg.inner(r) : 100).toFixed(1) + '%'; bar.appendChild(f); b.append(pos, nm, vl, bar);
+      if (cfg.sub) { const sub = document.createElement('span'); sub.className = 'sub'; sub.textContent = cfg.sub(r); b.append(sub); }
+      b.onclick = () => cfg.click(r, cur); li.appendChild(b); return li; })); }
+  const MAPLAB2 = {sellin: 'Sell-in', pipeline: 'Pipeline aberto', ponderado: 'Forecast ponderado', leads: 'Leads'};
+  function rankOps(ul){ const k = RKX(); if (k.tit) k.tit.textContent = 'Ranking de OPs por representante';
+    if (k.note) k.note.textContent = 'Pipeline aberto (valor das OPs em aberto) por representante · parte escura = forecast ponderado. Segue os filtros desta aba.'; if (k.lg && !k.lg.hidden) k.lg.hidden = true;
+    const q = dash.data('orank'); if (q.status !== 'ok') { ul.replaceChildren(); return; }
+    rankLinhas(ul, q.data, {val: r => r.valor_aberto, inner: r => r.valor_aberto ? r.ponderado / r.valor_aberto : 0, on: (r, c) => r.id === c, nome: r => r.rep, valor: r => P.short(r.valor_aberto) + ' · ' + P.int(r.abertas) + ' OPs',
+      sub: r => 'Ponderado ' + P.short(r.ponderado) + ' · ' + P.int(r.ganhas) + ' ganhas · ' + P.int(r.perdidas) + ' perdidas · ' + P.int(r.vencidas) + ' vencidas',
+      tip: r => r.rep + '\nOPs na seleção: ' + P.int(r.ops) + '\nAbertas: ' + P.int(r.abertas) + ' · ' + P.brl(r.valor_aberto) + '\nPonderado: ' + P.brl(r.ponderado) + '\nGanhas: ' + P.int(r.ganhas) + ' · ' + P.brl(r.valor_ganho) + '\nPerdidas: ' + P.int(r.perdidas) + '\nVencidas: ' + P.int(r.vencidas),
+      click: (r, c) => dash.setParams({rep: r.id === c ? 'r00' : r.id}), vazio: 'Nenhuma OP com os filtros atuais.'}); }
+  function rankDet(ul){ const k = RKX(); if (k.tit) k.tit.textContent = 'Ranking de OPs por representante';
+    if (k.note) k.note.textContent = 'Quantidade e valor das OPs da visão escolhida nesta aba (mesmos filtros do detalhe). 12 maiores em valor.'; if (k.lg && !k.lg.hidden) k.lg.hidden = true;
+    const q = dash.data('drep'); if (q.status !== 'ok') { ul.replaceChildren(); return; } const tot = d3.sum(q.data, r => r.valor) || 1;
+    rankLinhas(ul, q.data, {val: r => r.valor, on: (r, c) => r.rid === c, nome: r => r.nome, valor: r => P.short(r.valor) + ' · ' + P.pct(r.valor / tot), sub: r => P.int(r.ops) + ' OPs',
+      tip: r => r.nome + '\\nOPs: ' + P.int(r.ops) + '\\nValor: ' + P.brl(r.valor), click: (r, c) => dash.setParams({rep: r.rid === c ? 'r00' : r.rid}), vazio: 'Nenhuma OP com os filtros atuais.'}); }
+  function rankUF(ul){ const k = RKX(); const key = window.PX_MAP || 'sellin'; if (k.tit) k.tit.textContent = 'Ranking de UFs · ' + MAPLAB2[key];
+    if (k.note) k.note.textContent = 'UFs do representante/cliente ordenadas pela métrica escolhida no mapa. Clique para selecionar a UF.'; if (k.lg && !k.lg.hidden) k.lg.hidden = true;
+    const q = dash.data('mapa'); if (q.status !== 'ok') { ul.replaceChildren(); return; } const fmt = key === 'leads' ? P.int : P.short; const rows = q.data.filter(r => (+r[key] || 0) > 0).sort((a, b) => (+b[key] || 0) - (+a[key] || 0)).slice(0, 15); const tot = d3.sum(q.data, r => +r[key] || 0) || 1;
+    rankLinhas(ul, rows, {val: r => +r[key] || 0, on: r => r.on, nome: r => r.uf, valor: r => fmt(+r[key] || 0) + ' · ' + P.pct((+r[key] || 0) / tot), sub: r => P.short(r.sellin) + ' sell-in · ' + P.short(r.pipeline) + ' pipeline · ' + P.int(r.leads) + ' leads',
+      click: r => X.toggle('m_uf', [r.uf])}); }
   dash.draw('rank',ul=>{
-    const pl=document.getElementById('pg-leads');
+    const pl=document.getElementById('pg-leads'), po=document.getElementById('pg-ops'), pd=document.getElementById('pg-det'), pm=document.getElementById('pg-mapa');
     if(pl && !pl.hidden){ rankLeads(ul); return; }
+    if(po && !po.hidden){ rankOps(ul); return; }
+    if(pd && !pd.hidden){ rankDet(ul); return; }
+    if(pm && !pm.hidden){ rankUF(ul); return; }
     { const tit=document.getElementById('rank-tit'), note=document.getElementById('rank-note'), lg=document.getElementById('rank-lg');
       if(tit) tit.textContent='Ranking de representantes'; if(note) note.textContent='Sell-in acumulado jun/25–nov/26 e participação no total.'; if(lg && !lg.hidden) lg.hidden=true; }
     const q=dash.data('rank'); if(q.status!=='ok'){ ul.replaceChildren(); return; }
