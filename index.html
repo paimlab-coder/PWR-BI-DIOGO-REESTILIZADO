@@ -72,6 +72,81 @@
 #mapa-tb-filtros{margin:6px 0 10px}#mapa-tb-filtros .px-seg{margin-bottom:8px}
 .px-colsel{background:var(--px-soft);font-weight:700}
 </style>
+<style id="mapa-kpi-css">
+#mapa-kpis .px-kv{font-size:1.5rem}
+#mapa-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){#mapa-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.px-tfoot td{font-weight:700;border-top:2px solid var(--px-line);text-align:right;font-variant-numeric:tabular-nums}
+.px-tfoot td:first-child{text-align:left}
+.px-tfoot .px-tot2 td{font-weight:500;color:var(--px-muted);border-top:1px dashed var(--px-line)}
+.px-tfoot .px-totg td{background:var(--px-soft);border-top:2px solid var(--px-fg)}
+</style>
+<style id="faixa-css">
+.px-faixa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0 4px;border-radius:12px;overflow:hidden;background:linear-gradient(100deg,#06418A 0%,#0A56B3 100%);color:#fff;border-bottom:3px solid #FF8C0A}
+.px-fc{display:flex;flex-direction:column;gap:3px;padding:12px 18px;border-right:1px solid rgba(255,255,255,.16);min-width:0}
+.px-fc:last-child{border-right:0}
+.px-ft{align-self:flex-start;background:#FF8C0A;color:#1E2430;font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:2px 8px;border-radius:3px}
+.px-fv{font-size:1.28rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;overflow-wrap:anywhere}
+#fx-hora{font-size:1.5rem;letter-spacing:.02em}
+.px-fs{font-size:.76rem;opacity:.82;font-variant-numeric:tabular-nums}
+@media (max-width:980px){.px-faixa{grid-template-columns:repeat(2,minmax(0,1fr))}.px-fc:nth-child(2){border-right:0}.px-fc:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.16)}}
+@media (max-width:520px){.px-faixa{grid-template-columns:1fr}.px-fc{border-right:0;border-bottom:1px solid rgba(255,255,255,.16)}}
+</style>
+<style id="mkt-css">
+.px-mkt{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.px-mk{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:52px auto auto;align-items:baseline;gap:8px;min-width:300px;padding:5px 12px;border:1px solid var(--px-line);border-left:3px solid var(--px-a1);border-radius:8px;background:var(--px-panel);color:var(--px-fg)}
+.px-mk:hover,.px-mk:focus-visible{outline:2px solid var(--px-a1);outline-offset:1px}
+.px-mk .l{font-size:.64rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--px-muted)}
+.px-mk b{font-size:1.12rem;font-variant-numeric:tabular-nums;line-height:1.1;text-decoration:underline dotted;text-underline-offset:3px}
+.px-mk .s{font-size:.7rem;color:var(--px-muted);font-variant-numeric:tabular-nums}
+.px-mkm{position:fixed;inset:0;z-index:9999;background:rgba(10,20,40,.62);display:flex;align-items:center;justify-content:center;padding:18px}
+.px-mkm .box{background:var(--px-panel);color:var(--px-fg);border:1px solid var(--px-line);border-radius:14px;width:min(980px,100%);max-height:94vh;overflow:auto;padding:18px 20px 16px;position:relative;font-family:var(--px-sans)}
+.px-mkm h2{margin:0 36px 4px 0;font-size:1.15rem}
+.px-mkm .x{all:unset;position:absolute;top:12px;right:16px;cursor:pointer;font-size:1.6rem;line-height:1;color:var(--px-muted)}
+.px-mkm .tabs{display:inline-flex;border:1px solid var(--px-line);border-radius:8px;overflow:hidden;margin:8px 0 10px}
+.px-mkm .tabs button{border:0;background:transparent;color:var(--px-muted);font:inherit;font-size:.8rem;padding:6px 16px;cursor:pointer}
+.px-mkm .tabs button[aria-pressed=true]{background:var(--px-a1);color:var(--px-on)}
+.px-mkm .kp{display:flex;gap:22px;flex-wrap:wrap;margin:4px 0 6px}.px-mkm .kp div{font-size:.76rem;color:var(--px-muted)}.px-mkm .kp b{display:block;font-size:1.25rem;color:var(--px-fg);font-variant-numeric:tabular-nums}
+.px-mkm svg{width:100%;height:auto;display:block}.px-mkm svg text{font-size:11px;fill:var(--px-muted);font-family:var(--px-sans)}
+.px-mkm .tw{max-height:210px;overflow:auto;border:1px solid var(--px-line);border-radius:8px;margin-top:8px}
+.px-mkm table{width:100%;border-collapse:collapse;font-size:.8rem;font-variant-numeric:tabular-nums}
+.px-mkm th,.px-mkm td{padding:5px 12px;text-align:right;border-bottom:1px solid var(--px-line)}.px-mkm th:first-child,.px-mkm td:first-child{text-align:left}
+.px-mkm th{position:sticky;top:0;background:var(--px-panel2);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--px-muted)}
+.px-mkm .fonte{font-size:.72rem;color:var(--px-muted);margin:8px 0 0}
+@media (max-width:760px){.px-mk{min-width:0}}
+</style>
+<style id="faixa2-css">
+.px-faixa{--fx-a:#16243A;--fx-b:#22364F;--fx-chip:#AFC0D3;--fx-chipt:#12202F;--fx-line:#6F8AA8;grid-template-columns:repeat(6,minmax(0,1fr));background:linear-gradient(100deg,var(--fx-a) 0%,var(--fx-b) 100%);border-bottom:3px solid var(--fx-line);position:relative}
+.px-faixa[data-fxp="2"]{--fx-a:#A85600;--fx-b:#C96A00;--fx-chip:#FFE6C7;--fx-chipt:#3A2000;--fx-line:#F58A00}
+.px-faixa[data-fxp="3"]{--fx-a:#8F1220;--fx-b:#BC1C2C;--fx-chip:#F7D9DC;--fx-chipt:#3A0A10;--fx-line:#E4939B}
+.px-faixa .px-ft{background:var(--fx-chip);color:var(--fx-chipt);font-weight:700}
+.px-faixa .px-fc{padding:12px 16px}
+.px-faixa .px-fv{font-size:1.08rem}.px-faixa #fx-hora{font-size:1.3rem}
+.px-faixa #fx-upd{font-size:.92rem;white-space:nowrap}
+.px-faixa .px-mk{all:unset;cursor:pointer;display:block;min-width:0;padding:0;border:0;background:none;color:#fff}
+.px-faixa .px-mk b{font-size:1.45rem;font-weight:700;text-decoration:underline dotted;text-underline-offset:4px;line-height:1.2}
+.px-faixa .px-mk:hover b,.px-faixa .px-mk:focus-visible b{text-decoration-style:solid}
+.px-faixa .px-mk:focus-visible{outline:2px solid var(--fx-chip);outline-offset:3px;border-radius:4px}
+.px-fpal{position:absolute;top:8px;right:10px;display:flex;gap:6px}
+.px-fpal button{all:unset;cursor:pointer;width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.55);box-sizing:border-box}
+.px-fpal button[data-fxp="1"]{background:#22364F}.px-fpal button[data-fxp="2"]{background:#F58A00}.px-fpal button[data-fxp="3"]{background:#BC1C2C}
+.px-fpal button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.28)}
+@media (max-width:1180px){.px-faixa{grid-template-columns:repeat(3,minmax(0,1fr))}.px-fc:nth-child(3n){border-right:0}.px-fc:nth-child(-n+3){border-bottom:1px solid rgba(255,255,255,.14)}}
+@media (max-width:640px){.px-faixa{grid-template-columns:repeat(2,minmax(0,1fr))}.px-fc:nth-child(3n){border-right:1px solid rgba(255,255,255,.16)}.px-fc:nth-child(2n){border-right:0}.px-fc{border-bottom:1px solid rgba(255,255,255,.14)}}
+</style>
+<style id="unid-css">
+.px-top>.px-brand{justify-self:end;justify-content:flex-end;padding-right:24px}
+.px-unid{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;padding-right:18px;border-right:2px solid var(--px-logo,var(--px-a1));line-height:1.2}
+.px-unid b{font-size:.92rem;font-weight:700;color:var(--px-fg);letter-spacing:.01em}
+.px-unid span{font-size:.74rem;color:var(--px-muted);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:760px){.px-top>.px-brand{justify-self:start;padding-right:0}.px-unid{align-items:flex-start;text-align:left;border-right:0;padding-right:0}}
+</style>
+<style id="dl-css">
+.px-dl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.px-var{display:inline-block;background:rgba(255,255,255,.94);border-radius:999px;padding:2px 9px;font-size:.78rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.35}
+.px-var.up{color:#16803C}.px-var.dn{color:#C62828}.px-var.eq{color:#555}
+.px-faixa .px-fs.px-cv{font-weight:300;opacity:.9;letter-spacing:.01em}
+</style>
 </head>
 <body>
 <div id="dash-root">
@@ -447,7 +522,8 @@
 </div>
   <div class="px-top" id="topo">
     <div class="px-brand">
-      <div class="px-bsub">Criado por Diogo Paim Gonçalves - BDR/BSA</div>
+
+    <div class="px-unid"><b>Sistemas de Armazenagem</b><span>Unidade Bento Gonçalves / RS</span></div>
     </div>
 <div class="px-blogo" id="logo-bertolini"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 101.00236" role="img" aria-label="Bertolini Sistemas de Armazenagem"><g><g><path fill-rule="evenodd" d="M32.91238,29.75362h7.65282c2.67429,0,5.20051-2.74861,6.16623-6.09144.96572-3.41781.14857-6.16697-2.60049-6.16697h-7.6521l-3.56645,12.2584ZM25.11171,56.42548h7.6521c3.2692,0,5.94351-3.56577,7.13214-7.65212,1.1892-4.08634-.14791-5.79492-2.82287-5.79492h-8.02365l-3.93771,13.44703ZM19.39106,3.751h33.4325c16.19617,0,19.53917,5.64636,16.41902,16.0476-3.12062,10.92129-9.80694,14.78421-18.6482,16.49349v.22272c8.46972,1.18863,13.44757,5.20069,10.1042,16.56765-2.45157,8.3208-9.06365,17.08778-23.32831,17.08778H0L19.39106,3.751Z"></path><path fill-rule="evenodd" d="M99.40553,38.52042c1.33775-4.45718,1.48638-8.54352-3.04563-8.54352s-6.83493,4.08634-8.09841,8.54352h11.14403ZM114.04191,53.08228c-.96578,4.60647-6.98356,12.03572-13.00142,15.08199-6.38982,3.11996-12.63042,3.49146-17.31045,3.49146-19.98548,0-21.61977-10.62415-16.86486-26.81978,4.68003-16.19615,13.52131-26.82041,33.28338-26.82041,20.80239,0,21.17394,10.10365,15.52758,29.42046h-29.79174c-3.12064,10.62407-2.37729,11.73842,2.15418,11.73842,3.78914,0,5.57273-2.00579,7.20697-6.09214h18.79635Z"></path><path fill-rule="evenodd" d="M129.34646,19.50138h20.13405l-3.12062,10.7727h.14863c5.3491-8.02362,12.9269-12.25855,20.5047-12.25855l-7.13202,24.51695c-1.70852-1.11435-3.78861-1.70857-6.16643-1.70857-5.94349,0-11.21831,4.97775-12.77849,10.25265l-5.57203,19.0935h-20.72827l14.71049-50.66868Z"></path><path fill-rule="evenodd" d="M170.72827,19.50138l3.2687-11.06992h21.02533l-5.86923,19.46537h12.77897l-3.8634,11.21781h-12.10981l-3.56644,12.85333c-1.04004,3.49161.22287,6.31501,2.60005,6.31501l8.54419-.22291-3.49146,11.88705-24.96328.22294c-5.86921,0-7.65208-5.05206-6.09214-10.25279l8.46924-29.19756,3.26927-11.21833Z"></path><path fill-rule="evenodd" d="M231.72386,18.01535c-15.60193,0-26.00314,4.53219-32.46659,26.82045-5.86923,20.43057,0,25.9283,13.00118,26.74613l10.25283-35.29036c.89144-2.97133,2.74909-4.30859,5.20051-4.30859,2.45157,0,3.56644,1.33726,2.67499,4.30859l-10.25279,35.29036c13.44703-.81783,22.58544-6.38936,28.52902-26.74613,6.46345-22.28825-1.26294-26.82045-16.93915-26.82045"></path><polygon fill-rule="evenodd" points="265.97348 3.751 286.70179 3.751 267.38483 70.17025 246.58294 70.17025 265.97348 3.751"></polygon><polygon fill-rule="evenodd" points="274.88864 70.17006 295.69127 70.17006 310.40113 19.50138 289.67345 19.50138 274.88864 70.17006"></polygon><path fill-rule="evenodd" d="M317.75647,19.50138h20.43116l-2.52622,8.69263h.14837c5.49791-7.42987,10.40142-10.17848,17.53345-10.17848,9.28704,0,12.40714,6.90923,9.36131,17.23634l-10.1042,34.91819h-21.09911l8.84074-30.31187c1.11435-3.93779.51994-5.27501-2.00579-5.27501-2.74912,0-4.30925,1.33722-5.57201,5.86923l-8.69263,29.71765h-21.09985l14.78477-50.66868Z"></path><path fill-rule="evenodd" d="M376.00314,14.89491l3.26925-11.14409h20.72761l-3.26851,11.14409h-20.72835ZM374.66592,19.50138h20.72827l-14.71049,50.66868h-20.80255l14.78477-50.66868Z"></path><path fill-rule="evenodd" d="M293.61087,12.81502c4.60629-2.45212,8.17272.297,11.44127,2.67429,2.37777,1.78337,6.61208-.74285,7.05786-2.08007,1.56068-5.20069,1.85772-6.09214,3.34357-11.36696-7.2808,7.94912-12.85281-7.20649-20.72835-.07431l-4.01155,12.6299c2.15439-1.48585,1.93148-.96572,2.8972-1.78285"></path><path fill-rule="evenodd" d="M392.19948,65.86096c.59422,0,1.11435,0,1.11435-.74285,0-.59437-.59441-.66868-1.04007-.66868h-.96572v1.41153h.89144ZM391.30803,68.6844h-.81713v-4.90351h1.85713c1.18848,0,1.78289.3715,1.78289,1.41139,0,.89144-.52005,1.26291-1.26294,1.33722l1.33729,2.1549h-.89144l-1.26298-2.1549h-.74281v2.1549ZM392.19948,69.7244c1.85716,0,3.34353-1.48633,3.34353-3.49212,0-2.00561-1.48637-3.56574-3.34353-3.56574-1.93199,0-3.41784,1.56013-3.41784,3.56574,0,2.00579,1.48585,3.49212,3.41784,3.49212ZM387.81591,66.23228c0-2.52566,2.00576-4.30855,4.38356-4.30855,2.30283,0,4.30925,1.78289,4.30925,4.30855,0,2.5264-2.00642,4.30929-4.30925,4.30929-2.37781,0-4.38356-1.78289-4.38356-4.30929Z"></path><path fill-rule="evenodd" d="M58.91554,96.32161h1.63424c0,.74285.14863,1.41137.51994,1.85715.52061.89198,1.56066,1.33709,2.97223,1.33709.66852,0,1.26274-.07361,1.78287-.29702,1.03983-.3715,1.56044-1.04007,1.56044-2.00579,0-.7428-.2234-1.26292-.66852-1.55994-.44633-.2972-1.11485-.59442-2.08057-.81781l-1.70859-.3715c-1.11435-.29654-1.93198-.59424-2.37781-.89078-.81709-.52061-1.26294-1.41203-1.26294-2.4521,0-1.26274.44585-2.2292,1.18865-2.97133.81781-.81781,1.9315-1.18931,3.41784-1.18931,1.33709,0,2.4521.3715,3.41716,1.04002.89209.66924,1.41203,1.78359,1.41203,3.19497h-1.63429c-.07428-.66857-.2972-1.26281-.59489-1.63429-.52013-.66926-1.41157-1.04055-2.67431-1.04055-1.04007,0-1.70859.22339-2.1549.66905-.44511.44578-.66852.96572-.66852,1.56013,0,.66852.2234,1.18846.74335,1.48566.37148.14863,1.11435.44567,2.303.66852l1.78287.44585c.89192.22339,1.56044.51993,2.00627.81763.81715.66804,1.26292,1.56013,1.26292,2.74859,0,1.48585-.52013,2.5264-1.56013,3.19492-1.04055.59441-2.2292.89142-3.56629.89142-1.63424,0-2.82355-.3713-3.71497-1.26274-.96579-.81781-1.33709-1.93216-1.33709-3.41783"></path><rect x="72.51167" y="87.33212" width="1.78287" height="13.29838"></rect><path fill-rule="evenodd" d="M77.48909,96.32161h1.63429c0,.74285.22293,1.41137.52013,1.85715.51989.89198,1.56042,1.33709,3.04627,1.33709.59424,0,1.18846-.07361,1.70859-.29702,1.04007-.3715,1.55994-1.04007,1.55994-2.00579,0-.7428-.22285-1.26292-.6685-1.55994-.3715-.2972-1.11437-.59442-2.00579-.81781l-1.78287-.3715c-1.11485-.29654-1.93199-.59424-2.37777-.89078-.81715-.52061-1.18846-1.41203-1.18846-2.4521,0-1.26274.37131-2.2292,1.18846-2.97133.74353-.81781,1.93144-1.18931,3.34355-1.18931,1.33704,0,2.45139.3715,3.41711,1.04002.96644.66924,1.41205,1.78359,1.41205,3.19497h-1.63498c-.07428-.66857-.29647-1.26281-.51987-1.63429-.59424-.66926-1.48566-1.04055-2.74866-1.04055-.96572,0-1.70925.22339-2.15485.66905-.44583.44578-.66857.96572-.66857,1.56013,0,.66852.22274,1.18846.74287,1.48566.3713.14863,1.11483.44567,2.37775.66852l1.78287.44585c.81717.22339,1.48566.51993,2.00635.81763.7428.66804,1.18857,1.56013,1.18857,2.74859,0,1.48585-.52005,2.5264-1.56013,3.19492-1.04055.59441-2.2292.89142-3.56623.89142-1.56066,0-2.82342-.3713-3.71484-1.26274-.89144-.81781-1.33728-1.93216-1.33728-3.41783"></path><polygon fill-rule="evenodd" points="89.67318 87.33194 100.00031 87.33194 100.00031 88.89188 95.76532 88.89188 95.76532 100.63038 93.98245 100.63038 93.98245 88.89188 89.67318 88.89188 89.67318 87.33194"></polygon><polygon fill-rule="evenodd" points="102.67479 100.63069 102.67479 87.33212 111.96184 87.33212 111.96184 88.96653 104.38332 88.96653 104.38332 92.97793 111.36762 92.97793 111.36762 94.53855 104.38332 94.53855 104.38332 99.07055 112.11041 99.07055 112.11041 100.63069 102.67479 100.63069"></polygon><path fill-rule="evenodd" d="M115.23056,100.63069v-13.29857h2.45157l3.64051,11.21848,3.64057-11.21848h2.45157v13.29857h-1.63424v-7.87502c0-.22339,0-.66916.07411-1.33775v-2.00572l-3.64058,11.2185h-1.70852l-3.71486-11.2185v.37148c0,.37131.0743.89144.0743,1.48566v9.36135h-1.63442Z"></path><path fill-rule="evenodd" d="M131.6494,100.63069l1.41203-4.01207h4.97712l1.33775,4.01207h1.85716l-4.60629-13.29912h-1.93144l-4.82921,13.29912h1.78287ZM135.58717,89.26373l1.93144,5.9434h-4.01151l2.08007-5.9434Z"></path><path fill-rule="evenodd" d="M143.23945,96.32161h1.63429c0,.74285.22285,1.41137.51987,1.85715.52061.89198,1.56068,1.33709,2.97225,1.33709.66852,0,1.26274-.07361,1.78287-.29702,1.03981-.3715,1.56042-1.04007,1.56042-2.00579,0-.7428-.22339-1.26292-.669-1.55994-.44583-.2972-1.11435-.59442-2.00577-.81781l-1.78289-.3715c-1.11483-.29654-1.93198-.59424-2.37775-.89078-.81715-.52061-1.18865-1.41203-1.18865-2.4521,0-1.26274.3715-2.2292,1.18865-2.97133.7428-.81781,1.85764-1.18931,3.34347-1.18931,1.33709,0,2.45139.3715,3.41718,1.04002.89209.66924,1.41203,1.78359,1.41203,3.19497h-1.63429c-.07428-.66857-.29768-1.26281-.59489-1.63429-.52013-.66926-1.41157-1.04055-2.67431-1.04055-.96572,0-1.70859.22339-2.1549.66905-.44578.44578-.66852.96572-.66852,1.56013,0,.66852.22274,1.18846.7428,1.48566.37203.14863,1.1149.44567,2.30355.66852l1.85715.44585c.81715.22339,1.48614.51993,1.93199.81763.81715.66804,1.26292,1.56013,1.26292,2.74859,0,1.48585-.52013,2.5264-1.56013,3.19492-1.04055.59441-2.2292.89142-3.56629.89142-1.63424,0-2.82288-.3713-3.71497-1.26274-.89144-.81781-1.33709-1.93216-1.33709-3.41783"></path><path fill-rule="evenodd" d="M167.53383,100.63051c2.22864,0,3.71436-.96572,4.68058-3.04629.44511-1.11435.74304-2.37727.74304-3.78866,0-1.85715-.44631-3.34355-1.33775-4.53199-.96578-1.26294-2.303-1.93144-4.08586-1.93144h-5.12642v13.29838h5.12642ZM164.116,88.89207h3.04651c1.41139,0,2.45139.44567,3.04563,1.33709.66852.89211.96572,2.2292.96572,3.86362,0,.44565-.0743.89142-.14857,1.41137-.14863.81781-.37137,1.48633-.74287,2.08007-.37131.66918-.96572,1.11485-1.63424,1.33775-.37148.14857-.81715.14857-1.41137.14857h-3.12081v-10.17848Z"></path><polygon fill-rule="evenodd" points="176.22616 100.63069 176.22616 87.33212 185.5132 87.33212 185.5132 88.96653 177.9347 88.96653 177.9347 92.97793 184.91828 92.97793 184.91828 94.53855 177.9347 94.53855 177.9347 99.07055 185.66113 99.07055 185.66113 100.63069 176.22616 100.63069"></polygon><path fill-rule="evenodd" d="M195.24539,100.63069l1.41131-4.01207h5.05214l1.26346,4.01207h1.85716l-4.60629-13.29912h-1.93152l-4.75484,13.29912h1.70857ZM199.1831,89.26373l1.93152,5.9434h-4.01159l2.08007-5.9434Z"></path><path fill-rule="evenodd" d="M209.28694,100.63051v-5.72058h3.93779c.6685,0,1.18844.07428,1.55994.29702.51994.2972.89144.81715.89144,1.70925l.14863,2.22864c0,.51994,0,.89142.07428,1.03989,0,.22291.07483.37148.14863.44578h2.08055v-.29715c-.22339-.07435-.44578-.37137-.52061-.81715-.07361-.22293-.14789-.59424-.14789-1.11435l-.07428-1.78337c0-.81715-.14929-1.33728-.44585-1.70857-.22291-.2972-.59422-.59442-1.11483-.81715.59489-.29722,1.04-.743,1.33704-1.18865.29792-.51994.52064-1.18913.52064-2.00579,0-1.48633-.66905-2.60049-1.85768-3.12062-.59422-.29704-1.41157-.44559-2.37711-.44559h-5.94354v13.29838h1.78285ZM209.28694,88.89207h4.23479c.52013,0,1.04007.07428,1.41157.22293.59422.3713.96572,1.04.96572,2.00627,0,.81715-.22291,1.48566-.74281,1.78287-.44581.37148-1.11435.51994-1.93148.51994h-3.93779v-4.53201Z"></path><path fill-rule="evenodd" d="M221.02562,100.63069v-13.29857h2.45139l3.71484,11.21848,3.64071-11.21848h2.45142v13.29857h-1.70857v-7.87502c0-.22339.07428-.66916.07428-1.33775v-2.00572l-3.64068,11.2185h-1.70857l-3.64057-11.2185v11.2185h-1.63426Z"></path><path fill-rule="evenodd" d="M237.44427,100.63069l1.41139-4.01207h5.05214l1.26338,4.01207h1.93152l-4.68057-13.29912h-1.93152l-4.82923,13.29912h1.78289ZM241.38206,89.26373l1.93214,5.9434h-4.01221l2.08007-5.9434Z"></path><polygon fill-rule="evenodd" points="248.58873 100.63069 248.58873 99.14484 256.3894 88.89225 249.18295 88.89225 249.18295 87.33212 258.61858 87.33212 258.61858 88.89225 250.74308 99.07055 258.61858 99.07055 258.61858 100.63069 248.58873 100.63069"></polygon><polygon fill-rule="evenodd" points="261.44165 100.63069 261.44165 87.33212 270.72802 87.33212 270.72802 88.96653 263.15022 88.96653 263.15022 92.97793 270.2079 92.97793 270.2079 94.53855 263.15022 94.53855 263.15022 99.07055 270.87713 99.07055 270.87713 100.63069 261.44165 100.63069"></polygon><polygon fill-rule="evenodd" points="274.07155 100.63069 274.07155 87.33212 276.07731 87.33212 282.5408 98.10429 282.5408 87.33212 284.17572 87.33212 284.17572 100.63069 282.2438 100.63069 275.70581 89.85797 275.70581 100.63069 274.07155 100.63069"></polygon><path fill-rule="evenodd" d="M288.48449,100.63069l1.33722-4.01207h5.05214l1.33774,4.01207h1.85716l-4.60647-13.29912h-2.00579l-4.75484,13.29912h1.78285ZM292.42228,89.26373l1.93144,5.9434h-4.01207l2.08062-5.9434Z"></path><path fill-rule="evenodd" d="M306.09233,86.96044c1.18866,0,2.22922.22293,3.04634.7428,1.26294.66859,2.08007,1.93218,2.37729,3.64077h-1.70861c-.22357-.96572-.66868-1.63431-1.33792-2.08009-.6685-.44631-1.48566-.66924-2.45139-.66924-1.18844,0-2.1549.44583-2.97207,1.33775-.81709.96578-1.26291,2.303-1.26291,4.16016,0,1.5605.3715,2.8977,1.04074,3.86349.66802.96572,1.70857,1.48566,3.26851,1.48566,1.11435,0,2.08007-.37137,2.82296-1.04007.74351-.66852,1.18911-1.85716,1.18911-3.41766h-4.01207v-1.48585h5.64636v7.13271h-1.11417l-.44585-1.70907c-.59489.66852-1.11428,1.11417-1.56061,1.41137-.74285.44578-1.70857.66918-2.89705.66918-1.48585,0-2.82292-.52061-3.86358-1.56061-1.18855-1.26281-1.78289-3.04568-1.78289-5.27488,0-2.22864.52005-4.01151,1.70853-5.27499,1.11501-1.26292,2.5264-1.93144,4.30925-1.93144"></path><polygon fill-rule="evenodd" points="315.45357 100.63069 315.45357 87.33212 324.7406 87.33212 324.7406 88.96653 317.08779 88.96653 317.08779 92.97793 324.14564 92.97793 324.14564 94.53855 317.08779 94.53855 317.08779 99.07055 324.88849 99.07055 324.88849 100.63069 315.45357 100.63069"></polygon><path fill-rule="evenodd" d="M328.00915,100.63069v-13.29857h2.45186l3.64009,11.21848,3.64068-11.21848h2.45146v13.29857h-1.63429v-9.21278c.07428-.59435.07428-1.26292.07428-2.00572l-3.64071,11.2185h-1.70857l-3.71436-11.2185v.37148c0,.37131,0,.89144.07435,1.48566v9.36135h-1.63477Z"></path></g></g></svg></div>
     <div class="px-themes" id="temas">
@@ -458,6 +534,16 @@
       <button class="px-tbtn" data-theme="t-paim" aria-pressed="false"><i style="background:linear-gradient(135deg,#FFF9F2 50%,#FF8C0A 50%)"></i>Laranja Bertolini</button>
     </div>
   </div>
+
+  <section class="px-faixa" id="faixa-info" aria-label="Informações do painel">
+    <div class="px-fc"><span class="px-ft">Selic · meta</span><button type="button" class="px-mk" id="mk-selic" title="Clique para ver a linha do tempo da Selic (jan/2025 até hoje)"><b class="px-fv" id="mk-selic-v">—</b></button><span class="px-fs" id="mk-selic-s">a.a.</span></div>
+    <div class="px-fc"><span class="px-ft">Dólar · venda</span><div class="px-dl"><button type="button" class="px-mk" id="mk-dolar" title="Clique para ver a linha do tempo do dólar (jan/2025 até hoje)"><b class="px-fv" id="mk-dolar-v">—</b></button><span class="px-var" id="mk-dolar-var" hidden></span></div><span class="px-fs px-cv" id="mk-dolar-s">—</span><span class="px-fs" id="mk-dolar-s2"></span></div>
+    <div class="px-fc"><span class="px-ft">Hora</span><b class="px-fv" id="fx-hora">--:--:--</b><span class="px-fs" id="fx-fuso">horário de Brasília</span></div>
+    <div class="px-fc"><span class="px-ft">Dia da semana</span><b class="px-fv" id="fx-dia">—</b><span class="px-fs" id="fx-data">—</span></div>
+    <div class="px-fc"><span class="px-ft">Última atualização</span><b class="px-fv" id="fx-upd">—</b><span class="px-fs" id="fx-upd2">—</span></div>
+    <div class="px-fc"><span class="px-ft">Admin. do front end</span><b class="px-fv">Diogo Paim Gonçalves</b><span class="px-fs">BDR / BSA · Desenvolvimento de Novos Negócios</span></div>
+    <div class="px-fpal" role="group" aria-label="Paleta da faixa"><button type="button" data-fxp="1" title="Marinho fosco" aria-pressed="true"></button><button type="button" data-fxp="2" title="Laranja Bertolini" aria-pressed="false"></button><button type="button" data-fxp="3" title="Vermelho Bertolini Tubos" aria-pressed="false"></button></div>
+  </section>
 
   <header class="px-head" id="cabecalho">
     <h1>Força de vendas Bertolini · Painel comercial</h1>
@@ -1071,6 +1157,7 @@ Total de leads no território: 8"><span class="pos">29</span><span class="nm">Re
 
       <section class="px-tab" id="pg-mapa" role="tabpanel" hidden="">
         <div class="px-xf vazio" id="xf-mapa" data-draw="xf-mapa"></div>
+        <div class="px-kpis" id="mapa-kpis" data-draw="mapa-kpis" data-source="mkpi" style="margin:12px 0 14px"></div>
         <div class="px-card" id="mapa">
           <h2>Heat map (Sellin - Pipeline aberto - Forecast Ponderado e Leads)</h2>
           <p class="note" id="mapa-note">Mapa coroplético: cada UF no contorno real; cor mais forte = valor maior. UFs pequenas do litoral têm rótulo ao lado. Passe o mouse para ver os números.</p>
@@ -1891,6 +1978,43 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
       b.textContent = aberto ? '−' : '+'; b.setAttribute('aria-expanded', aberto ? 'true' : 'false'); b.setAttribute('aria-label', (aberto ? 'Recolher' : 'Expandir') + ' o detalhe de ' + uf); b.title = (aberto ? 'Recolher' : 'Expandir') + ' pedidos, OPs e leads de ' + uf;
       b.onclick = e => { e.stopPropagation(); if (MAPA_OPEN.has(uf)) MAPA_OPEN.delete(uf); else MAPA_OPEN.add(uf); mapaExpand(tb); };
       if (aberto) tr.after(mapaDetalhe(uf, ctx, tr, () => mapaExpand(tb))); }); }
+
+  // ---------- Heat map: big numbers e linhas de total ----------
+  dash.calc('mkpi', {inputs:['pedrows', 'detops', 'leadrows'], title:'Big numbers do Heat map', description:'Totais da seleção do Heat map (representante, ano, mês e UFs clicadas): oportunidades, leads, sell-in (fechado ganho), perdido, pipeline, ponderado, win rate e vencidas. Inclui registros sem UF quando nenhuma UF está clicada.',
+    fn: (pedidos, ops, leads) => { const F = window.PX_F, T = window.PX_MDT, p = F.prm(); const okR = x => p.rep === 'r00' || x.rid === p.rep; const isUF = u => /^[A-Z]{2}$/.test(u || ''); const sel = p.m_uf.length > 0; const okU = x => !sel || F.on(p.m_uf, x.uf); const porProd = p.m_prod.length > 0;
+      const z = () => ({opsq: 0, abertas: 0, ganhas: 0, perdidas: 0, sellin: 0, perdido: 0, pipeline: 0, ponderado: 0, vencidas: 0, vvenc: 0, leads: 0, conv: 0});
+      const T0 = z(), SEM = z();
+      const add = (x, g) => { g.opsq++; if (x.fase === 'Fechado Ganho') { g.ganhas++; if (!porProd) g.sellin += x.valor || 0; } else if (x.fase === 'Fechado Perdido') { g.perdidas++; g.perdido += x.valor || 0; }
+        else { g.abertas++; g.pipeline += x.valor || 0; g.ponderado += (x.valor || 0) * (x.prob || 0) / 100; if (x.data && x.data < F.HOJE) { g.vencidas++; g.vvenc += x.valor || 0; } } };
+      ops.forEach(x => { if (!okR(x) || !T.op(p, x) || !okU(x)) return; add(x, T0); if (!isUF(x.uf)) add(x, SEM); });
+      leads.forEach(x => { if (!okR(x) || !T.led(p, x) || !okU(x)) return; T0.leads++; if (x.cv) T0.conv++; if (!isUF(x.uf)) { SEM.leads++; if (x.cv) SEM.conv++; } });
+      if (porProd) pedidos.forEach(x => { if (okR(x) && F.has(p.m_prod, x.fam) && T.ped(p, x) && okU(x)) { T0.sellin += x.v; if (!isUF(x.uf)) SEM.sellin += x.v; } });
+      return [Object.assign(T0, {sem: SEM, selecao: sel, porProd})]; }});
+  dash.draw('mapa-kpis', el => { const q = dash.data('mkpi'); if (!P.state(el, q, 'os totais')) return; const r = q.data[0]; if (!r) { el.replaceChildren(); return; }
+    const card = (lab, val, sub, cls) => { const d = document.createElement('div'); d.className = 'px-kpi'; const h3 = Object.assign(document.createElement('h3'), {textContent: lab});
+      const v = Object.assign(document.createElement('div'), {className: 'px-kv' + (cls ? ' ' + cls : ''), textContent: val}); d.append(h3, v, Object.assign(document.createElement('div'), {className: 'px-ks', textContent: sub})); return d; };
+    const dv = (a, b) => b ? a / b : null; const fech = r.ganhas + r.perdidas; const wrQ = dv(r.ganhas, fech), wrV = dv(r.sellin, r.sellin + r.perdido);
+    el.replaceChildren(
+      card('Oportunidades (total)', P.int(r.opsq), P.int(r.abertas) + ' abertas · ' + P.int(r.ganhas) + ' ganhas · ' + P.int(r.perdidas) + ' perdidas'),
+      card('Leads (total)', P.int(r.leads), P.int(r.conv) + ' convertidos · ' + (r.leads ? P.pct(r.conv / r.leads) : '—') + ' de conversão'),
+      card('Sell-in (fechado ganho)', P.short(r.sellin), P.int(r.ganhas) + ' OPs ganhas · ticket ' + (r.ganhas && !r.porProd ? P.short(r.sellin / r.ganhas) : '—')),
+      card('Fechado perdido', P.short(r.perdido), P.int(r.perdidas) + ' OPs perdidas'),
+      card('Win rate', wrQ == null ? '—' : P.pct(wrQ), 'por quantidade · por valor ' + (wrV == null || r.porProd ? '—' : P.pct(wrV))),
+      card('Pipeline aberto', P.short(r.pipeline), P.int(r.abertas) + ' OPs abertas'),
+      card('Forecast ponderado', P.short(r.ponderado), (r.pipeline ? P.pct(r.ponderado / r.pipeline) : '—') + ' do pipeline'),
+      card('Abertas vencidas', P.int(r.vencidas), P.short(r.vvenc) + ' com data prevista anterior a hoje', r.vencidas ? 'bad' : '')); });
+  // linhas de soma no rodapé da tabela
+  function mapaRodape(tb){ const q = dash.data('mapa'), k = dash.data('mkpi'); if (q.status !== 'ok' || k.status !== 'ok' || !k.data[0]) return; const t = tb.parentNode; let tf = t.querySelector('tfoot.px-tfoot'); if (tf) tf.remove();
+    tf = document.createElement('tfoot'); tf.className = 'px-tfoot'; const k0 = k.data[0]; const sum = f => d3.sum(q.data, r => +r[f] || 0);
+    const lin = (nome, v, cls) => { const tr = document.createElement('tr'); if (cls) tr.className = cls; const c = [nome, P.brl(v.sellin), P.brl(v.perdido), P.brl(v.pipeline), P.brl(v.ponderado), P.int(v.abertas), P.int(v.opsq), P.int(v.leads), P.int(v.conv)];
+      c.forEach((x, i) => { const td = document.createElement('td'); td.textContent = x; if (i === 0) td.style.paddingLeft = '34px'; tr.appendChild(td); }); return tr; };
+    const ufs = {sellin: sum('sellin'), perdido: sum('perdido'), pipeline: sum('pipeline'), ponderado: sum('ponderado'), abertas: sum('ops'), opsq: sum('opsq'), leads: sum('leads'), conv: sum('conv')};
+    const sel = q.data.filter(r => r.on); 
+    if (sel.length) { const sv = f => d3.sum(sel, r => +r[f] || 0); tf.appendChild(lin('Soma das UFs clicadas (' + sel.length + ')', {sellin: sv('sellin'), perdido: sv('perdido'), pipeline: sv('pipeline'), ponderado: sv('ponderado'), abertas: sv('ops'), opsq: sv('opsq'), leads: sv('leads'), conv: sv('conv')}, 'px-tot')); }
+    else { tf.appendChild(lin('Soma das ' + q.data.length + ' UFs', ufs, 'px-tot'));
+      if (k0.sem && (k0.sem.opsq || k0.sem.leads || k0.sem.sellin)) tf.appendChild(lin('Sem UF no cadastro', k0.sem, 'px-tot2'));
+      tf.appendChild(lin('Total geral', k0, 'px-tot px-totg')); }
+    t.appendChild(tf); }
   // chips de produto
 
   (function(){ const MN = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
@@ -2054,7 +2178,7 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
       if(cell>=56) g.append('text').attr('x',(cell-4)/2).attr('y',(cell-4)/2+12).attr('text-anchor','middle').style('fill',tc).style('opacity',0.85).style('pointer-events','none').text(v?fmt(v):'—');
     });
     el.appendChild(t); });
-  dash.draw('tbl-mapa',tb=>{ fill(tb,'mapa',r=>[r.uf,P.brl(r.sellin),P.brl(r.perdido),P.brl(r.pipeline),P.brl(r.ponderado),P.int(r.ops),P.int(r.opsq),P.int(r.leads),P.int(r.conv)],{cur:r=>r.on,click:r=>X.toggle('m_uf',[r.uf])}); try{ mapaExpand(tb); }catch(e){ if(window.console) console.warn('mapaExpand', e); }
+  dash.draw('tbl-mapa',tb=>{ fill(tb,'mapa',r=>[r.uf,P.brl(r.sellin),P.brl(r.perdido),P.brl(r.pipeline),P.brl(r.ponderado),P.int(r.ops),P.int(r.opsq),P.int(r.leads),P.int(r.conv)],{cur:r=>r.on,click:r=>X.toggle('m_uf',[r.uf])}); try{ mapaExpand(tb); }catch(e){ if(window.console) console.warn('mapaExpand', e); } try{ mapaRodape(tb); }catch(e){ if(window.console) console.warn('rodape', e); }
     { const IDX={sellin:1,perdido:2,pipeline:3,ponderado:4,opsq:6,leads:7}[window.PX_MAP||'sellin']; const card=document.getElementById('mapa-tabela');
       card.querySelectorAll('.px-colsel').forEach(c=>c.classList.remove('px-colsel'));
       card.querySelectorAll('thead th')[IDX]?.classList.add('px-colsel'); tb.querySelectorAll(':scope > tr:not(.px-ldet)').forEach(tr=>tr.cells[IDX]?.classList.add('px-colsel')); } });
@@ -3308,4 +3432,98 @@ dash.calc('yoydrv', {inputs:['pedrows'], title:'O que explica a variação', des
 <script>dash._drawAll();</script>
 
 
+<script>
+(function(){
+  var TZ='America/Sao_Paulo', $=function(i){return document.getElementById(i)};
+  var hF=new Intl.DateTimeFormat('pt-BR',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  var dF=new Intl.DateTimeFormat('pt-BR',{timeZone:TZ,weekday:'long'});
+  var dtF=new Intl.DateTimeFormat('pt-BR',{timeZone:TZ,day:'2-digit',month:'long',year:'numeric'});
+  var ymd=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'});
+  var WD=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  function upd(){ var m=(document.querySelector('#cabecalho p')||{}).textContent||''; var a=/atualizado em (\d{2})\/(\d{2})\/(\d{4})/.exec(m), b=/pedidos até (\d{2}\/\d{2}\/\d{4})/.exec(m);
+    if(!a){ $('fx-upd').textContent='não informada'; $('fx-upd2').textContent=''; return; }
+    var iso=a[3]+'-'+a[2]+'-'+a[1]; var d=new Date(iso+'T12:00:00Z'); var hoje=new Date(ymd.format(new Date())+'T12:00:00Z'); var n=Math.round((hoje-d)/864e5);
+    var w=WD[d.getUTCDay()]; $('fx-upd').textContent=a[1]+'/'+a[2]+'/'+a[3]+' · '+w.charAt(0).toUpperCase()+w.slice(1);
+    $('fx-upd2').textContent=(n<=0?'hoje':(n===1?'há 1 dia':'há '+n+' dias'))+' · base .pbix (Salesforce)'+(b?' · pedidos até '+b[1]:''); }
+  function tick(){ var now=new Date(); $('fx-hora').textContent=hF.format(now); var w=dF.format(now); $('fx-dia').textContent=w.charAt(0).toUpperCase()+w.slice(1); $('fx-data').textContent=dtF.format(now); }
+  tick(); upd(); setInterval(tick,1000);
+})();
+</script>
+<script>
+(function(){
+  var SNAP = {"coletado": "2026-12-02", "dolar_mensal": {"2025-01": 6.0218, "2025-02": 5.7656, "2025-03": 5.7468, "2025-04": 5.7837, "2025-05": 5.6674, "2025-06": 5.5471, "2025-07": 5.5285, "2025-08": 5.4469, "2025-09": 5.3674, "2025-10": 5.3855, "2025-11": 5.3409, "2025-12": 5.4531, "2026-01": 5.338, "2026-02": 5.2006, "2026-03": 5.2316, "2026-04": 5.0331, "2026-05": 4.9837, "2026-06": 5.1276, "2026-07": 5.1139, "2026-08": 5.1532, "2026-09": 5.1447, "2026-10": 5.1294, "2026-11": 5.6645, "2026-12": 5.5799}, "dolar_spot": {"d": "2026-12-02", "v": 5.5912, "c": 5.5906, "pd": "2026-12-01", "pv": 5.5686, "pc": 5.568}, "selic_mudancas": [["2025-01-01", 12.25], ["2025-01-30", 13.25], ["2025-03-20", 14.25], ["2025-05-08", 14.75], ["2025-06-19", 15.0], ["2026-03-19", 14.75], ["2026-04-30", 14.5], ["2026-06-18", 14.25], ["2026-08-06", 14.0], ["2026-09-17", 13.75]]};
+
+  var TZ='America/Sao_Paulo', root=document.getElementById('painel')||document.body;
+  var MN=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  var nf2=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}), nf4=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:4,maximumFractionDigits:4});
+  var hojeISO=function(){ return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); };
+  var br=function(iso){ return iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4); };
+  var ML=function(ym){ return MN[+ym.slice(5,7)-1]+'/'+ym.slice(2,4); };
+  var D={ live:false, dolarRows:null, compraRows:null, selicRows:null, erro:null };
+  function selicAt(iso){ var v=null; SNAP.selic_mudancas.forEach(function(c){ if(c[0]<=iso) v=c[1]; }); return v; }
+  function mensal(rows, modo){ var m={}; rows.forEach(function(r){ var k=r.d.slice(0,7); (m[k]=m[k]||[]).push(r); });
+    var out={}; Object.keys(m).sort().forEach(function(k){ var a=m[k].sort(function(x,y){return x.d<y.d?-1:1}); out[k]=modo==='avg'?a.reduce(function(t,r){return t+r.v},0)/a.length:a[a.length-1].v; }); return out; }
+  function meses(){ var h=hojeISO().slice(0,7), a=[], y=2025, m=1; while(true){ var k=y+'-'+String(m).padStart(2,'0'); a.push(k); if(k>=h) break; m++; if(m>12){m=1;y++;} } return a; }
+  function serieDolar(){ if(D.dolarRows){ var mm=mensal(D.dolarRows,'avg'); return meses().filter(function(k){return mm[k]!=null}).map(function(k){return {k:k,v:mm[k]}}); }
+    return meses().filter(function(k){return SNAP.dolar_mensal[k]!=null}).map(function(k){return {k:k,v:SNAP.dolar_mensal[k]}}); }
+  function serieSelic(){ if(D.selicRows){ var mm=mensal(D.selicRows,'last'); return meses().filter(function(k){return mm[k]!=null}).map(function(k){return {k:k,v:mm[k]}}); }
+    var h=hojeISO(); return meses().map(function(k){ var fim=k+'-31'; if(fim>h) fim=h; var v=selicAt(fim); return v==null?null:{k:k,v:v}; }).filter(Boolean); }
+  function spot(){ if(D.dolarRows&&D.dolarRows.length){ var n=D.dolarRows.length, r=D.dolarRows[n-1], p=n>1?D.dolarRows[n-2]:null, c=null;
+      if(D.compraRows){ for(var i=D.compraRows.length-1;i>=0;i--){ if(D.compraRows[i].d===r.d){ c=D.compraRows[i].v; break; } } }
+      return {d:r.d,v:r.v,c:c,pd:p&&p.d,pv:p&&p.v,live:true}; }
+    var q=SNAP.dolar_spot; return {d:q.d,v:q.v,c:q.c,pd:q.pd,pv:q.pv,live:false}; }
+  function selicAtual(){ if(D.selicRows&&D.selicRows.length){ var r=D.selicRows[D.selicRows.length-1], v=r.v, desde=r.d; for(var i=D.selicRows.length-1;i>=0&&D.selicRows[i].v===v;i--) desde=D.selicRows[i].d; return {v:v,desde:desde,live:true}; }
+    var c=SNAP.selic_mudancas; return {v:c[c.length-1][1],desde:c[c.length-1][0],live:false}; }
+  function pinta(){ var s=spot(), c=selicAtual();
+    document.getElementById('mk-dolar-v').textContent='R$ '+nf2.format(s.v);
+    document.getElementById('mk-dolar-s').textContent='Compra '+(s.c!=null?'R$ '+nf4.format(s.c):'—')+' · Venda R$ '+nf4.format(s.v);
+    document.getElementById('mk-dolar-s2').textContent=br(s.d).slice(0,5)+(s.pd?' vs '+br(s.pd).slice(0,5)+' (dia útil anterior)':'')+(s.live?'':' · snapshot');
+    var pv=document.getElementById('mk-dolar-var'); if(s.pv){ var pc=(s.v/s.pv-1)*100, up=pc>0, eq=Math.abs(pc)<0.005; pv.hidden=false; pv.className='px-var '+(eq?'eq':(up?'up':'dn'));
+      pv.textContent=(eq?'■':(up?'▲':'▼'))+' '+(pc>0?'+':'')+nf2.format(pc)+'%'; pv.title='Dólar venda '+(eq?'estável':(up?'subiu':'caiu'))+' '+nf2.format(Math.abs(pc))+'% frente ao dia útil anterior ('+br(s.pd)+': R$ '+nf4.format(s.pv)+'). O BCB publica uma cotação por dia útil; não há variação intradiária.'; pv.setAttribute('aria-label',pv.title); } else pv.hidden=true;
+    document.getElementById('mk-selic-v').textContent=nf2.format(c.v)+'%'; document.getElementById('mk-selic-s').textContent='meta a.a. · desde '+br(c.desde).slice(0,5)+(c.live?'':' (snapshot)'); }
+  function parse(j){ return (j||[]).map(function(r){ var p=r.data.split('/'); return {d:p[2]+'-'+p[1]+'-'+p[0], v:parseFloat(r.valor)}; }).filter(function(r){return isFinite(r.v);}).sort(function(a,b){return a.d<b.d?-1:1}); }
+  function busca(){ var h=hojeISO().split('-'), fim=h[2]+'/'+h[1]+'/'+h[0], base='https://api.bcb.gov.br/dados/serie/bcdata.sgs.';
+    var q=function(n){ return fetch(base+n+'/dados?formato=json&dataInicial=01/01/2025&dataFinal='+fim).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); }).then(parse); };
+    return Promise.all([q(1),q(432),q(10813).catch(function(){return null;})]).then(function(x){ if(x[0].length&&x[1].length){ D.dolarRows=x[0]; D.selicRows=x[1]; D.compraRows=x[2]; D.live=true; D.erro=null; } }).catch(function(e){ D.erro=String(e&&e.message||e); }).then(pinta); }
+  // ---- modal ----
+  var aberto=null;
+  function fecha(){ if(aberto){ aberto.remove(); aberto=null; document.removeEventListener('keydown',esc); } }
+  function esc(e){ if(e.key==='Escape') fecha(); }
+  function abre(qual){ fecha(); var m=document.createElement('div'); m.className='px-mkm'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true'); m.onclick=function(e){ if(e.target===m) fecha(); };
+    var box=document.createElement('div'); box.className='box'; m.appendChild(box); aberto=m; root.appendChild(m); document.addEventListener('keydown',esc); desenha(box,qual); }
+  function desenha(box,qual){ var dol=qual==='dolar'; var ser=dol?serieDolar():serieSelic(); box.replaceChildren();
+    var x=document.createElement('button'); x.className='x'; x.setAttribute('aria-label','Fechar'); x.textContent='×'; x.onclick=fecha; box.appendChild(x);
+    var h=document.createElement('h2'); h.textContent=dol?'Dólar (venda) · média mensal, jan/2025 até hoje':'Selic (meta) · valor no fim de cada mês, jan/2025 até hoje'; box.appendChild(h);
+    var tabs=document.createElement('div'); tabs.className='tabs'; [['dolar','Dólar'],['selic','Selic']].forEach(function(t){ var b=document.createElement('button'); b.textContent=t[1]; b.setAttribute('aria-pressed',t[0]===qual?'true':'false'); b.onclick=function(){ desenha(box,t[0]); }; tabs.appendChild(b); }); box.appendChild(tabs);
+    if(!ser.length){ box.appendChild(Object.assign(document.createElement('p'),{textContent:'Sem dados.'})); return; }
+    var fmt=function(v){ return dol?'R$ '+nf4.format(v):nf2.format(v)+'%'; }, first=ser[0], last=ser[ser.length-1], mx=ser.reduce(function(a,r){return r.v>a.v?r:a},ser[0]), mn=ser.reduce(function(a,r){return r.v<a.v?r:a},ser[0]);
+    var kp=document.createElement('div'); kp.className='kp';
+    [['Último ('+ML(last.k)+')',fmt(last.v)],['Máxima ('+ML(mx.k)+')',fmt(mx.v)],['Mínima ('+ML(mn.k)+')',fmt(mn.v)],['Variação desde '+ML(first.k),dol?((last.v/first.v-1)*100>=0?'+':'')+nf2.format((last.v/first.v-1)*100)+'%':((last.v-first.v)>=0?'+':'')+nf2.format(last.v-first.v)+' p.p.']].forEach(function(p){ var d=document.createElement('div'); d.append(p[0]); var b=document.createElement('b'); b.textContent=p[1]; d.appendChild(b); kp.appendChild(d); }); box.appendChild(kp);
+    var W=900,H=270,L=52,R=24,T=18,B=34, ys=ser.map(function(r){return r.v}), lo=Math.min.apply(null,ys), hi=Math.max.apply(null,ys), pad=(hi-lo)*0.15||0.5; lo-=pad; hi+=pad;
+    var X=function(i){ return L+(W-L-R)*(ser.length===1?0.5:i/(ser.length-1)); }, Y=function(v){ return T+(H-T-B)*(1-(v-lo)/(hi-lo)); };
+    var NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg'); svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('role','img'); svg.setAttribute('aria-label',h.textContent);
+    var el=function(n,a,t){ var e=document.createElementNS(NS,n); Object.keys(a||{}).forEach(function(k){e.setAttribute(k,a[k])}); if(t!=null) e.textContent=t; svg.appendChild(e); return e; };
+    for(var g=0;g<=4;g++){ var v=lo+(hi-lo)*g/4, y=Y(v); el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'var(--px-line)'}); el('text',{x:L-6,y:y+4,'text-anchor':'end'},dol?nf2.format(v):nf2.format(v)+'%'); }
+    ser.forEach(function(r,i){ if(ser.length<=14||(ser.length-1-i)%2===0) el('text',{x:X(i),y:H-12,'text-anchor':'middle'},ML(r.k)); });
+    var pts=ser.map(function(r,i){return X(i)+','+Y(r.v)}).join(' ');
+    if(dol) el('polyline',{points:pts,fill:'none',stroke:'var(--px-a1)','stroke-width':2.6,'stroke-linejoin':'round'});
+    else { var d='M'+X(0)+','+Y(ser[0].v); for(var i=1;i<ser.length;i++){ d+=' H'+X(i)+' V'+Y(ser[i].v); } el('path',{d:d,fill:'none',stroke:'var(--px-a1)','stroke-width':2.6}); }
+    ser.forEach(function(r,i){ var c=el('circle',{cx:X(i),cy:Y(r.v),r:i===ser.length-1?5.5:3.4,fill:'var(--px-a1)',stroke:'var(--px-panel)','stroke-width':1.5}); var t=document.createElementNS(NS,'title'); t.textContent=ML(r.k)+': '+fmt(r.v); c.appendChild(t); });
+    el('text',{x:X(ser.length-1),y:Y(last.v)+20,'text-anchor':'end',style:'fill:var(--px-fg);font-weight:700'},fmt(last.v)); box.appendChild(svg);
+    var tw=document.createElement('div'); tw.className='tw'; var t=document.createElement('table'); t.innerHTML='<thead><tr><th>Mês</th><th>'+(dol?'Média (R$)':'Meta (% a.a.)')+'</th><th>'+(dol?'Var. m/m':'Var. (p.p.)')+'</th></tr></thead>';
+    var tb=document.createElement('tbody'); ser.slice().reverse().forEach(function(r,i,a){ var prev=a[i+1]; var tr=document.createElement('tr'); var dv=prev?(dol?(r.v/prev.v-1)*100:(r.v-prev.v)):null;
+      [ML(r.k)+(r.k===hojeISO().slice(0,7)?' (parcial)':''), fmt(r.v), dv==null?'—':((dv>0?'+':'')+nf2.format(dv)+(dol?'%':''))].forEach(function(c){ var td=document.createElement('td'); td.textContent=c; tr.appendChild(td); }); tb.appendChild(tr); }); t.appendChild(tb); tw.appendChild(t); box.appendChild(tw);
+    var f=document.createElement('p'); f.className='fonte'; f.textContent=D.live?'Fonte: Banco Central do Brasil, SGS 1 (dólar venda, diário), 10813 (dólar compra) e 432 (meta Selic), consultado agora.':'Fonte: Banco Central do Brasil, SGS 3698/1 (dólar) e 432 (Selic), snapshot coletado em '+br(SNAP.coletado)+'. Sem conexão com a API do BCB neste momento'+(D.erro?' ('+D.erro+')':'')+'.'; box.appendChild(f); }
+  document.getElementById('mk-dolar').addEventListener('click',function(){ abre('dolar'); });
+  document.getElementById('mk-selic').addEventListener('click',function(){ abre('selic'); });
+  pinta(); busca(); setInterval(busca, 600000);
+})();
+</script>
+<script>
+(function(){ var f=document.getElementById('faixa-info'); if(!f) return; var K='px_faixa_pal';
+  function set(n){ f.setAttribute('data-fxp',n); f.querySelectorAll('.px-fpal button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-fxp')===n?'true':'false'); }); try{ localStorage.setItem(K,n); }catch(e){} }
+  f.querySelectorAll('.px-fpal button').forEach(function(b){ b.addEventListener('click',function(){ set(b.getAttribute('data-fxp')); }); });
+  var v='1'; try{ v=localStorage.getItem(K)||'1'; }catch(e){} if(['1','2','3'].indexOf(v)<0) v='1'; set(v);
+})();
+</script>
 </body></html>
