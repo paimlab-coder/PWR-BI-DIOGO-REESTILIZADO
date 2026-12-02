@@ -139,6 +139,8 @@
 .px-unid{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;padding-right:18px;border-right:2px solid var(--px-logo,var(--px-a1));line-height:1.2}
 .px-unid b{font-size:.92rem;font-weight:700;color:var(--px-fg);letter-spacing:.01em}
 .px-unid span{font-size:.74rem;color:var(--px-muted);letter-spacing:.06em;text-transform:uppercase}
+.px.t-grafite .px-unid b,.px.t-grafite .px-unid span{color:#FFFFFF!important}
+.px.t-grafite .px-unid{border-right-color:#FFFFFF}
 @media (max-width:760px){.px-top>.px-brand{justify-self:start;padding-right:0}.px-unid{align-items:flex-start;text-align:left;border-right:0;padding-right:0}}
 </style>
 <style id="dl-css">
@@ -3476,8 +3478,8 @@ dash.calc('yoydrv', {inputs:['pedrows'], title:'O que explica a variação', des
     var c=SNAP.selic_mudancas; return {v:c[c.length-1][1],desde:c[c.length-1][0],live:false}; }
   function pinta(){ var s=spot(), c=selicAtual();
     document.getElementById('mk-dolar-v').textContent='R$ '+nf2.format(s.v);
-    document.getElementById('mk-dolar-s').textContent='Compra '+(s.c!=null?'R$ '+nf4.format(s.c):'—')+' · Venda R$ '+nf4.format(s.v);
-    document.getElementById('mk-dolar-s2').textContent=br(s.d).slice(0,5)+(s.pd?' vs '+br(s.pd).slice(0,5)+' (dia útil anterior)':'')+(s.live?'':' · snapshot');
+    document.getElementById('mk-dolar-s').textContent='Compra '+(s.c!=null?nf4.format(s.c):'—')+' · Venda '+nf4.format(s.v);
+    document.getElementById('mk-dolar-s2').textContent=br(s.d).slice(0,5)+(s.pd?' vs '+br(s.pd).slice(0,5):'')+(s.live?'':' · snapshot');
     var pv=document.getElementById('mk-dolar-var'); if(s.pv){ var pc=(s.v/s.pv-1)*100, up=pc>0, eq=Math.abs(pc)<0.005; pv.hidden=false; pv.className='px-var '+(eq?'eq':(up?'up':'dn'));
       pv.textContent=(eq?'■':(up?'▲':'▼'))+' '+(pc>0?'+':'')+nf2.format(pc)+'%'; pv.title='Dólar venda '+(eq?'estável':(up?'subiu':'caiu'))+' '+nf2.format(Math.abs(pc))+'% frente ao dia útil anterior ('+br(s.pd)+': R$ '+nf4.format(s.pv)+'). O BCB publica uma cotação por dia útil; não há variação intradiária.'; pv.setAttribute('aria-label',pv.title); } else pv.hidden=true;
     document.getElementById('mk-selic-v').textContent=nf2.format(c.v)+'%'; document.getElementById('mk-selic-s').textContent='meta a.a. · desde '+br(c.desde).slice(0,5)+(c.live?'':' (snapshot)'); }
