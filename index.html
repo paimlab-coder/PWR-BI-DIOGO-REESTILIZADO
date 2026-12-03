@@ -560,6 +560,7 @@
     <button role="tab" data-tab="pg-ops" aria-selected="false">Oportunidades &amp; forecast</button>
     <button role="tab" data-tab="pg-det" aria-selected="false">Detalhe de OPs</button>
     <button role="tab" data-tab="pg-mapa" aria-selected="false">Heat map (Sellin - Pipeline aberto - Forecast Ponderado e Leads)</button>
+    <button role="tab" data-tab="pg-bdr" aria-selected="false">Plano BDR</button>
     <button role="tab" data-tab="pg-bases" aria-selected="false">Bases de prospecção</button>
   </nav>
 
@@ -1219,6 +1220,29 @@ Total de leads no território: 8"><span class="pos">29</span><span class="nm">Re
         </div>
       </section>
 
+      <section class="px-tab" id="pg-bdr" role="tabpanel" hidden="">
+        <div class="px-card px-bdr-raise" id="bdr-topo">
+          <h2>Plano de Ação BDR · prospecção orientada por dados</h2>
+          <p class="note">Onde prospectar primeiro, calculado a partir do histórico de OPs, sell-in, pipeline e leads do próprio painel. Recalcula sozinho a cada atualização da base. Tudo é clicável: ondas, cards de UF, cidades, ordenação e filtros.</p>
+          <div class="px-mprod"><span class="px-xf-lbl">Ano</span><div class="px-ochips" data-draw="bdr-ano"></div>
+            <span class="px-xf-lbl">Mês</span><div class="px-ochips" data-draw="bdr-mes"></div>
+            <p class="note" data-draw="bdr-nota"></p></div>
+        </div>
+        <div class="px-kpis" data-draw="bdr-kpis"></div>
+        <div class="px-card px-bdr-raise" id="bdr-ondas-card">
+          <h2>Ondas de prospecção</h2>
+          <p class="note">Clique numa onda para filtrar o ranking. O funil mostra só o que o painel mede: leads → convertidos e OPs fechadas → ganhas. Etapas de e-mail (enviado, entregue, leitura, resposta) vêm da plataforma de mailing.</p>
+          <div class="px-bdr-ondas" data-draw="bdr-ondas"></div>
+        </div>
+        <div class="px-card px-bdr-raise" id="bdr-ranking">
+          <h2>Ranking de UFs para o mailing</h2>
+          <p class="note" data-draw="bdr-score"></p>
+          <div class="px-bdr-tools" data-draw="bdr-tools"></div>
+          <div data-draw="bdr-tab"></div>
+          <p class="note" style="margin-top:12px">Cidade existe só nos pedidos (sell-in): as OPs e os leads não trazem cidade, então a lista mostra onde já se vendeu, não onde há mais OPs. Segmento do cliente também não está na base: use as bases de prospecção para segmentar.</p>
+        </div>
+      </section>
+
       <!-- ============ BASES ============ -->
       <section class="px-tab" id="pg-bases" role="tabpanel" hidden="">
         <p class="px-lead">Listas de eventos e de prospecção carregadas no .pbix. Esta página não filtra por representante. Dados pessoais (nome, e-mail, telefone) ficam fora do painel; aqui só entram contagens.</p>
@@ -1821,7 +1845,44 @@ const PXJ = (s) => { try { return JSON.parse(s||'[]'); } catch(e) { return []; }
     const q = dash.data('mapa'); if (q.status !== 'ok') { ul.replaceChildren(); return; } const fmt = (key === 'leads' || key === 'opsq') ? P.int : P.short; const rows = q.data.filter(r => (+r[key] || 0) > 0).sort((a, b) => (+b[key] || 0) - (+a[key] || 0)).slice(0, 15); const tot = d3.sum(q.data, r => +r[key] || 0) || 1;
     rankLinhas(ul, rows, {val: r => +r[key] || 0, on: r => r.on, nome: r => r.uf, valor: r => fmt(+r[key] || 0) + ' · ' + P.pct((+r[key] || 0) / tot), sub: r => P.short(r.sellin) + ' sell-in · ' + P.short(r.pipeline) + ' pipeline · ' + P.int(r.leads) + ' leads',
       click: r => X.toggle('m_uf', [r.uf])}); }
+  // ---------- Ranking lateral por aba: cada aba mostra o ranking do seu tema ----------
+  // Sell-in -> representantes por sell-in | Funil de leads -> leads por tratar | CAC -> painel oculto (arte)
+  // Oportunidades e Detalhe de OPs -> pipeline/valor das OPs por representante | Heat map -> UFs pela metrica do mapa
+  // Plano BDR -> UFs pelo score do plano | Bases de prospeccao -> bases por leads convertidos
+  // YOY -> representantes pela variacao ago-out 26 x 25 | Atualizar dados -> registros por representante na base
+  const rkHead = (tit, nota) => { const k = RKX(); if (k.tit) k.tit.textContent = tit; if (k.note) k.note.textContent = nota; if (k.lg && !k.lg.hidden) k.lg.hidden = true; };
+  const toggleRep = (r, cur) => dash.setParams({rep: r.id === cur ? 'r00' : r.id});
+  function rankBDR(ul){ rkHead('Ranking de UFs · Plano BDR', 'Ordem do score do Plano BDR (OPs, ganhas, sell-in, pipeline, taxa de ganho e leads convertidos), com o ano e mês escolhidos na aba. Clique para abrir as cidades da UF.');
+    const q = dash.data('bdr'); if (q.status !== 'ok') { ul.replaceChildren(); return; }
+    rankLinhas(ul, q.data.slice(0, 15), {val: r => r.score, on: r => !!(window.PX_BDR && window.PX_BDR.isOpen(r.uf)), nome: r => r.uf,
+      valor: r => r.score.toFixed(1).replace('.', ',') + ' · ' + (r.onda ? 'Onda ' + r.onda : 'Monitorar'),
+      sub: r => P.short(r.sellin) + ' sell-in · ' + P.short(r.pipeline) + ' pipeline · ' + P.int(r.ganhas) + ' ganhas de ' + P.int(r.fech) + ' fechadas',
+      click: r => { if (window.PX_BDR) window.PX_BDR.toggle(r.uf); }}); }
+  function rankBases(ul){ rkHead('Ranking de bases de prospecção', 'Bases ordenadas por leads convertidos; empate pela quantidade de empresas que já são contas. Clique para abrir a base.');
+    const q = dash.data('bases'); if (q.status !== 'ok') { ul.replaceChildren(); return; }
+    const rows = q.data.slice().sort((a, b) => (b.leads_conv - a.leads_conv) || (b.ja_contas - a.ja_contas));
+    rankLinhas(ul, rows, {val: r => r.leads_conv || 0, on: r => r.id === window.PX_BASE, nome: r => r.nome,
+      valor: r => P.int(r.leads_conv) + ' conv. de ' + P.int(r.leads) + ' leads (' + (r.leads ? P.pct(r.leads_conv / r.leads) : '—') + ')',
+      sub: r => P.int(r.empresas) + ' empresas · ' + P.int(r.ja_contas) + ' já são contas',
+      click: r => { window.PX_BASE = r.id; ['bases-cards', 'base-title', 'ch-bseg', 'ch-bcargo'].forEach(n => dash.draw(n)); dash.draw('rank'); }}); }
+  function rankYoy(ul){ rkHead('Ranking YOY · representantes', 'Variação do sell-in em ago–out/26 contra ago–out/25. Só entra quem vendeu ao menos R$ 500 mil em ago–out/25 (base mínima de comparação).');
+    const q = dash.data('rank'); if (q.status !== 'ok') { ul.replaceChildren(); return; }
+    const rows = q.data.filter(r => r.var_pct != null).sort((a, b) => b.var_pct - a.var_pct);
+    rankLinhas(ul, rows, {val: r => r.ago_out_26, on: (r, c) => r.id === c, nome: r => r.rep, valor: r => P.pct(r.var_pct, true) + ' · ' + P.short(r.ago_out_26),
+      sub: r => 'ago–out/25 ' + P.short(r.ago_out_25) + ' → ago–out/26 ' + P.short(r.ago_out_26), click: toggleRep}); }
+  function rankDados(ul){ rkHead('Registros por representante na base', 'Pedidos + OPs + leads de cada representante na base carregada. Serve para conferir se uma atualização trouxe todos os representantes.');
+    const nm = new Map(); const rq = dash.data('replist'); if (rq.status === 'ok') rq.data.forEach(x => nm.set(x.id, x.rep));
+    const M = new Map(); const add = (rid, k) => { if (!rid) return; if (!M.has(rid)) M.set(rid, {id: rid, rep: nm.get(rid) || rid, ped: 0, ops: 0, leads: 0}); M.get(rid)[k]++; };
+    (dash.data('pedrows').data || []).forEach(x => add(x.rid, 'ped')); (dash.data('detops').data || []).forEach(x => add(x.rid, 'ops')); (dash.data('leadrows').data || []).forEach(x => add(x.rid, 'leads'));
+    const rows = [...M.values()].map(r => Object.assign(r, {tot: r.ped + r.ops + r.leads})).sort((a, b) => b.tot - a.tot);
+    rankLinhas(ul, rows, {val: r => r.tot, on: (r, c) => r.id === c, nome: r => r.rep, valor: r => P.int(r.tot) + ' registros', sub: r => P.int(r.ped) + ' pedidos · ' + P.int(r.ops) + ' OPs · ' + P.int(r.leads) + ' leads', click: toggleRep}); }
   dash.draw('rank',ul=>{
+    { const hint=document.querySelector('.px-hint'); const pb0=document.getElementById('pg-bdr'); if(hint){ if(!hint.dataset.orig) hint.dataset.orig=hint.textContent; hint.textContent=(pb0&&!pb0.hidden)?'O representante escolhido nas outras abas também filtra o Plano BDR. Aqui o ranking lateral é de UFs.':hint.dataset.orig; } }
+    const pb=document.getElementById('pg-bdr'), pbs=document.getElementById('pg-bases'), py=document.getElementById('pg-yoy'), pdd=document.getElementById('pg-dados');
+    if(pb && !pb.hidden){ rankBDR(ul); return; }
+    if(pbs && !pbs.hidden){ rankBases(ul); return; }
+    if(py && !py.hidden){ rankYoy(ul); return; }
+    if(pdd && !pdd.hidden){ rankDados(ul); return; }
     const pl=document.getElementById('pg-leads'), po=document.getElementById('pg-ops'), pd=document.getElementById('pg-det'), pm=document.getElementById('pg-mapa');
     if(pl && !pl.hidden){ rankLeads(ul); return; }
     if(po && !po.hidden){ rankOps(ul); return; }
@@ -3431,6 +3492,283 @@ dash.calc('yoydrv', {inputs:['pedrows'], title:'O que explica a variação', des
 
 </script>
 </div>
+<style id="abas-relevo-css">
+/* Abas e botões do cabeçalho com relevo, mantendo a paleta de cada tema */
+.px .px-tabs{gap:8px;padding:10px 6px 12px;border-bottom:0;scrollbar-width:thin;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.px .px-tabs button,.px #ver-todos{--hi:rgba(255,255,255,.8);font-weight:600;font-size:.86rem;color:var(--px-fg);border:1px solid var(--px-line);border-radius:12px;padding:10px 18px;background:linear-gradient(180deg,var(--px-panel) 0%,var(--px-panel2) 100%);box-shadow:0 1px 0 var(--hi) inset,0 -2px 0 rgba(11,31,58,.08) inset,0 2px 3px rgba(11,31,58,.12),0 8px 14px -8px rgba(11,31,58,.30);transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease,background .14s ease}
+.px .px-tabs button:hover,.px #ver-todos:hover{transform:translateY(-3px);color:var(--px-fg);border-color:var(--px-a1);background:linear-gradient(180deg,var(--px-panel) 0%,var(--px-panel2) 100%);box-shadow:0 1px 0 var(--hi) inset,0 -2px 0 rgba(11,31,58,.08) inset,0 5px 7px rgba(11,31,58,.14),0 16px 24px -8px rgba(11,31,58,.34)}
+.px .px-tabs button:active,.px #ver-todos:active{transform:translateY(1px);box-shadow:0 3px 6px rgba(11,31,58,.30) inset}
+.px .px-tabs button:focus-visible,.px #ver-todos:focus-visible{outline:3px solid var(--px-a2);outline-offset:2px}
+.px .px-tabs button[aria-selected="true"]{color:var(--px-on);border-color:var(--px-a1);border-bottom-color:var(--px-a1);background:linear-gradient(180deg,color-mix(in srgb,var(--px-a1) 80%,#fff) 0%,var(--px-a1) 100%);font-weight:700;transform:translateY(1px);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 3px 7px rgba(11,31,58,.32) inset,0 0 0 3px var(--px-sel)}
+.px.t-grafite .px-tabs button{color:var(--px-fg)}
+.px.t-grafite .px-tabs button:hover{color:var(--px-fg);background:linear-gradient(180deg,var(--px-panel) 0%,var(--px-panel2) 100%)}
+.px.t-grafite .px-tabs button[aria-selected="true"]{color:#06264F;background:linear-gradient(180deg,#FFB04D 0%,#FF8C0A 100%);border-color:#FF8C0A}
+@media (prefers-reduced-motion:reduce){.px .px-tabs button,.px #ver-todos{transition:none!important;transform:none!important}}
+</style>
+<style id="bdr-css">
+/* Plano BDR: botões e cards com relevo. Só variáveis do tema, então segue a paleta em qualquer tema. */
+#pg-bdr{--bdr-hi:rgba(255,255,255,.75);--bdr-sh1:rgba(11,31,58,.10);--bdr-sh2:rgba(11,31,58,.22);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
+#pg-bdr .px-bdr-raise{box-shadow:0 1px 0 var(--bdr-hi) inset,0 1px 2px var(--bdr-sh1),0 10px 24px -10px var(--bdr-sh2);background:linear-gradient(180deg,var(--px-panel) 0%,var(--px-panel2) 100%)}
+#pg-bdr .px-obtn.px-bdr-btn,#pg-bdr .px-bdr-btn{font:inherit;font-size:.8rem;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--px-line);color:var(--px-fg);cursor:pointer;background:linear-gradient(180deg,var(--px-panel) 0%,var(--px-panel2) 100%);box-shadow:0 1px 0 var(--bdr-hi) inset,0 -2px 0 rgba(11,31,58,.07) inset,0 2px 3px var(--bdr-sh1),0 6px 12px -6px var(--bdr-sh2);transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;display:inline-flex;align-items:center;gap:6px}
+#pg-bdr .px-bdr-btn:hover{transform:translateY(-2px);border-color:var(--px-a1);box-shadow:0 1px 0 var(--bdr-hi) inset,0 -2px 0 rgba(11,31,58,.07) inset,0 4px 6px var(--bdr-sh1),0 12px 20px -8px var(--bdr-sh2)}
+#pg-bdr .px-bdr-btn:active{transform:translateY(1px);box-shadow:0 2px 5px rgba(11,31,58,.28) inset}
+#pg-bdr .px-bdr-btn:focus-visible,#pg-bdr .px-bdr-tile:focus-visible,#pg-bdr .px-bdr-onda:focus-visible,#pg-bdr .px-bdr-cid:focus-visible,#pg-bdr .px-bdr-kpi:focus-visible{outline:3px solid var(--px-a2);outline-offset:2px}
+#pg-bdr .px-bdr-btn[aria-pressed="true"]{background:linear-gradient(180deg,color-mix(in srgb,var(--px-a1) 82%,#fff) 0%,var(--px-a1) 100%);color:var(--px-on);border-color:var(--px-a1);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 2px 6px rgba(11,31,58,.30) inset;transform:translateY(1px)}
+#pg-bdr .px-bdr-prim{border-color:var(--px-a2);color:var(--px-a2)}
+#pg-bdr .px-bdr-hot{border-color:var(--px-a1);box-shadow:0 0 0 3px var(--px-sel),0 6px 12px -6px var(--bdr-sh2)}
+#pg-bdr .px-bdr-tools{display:flex;flex-wrap:wrap;gap:14px 22px;margin:4px 0 16px;padding:12px 14px;border-radius:12px;background:var(--px-panel2);border:1px solid var(--px-line);box-shadow:0 2px 6px rgba(11,31,58,.10) inset}
+#pg-bdr .px-bdr-grp{display:flex;flex-direction:column;gap:6px}
+#pg-bdr .px-bdr-btns{display:flex;flex-wrap:wrap;gap:8px}
+#pg-bdr .px-bdr-kpi{text-align:left;font:inherit;color:var(--px-fg);box-shadow:0 1px 0 var(--bdr-hi) inset,0 2px 3px var(--bdr-sh1),0 12px 22px -12px var(--bdr-sh2);transition:transform .16s ease,box-shadow .16s ease}
+#pg-bdr div.px-bdr-kpi{cursor:default}
+#pg-bdr .px-bdr-kpi:hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--bdr-hi) inset,0 4px 6px var(--bdr-sh1),0 18px 28px -12px var(--bdr-sh2)}
+#pg-bdr button.px-bdr-kpi{cursor:pointer}
+#pg-bdr .px-bdr-ondas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;perspective:1000px}
+#pg-bdr .px-bdr-onda{display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:var(--px-fg);cursor:pointer;padding:16px;border-radius:14px;border:1px solid var(--px-line);border-top:4px solid var(--w,var(--px-a1));background:linear-gradient(180deg,var(--px-panel) 0%,var(--px-panel2) 100%);box-shadow:0 1px 0 var(--bdr-hi) inset,0 3px 5px var(--bdr-sh1),0 16px 28px -14px var(--bdr-sh2);transition:transform .18s ease,box-shadow .18s ease}
+#pg-bdr .px-bdr-onda:hover{transform:translateY(-5px) rotateX(2deg);box-shadow:0 1px 0 var(--bdr-hi) inset,0 6px 8px var(--bdr-sh1),0 26px 38px -14px var(--bdr-sh2)}
+#pg-bdr .px-bdr-onda:active{transform:translateY(0)}
+#pg-bdr .px-bdr-onda[aria-pressed="true"]{box-shadow:0 0 0 3px var(--w,var(--px-a1)),0 2px 8px rgba(11,31,58,.25) inset;background:var(--px-sel)}
+#pg-bdr .px-bdr-onda .oh{font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--px-muted)}
+#pg-bdr .px-bdr-onda .ou{font-family:var(--px-serif);font-size:1.35rem;font-weight:700;line-height:1.2}
+#pg-bdr .px-bdr-onda .ov{font-size:.76rem;color:var(--px-muted)}
+#pg-bdr .px-bdr-w1{--w:#C62828}#pg-bdr .px-bdr-w2{--w:#FF8C0A}#pg-bdr .px-bdr-w3{--w:#9A7B00}#pg-bdr .px-bdr-w0{--w:var(--px-a3)}
+#pg-bdr .px-bdr-fn{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:.72rem;align-items:center}
+#pg-bdr .px-bdr-fn .fl{color:var(--px-muted)}#pg-bdr .px-bdr-fn .fv{grid-column:1/3;font-weight:600}
+#pg-bdr .px-bdr-fn .px-bdr-bar{grid-column:1/3}
+#pg-bdr .px-bdr-bar{display:block;height:7px;border-radius:99px;background:var(--px-soft);box-shadow:0 1px 2px rgba(11,31,58,.22) inset;overflow:hidden}
+#pg-bdr .px-bdr-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--px-a2),var(--px-a1));box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
+#pg-bdr .px-bdr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:16px;perspective:1100px}
+#pg-bdr .px-bdr-tile{--rx:0deg;--ry:0deg;display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:var(--px-fg);cursor:pointer;padding:14px 14px 12px;border-radius:16px;border:1px solid var(--px-line);border-top:5px solid var(--w,var(--px-a1));background:linear-gradient(165deg,var(--px-panel) 0%,var(--px-panel2) 100%);box-shadow:0 1px 0 var(--bdr-hi) inset,0 4px 6px var(--bdr-sh1),0 18px 30px -16px var(--bdr-sh2);transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .12s ease-out,box-shadow .18s ease}
+#pg-bdr .px-bdr-tile:hover{transform:translateY(-6px) rotateX(var(--rx)) rotateY(var(--ry));box-shadow:0 1px 0 var(--bdr-hi) inset,0 8px 10px var(--bdr-sh1),0 30px 44px -16px var(--bdr-sh2)}
+#pg-bdr .px-bdr-tile:active{transform:translateY(0) scale(.985)}
+#pg-bdr .px-bdr-tile[aria-pressed="true"]{box-shadow:0 0 0 3px var(--w,var(--px-a1)),0 3px 10px rgba(11,31,58,.22) inset;background:var(--px-sel)}
+#pg-bdr .px-bdr-tile .tt{display:flex;justify-content:space-between;align-items:center}
+#pg-bdr .px-bdr-tile .rk{font-weight:800;font-size:.8rem;color:var(--px-muted)}
+#pg-bdr .px-bdr-tile .wv{font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#fff;background:var(--w);padding:3px 9px;border-radius:99px;box-shadow:0 2px 4px rgba(11,31,58,.3)}
+#pg-bdr .px-bdr-tile .tm{display:flex;align-items:center;gap:12px;transform:translateZ(18px)}
+#pg-bdr .px-bdr-tile .tn{display:flex;flex-direction:column;min-width:0}
+#pg-bdr .px-bdr-tile .uf{font-family:var(--px-serif);font-size:2rem;font-weight:800;line-height:1;letter-spacing:.02em}
+#pg-bdr .px-bdr-tile .pr{font-size:.72rem;color:var(--px-muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pg-bdr .px-bdr-tile .tr{display:grid;grid-template-columns:1fr auto;gap:3px 8px;font-size:.72rem;align-items:center}
+#pg-bdr .px-bdr-tile .tl{color:var(--px-muted)}#pg-bdr .px-bdr-tile .tv{font-weight:700}
+#pg-bdr .px-bdr-tile .tr .px-bdr-bar{grid-column:1/3}
+#pg-bdr .px-bdr-tile .tf{margin-top:2px;text-align:center;font-size:.72rem;font-weight:700;color:var(--px-a2);padding-top:6px;border-top:1px dashed var(--px-line)}
+#pg-bdr .px-bdr-ring{width:68px;height:68px;flex:none;shape-rendering:geometricPrecision;filter:drop-shadow(0 3px 4px rgba(11,31,58,.25))}
+#pg-bdr .px-bdr-ring .trk{stroke:var(--px-soft);stroke-width:7}
+#pg-bdr .px-bdr-ring .val{stroke:var(--w,var(--px-a1));stroke-width:7;stroke-linecap:round}
+#pg-bdr .px-bdr-ring text{font:800 17px var(--px-sans);fill:var(--px-fg)}
+#pg-bdr .px-bdr-info{margin:0 0 12px}
+#pg-bdr .px-bdr-panels{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+#pg-bdr .px-bdr-panel{padding:16px;border-radius:16px;border:1px solid var(--px-line);background:linear-gradient(180deg,var(--px-panel) 0%,var(--px-panel2) 100%);box-shadow:0 1px 0 var(--bdr-hi) inset,0 4px 8px var(--bdr-sh1),0 22px 36px -18px var(--bdr-sh2)}
+#pg-bdr .px-bdr-ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+#pg-bdr .px-bdr-ph b{font-family:var(--px-serif);font-size:1.1rem;display:block}
+#pg-bdr .px-bdr-ph .sub{font-size:.78rem;color:var(--px-muted);display:block;margin-top:2px;max-width:640px}
+#pg-bdr .px-bdr-cids{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px;margin:8px 0 12px}
+#pg-bdr .px-bdr-cid{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:var(--px-fg);cursor:pointer;padding:9px 11px;border-radius:12px;border:1px solid var(--px-line);background:linear-gradient(180deg,var(--px-panel) 0%,var(--px-panel2) 100%);box-shadow:0 1px 0 var(--bdr-hi) inset,0 2px 3px var(--bdr-sh1),0 8px 14px -8px var(--bdr-sh2);transition:transform .14s ease,box-shadow .14s ease}
+#pg-bdr .px-bdr-cid:hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--bdr-hi) inset,0 4px 6px var(--bdr-sh1),0 14px 20px -8px var(--bdr-sh2)}
+#pg-bdr .px-bdr-cid:active{transform:translateY(1px)}
+#pg-bdr .px-bdr-cid[aria-pressed="true"]{box-shadow:0 0 0 3px var(--px-a1),0 2px 6px rgba(11,31,58,.2) inset;background:var(--px-sel)}
+#pg-bdr .px-bdr-cid .cn{font-weight:700;font-size:.82rem}#pg-bdr .px-bdr-cid .cv{font-size:.72rem;color:var(--px-muted)}
+#pg-bdr .px-bdr-cdet{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;background:var(--px-panel2);border:1px solid var(--px-line);box-shadow:0 2px 6px rgba(11,31,58,.10) inset;font-size:.8rem}
+#pg-bdr .px-bdr-cdet .tl{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--px-muted);margin-top:6px}
+#pg-bdr .px-bdr-cdet ul{margin:2px 0 0;padding-left:18px;line-height:1.55}
+#pg-bdr td.px-bdr-lei{white-space:normal;min-width:260px;max-width:380px;text-align:left;font-size:.76rem;color:var(--px-muted)}
+#pg-bdr td.px-bdr-wt{font-weight:700;color:var(--w)}
+#pg-bdr tr.px-ldet td{white-space:normal}
+@media (prefers-reduced-motion:reduce){#pg-bdr *{transition:none!important;transform:none!important}}
+</style>
+<script>
+// ===== Plano de Ação BDR (aba "Plano BDR") =====
+// Lê as mesmas bases do painel (pedrows, detops, leadrows) e os mesmos filtros do Heat map
+// (representante, ano e mês). Quando a base é atualizada, o ranking é recalculado sozinho.
+(function(){
+  const P = window.PX, X = window.PX_F, T = window.PX_MDT;
+  const UF_OK = /^[A-Z]{2}$/;
+  // Pesos do score (soma = 1). Altere aqui para mudar o critério.
+  const PESO = {ops: .22, gan: .24, sell: .22, pipe: .17, win: .10, lead: .05};
+  const ONDAS = [{n: 1, nome: 'Onda 1', desc: 'Escala + mercado comprovado'}, {n: 2, nome: 'Onda 2', desc: 'Mercados comprovados, menor escala'}, {n: 3, nome: 'Onda 3', desc: 'Expansão e teste'}, {n: 0, nome: 'Monitorar', desc: 'Demais UFs'}];
+  const SEM_CID = 'Cidade não informada / exterior';
+  const K_WIN = 10; // peso da média geral na taxa de ganho (evita UF com 3 OPs fechadas virar "100%")
+  const nomeCid = c => String(c || '').replace(/\s*\([A-Z]{2}\)\s*$/, '');
+  const ondaDe = r => r <= 5 ? 1 : r <= 8 ? 2 : r <= 12 ? 3 : 0;
+  const ondaTxt = o => o ? 'Onda ' + o : 'Monitorar';
+  const foraProd = f => X.FORA_PROD.indexOf(f) >= 0;
+  function topFam(m) { let best = null, bv = -1; m.forEach((v, f) => { if (!foraProd(f) && v > bv) { best = f; bv = v; } }); return best || (m.size ? 'Não informado' : '—'); }
+
+  // Leitura comercial por UF: heurística simples, regras visíveis. É RECOMENDAÇÃO, não fato.
+  function leitura(r, g) {
+    const tk = r.ganhas ? r.sellin / r.ganhas : 0;
+    if (r.fech >= 10 && r.win < g.win - .08 && r.pipeline > 5 * Math.max(r.sellin, 1)) return 'Pipeline grande para o que fecha: antes de ampliar mailing, qualificar o que já está aberto.';
+    if (r.fech >= 10 && r.win >= g.win + .05) return 'Fecha acima da média: replicar o perfil dos clientes ganhos em empresas novas.';
+    if (g.ticket && tk >= 1.5 * g.ticket && r.ganhas >= 5) return 'Ticket alto (' + P.short(tk) + ' por OP ganha): priorizar contas de maior porte.';
+    if (r.fech < 10) return 'Poucas OPs fechadas (' + r.fech + '): amostra pequena, tratar como teste de mercado.';
+    return 'Mercado com histórico de fechamento: manter prospecção e medir conversão por campanha.';
+  }
+
+  dash.calc('bdr', {inputs: ['pedrows', 'detops', 'leadrows'], title: 'Plano de Ação BDR (ranking de UFs)',
+    description: 'Score por UF para priorizar prospecção: oportunidades (22%), OPs ganhas (24%), sell-in (22%), pipeline aberto (17%), taxa de ganho suavizada (10%) e leads convertidos (5%). Usa o representante, ano e mês do Heat map.',
+    fn: (ped, ops, leads) => {
+      const p = X.prm(), okR = x => p.rep === 'r00' || x.rid === p.rep;
+      const M = new Map(); const get = u => { if (!M.has(u)) M.set(u, {uf: u, opsq: 0, ganhas: 0, perdidas: 0, abertas: 0, sellin: 0, pipeline: 0, ponderado: 0, leads: 0, conv: 0, fam: new Map(), ped: 0}); return M.get(u); };
+      ops.forEach(x => { if (!okR(x) || !UF_OK.test(x.uf || '') || !T.op(p, x)) return; const g = get(x.uf); g.opsq++;
+        if (x.fase === 'Fechado Ganho') { g.ganhas++; g.sellin += x.valor || 0; } else if (x.fase === 'Fechado Perdido') g.perdidas++;
+        else { g.abertas++; g.pipeline += x.valor || 0; g.ponderado += (x.valor || 0) * (x.prob || 0) / 100; } });
+      leads.forEach(x => { if (okR(x) && UF_OK.test(x.uf || '') && T.led(p, x)) { const g = get(x.uf); g.leads++; if (x.cv) g.conv++; } });
+      ped.forEach(x => { if (okR(x) && UF_OK.test(x.uf || '') && T.ped(p, x)) { const g = get(x.uf); g.ped++; g.fam.set(x.fam, (g.fam.get(x.fam) || 0) + (x.v || 0)); } });
+      const rows = [...M.values()].filter(r => r.opsq > 0);
+      const G = {g: 0, f: 0, sell: 0}; rows.forEach(r => { r.fech = r.ganhas + r.perdidas; G.g += r.ganhas; G.f += r.fech; G.sell += r.sellin; });
+      const gWin = G.f ? G.g / G.f : 0; const g = {win: gWin, ticket: G.g ? G.sell / G.g : 0};
+      rows.forEach(r => { r.winRaw = r.fech ? r.ganhas / r.fech : null; r.win = (r.ganhas + K_WIN * gWin) / (r.fech + K_WIN); r.produto = topFam(r.fam); });
+      const mx = f => Math.max(1e-9, ...rows.map(f));
+      const m = {ops: mx(r => r.opsq), gan: mx(r => r.ganhas), sell: mx(r => r.sellin), pipe: mx(r => r.pipeline), win: mx(r => r.win), lead: mx(r => r.conv)};
+      rows.forEach(r => { r.score = 100 * (PESO.ops * r.opsq / m.ops + PESO.gan * r.ganhas / m.gan + PESO.sell * r.sellin / m.sell + PESO.pipe * r.pipeline / m.pipe + PESO.win * r.win / m.win + PESO.lead * r.conv / m.lead); });
+      rows.sort((a, b) => b.score - a.score);
+      rows.forEach((r, i) => { r.rank = i + 1; r.onda = ondaDe(r.rank); r.leitura = leitura(r, g); delete r.fam; });
+      return rows; }});
+
+  // Cidades: só os pedidos (sell-in) trazem cidade. OPs e leads não têm.
+  dash.calc('bdrcid', {inputs: ['pedrows'], title: 'Plano BDR: cidades por UF (pedidos)',
+    description: 'Por UF e cidade: pedidos, clientes, sell-in dos pedidos e família de produto predominante. Só os pedidos têm cidade; OPs e leads não.',
+    fn: (ped) => { const p = X.prm(), okR = x => p.rep === 'r00' || x.rid === p.rep; const U = new Map();
+      ped.forEach(x => { if (!okR(x) || !UF_OK.test(x.uf || '') || !T.ped(p, x)) return; if (!U.has(x.uf)) U.set(x.uf, new Map()); const C = U.get(x.uf); const k = x.cid || SEM_CID;
+        if (!C.has(k)) C.set(k, {cid: k, ped: 0, sell: 0, cli: new Map(), fam: new Map(), ult: ''}); const c = C.get(k);
+        c.ped++; c.sell += x.v || 0; c.cli.set(x.cli, (c.cli.get(x.cli) || 0) + (x.v || 0)); c.fam.set(x.fam, (c.fam.get(x.fam) || 0) + (x.v || 0)); if ((x.d || '') > c.ult) c.ult = x.d || ''; });
+      return [...U.entries()].map(([uf, C]) => ({uf, cidades: [...C.values()].map(c => ({cid: c.cid, nome: nomeCid(c.cid), ped: c.ped, sell: c.sell, clientes: c.cli.size, produto: topFam(c.fam), ult: c.ult,
+        top: [...c.cli.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(e => e[0])})).sort((a, b) => b.sell - a.sell)})); }});
+
+  // ---------- estado e util de DOM ----------
+  const S = {ordem: 'score', onda: null, prod: null, view: 'cards'};
+  const OPEN = new Set(), CID = new Map();
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const btn = (txt, on, fn, cls) => { const b = el('button', cls || 'px-obtn', txt); b.type = 'button'; if (on != null) b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.onclick = fn; return b; };
+  const pc = (a, b) => b ? P.pct(a / b) : '—';
+  const f1 = v => v.toFixed(1).replace('.', ',');
+  const MN = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const rows = () => { const q = dash.data('bdr'); return q.status === 'ok' ? q.data : []; };
+  const cidMap = () => { const q = dash.data('bdrcid'), m = new Map(); if (q.status === 'ok') q.data.forEach(r => m.set(r.uf, r.cidades)); return m; };
+  const redraw = () => { dash.draw('bdr-ondas'); dash.draw('bdr-tools'); dash.draw('bdr-tab'); dash.draw('rank'); };
+  window.PX_BDR = {isOpen: uf => OPEN.has(uf), toggle: uf => { if (OPEN.has(uf)) OPEN.delete(uf); else OPEN.add(uf); dash.draw('bdr-tab'); dash.draw('rank'); }};
+  const bar = (v, mx, cls) => { const b = el('span', 'px-bdr-bar' + (cls ? ' ' + cls : '')); const i = el('i'); i.style.width = Math.max(2, Math.min(100, 100 * v / (mx || 1))).toFixed(1) + '%'; b.appendChild(i); return b; };
+  function ring(score, wave) { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 72 72'); s.setAttribute('class', 'px-bdr-ring px-bdr-r' + wave); s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Score ' + f1(score));
+    const C = 2 * Math.PI * 29; const mk = (c, extra) => { const e = document.createElementNS(NS, 'circle'); e.setAttribute('cx', 36); e.setAttribute('cy', 36); e.setAttribute('r', 29); e.setAttribute('fill', 'none'); e.setAttribute('class', c); if (extra) Object.keys(extra).forEach(k => e.setAttribute(k, extra[k])); return e; };
+    s.append(mk('trk'), mk('val', {'stroke-dasharray': (C * Math.min(score, 100) / 100).toFixed(2) + ' ' + C.toFixed(2), transform: 'rotate(-90 36 36)'}));
+    const t = document.createElementNS(NS, 'text'); t.setAttribute('x', 36); t.setAttribute('y', 41); t.setAttribute('text-anchor', 'middle'); t.textContent = f1(score); s.appendChild(t); return s; }
+
+  // ---------- filtros de período (mesmos do Heat map) ----------
+  dash.draw('bdr-ano', e => { const p = X.prm(); const anos = [...new Set((dash.data('detops').data || []).map(o => (o.data || '').slice(0, 4)).filter(a => /^\d{4}$/.test(a)))].sort();
+    e.replaceChildren(btn('Todos os anos', !p.m_ano.length, () => X.clear(['m_ano']), 'px-obtn px-bdr-btn'), ...anos.map(a => btn(a, p.m_ano.indexOf(a) >= 0, () => X.toggle('m_ano', [a]), 'px-obtn px-bdr-btn'))); });
+  dash.draw('bdr-mes', e => { const p = X.prm();
+    e.replaceChildren(btn('Todos os meses', !p.m_mes.length, () => X.clear(['m_mes']), 'px-obtn px-bdr-btn'), ...MN.map((n, i) => btn(n, p.m_mes.indexOf(String(i + 1)) >= 0, () => X.toggle('m_mes', [String(i + 1)]), 'px-obtn px-bdr-btn'))); });
+  dash.draw('bdr-nota', e => { const p = X.prm(); const per = (p.m_ano.length ? p.m_ano.join(', ') : 'todos os anos') + (p.m_mes.length ? ' · meses ' + p.m_mes.map(m => MN[+m - 1]).join(', ') : '');
+    e.textContent = 'Período: ' + per + (p.rep !== 'r00' ? ' · representante filtrado' : ' · todos os representantes') + '. OPs, sell-in e pipeline pela data da OP (fechamento ou prevista); leads pela data de criação. O filtro de produto do Heat map não se aplica aqui.'; });
+
+  // ---------- KPIs (o card da Onda 1 é botão) ----------
+  dash.draw('bdr-kpis', e => { const R = rows(); if (!R.length) { e.replaceChildren(el('div', 'px-msg', 'Sem dados para esta seleção.')); return; }
+    const Sm = f => R.reduce((t, r) => t + f(r), 0); const w1 = R.filter(r => r.onda === 1);
+    const sell = Sm(r => r.sellin), g = Sm(r => r.ganhas), f = Sm(r => r.fech), pipe = Sm(r => r.pipeline), l = Sm(r => r.leads), c = Sm(r => r.conv);
+    const card = (lab, val, sub, onclick) => { const d = el(onclick ? 'button' : 'div', 'px-kpi px-bdr-kpi'); if (onclick) { d.type = 'button'; d.onclick = onclick; d.title = 'Filtrar o ranking pela Onda 1'; } d.append(el('h3', null, lab), el('div', 'px-kv', val), el('div', 'px-ks', sub)); return d; };
+    e.replaceChildren(
+      card('UFs ranqueadas', P.int(R.length), 'com ao menos 1 OP no período'),
+      card('Onda 1 (top 5)', w1.map(r => r.uf).join(' · '), pc(w1.reduce((t, r) => t + r.sellin, 0), sell) + ' do sell-in · ' + pc(w1.reduce((t, r) => t + r.pipeline, 0), pipe) + ' do pipeline', () => { S.onda = S.onda === 1 ? null : 1; redraw(); }),
+      card('Taxa de ganho', pc(g, f), P.int(g) + ' ganhas de ' + P.int(f) + ' OPs fechadas'),
+      card('Sell-in (fechado ganho)', P.short(sell), P.int(g) + ' OPs ganhas · ticket ' + (g ? P.short(sell / g) : '—')),
+      card('Pipeline aberto', P.short(pipe), P.int(Sm(r => r.abertas)) + ' OPs abertas'),
+      card('Leads convertidos', P.int(c), pc(c, l) + ' de ' + P.int(l) + ' leads')); });
+
+  // ---------- ondas: botões que filtram o ranking, com mini funil ----------
+  dash.draw('bdr-ondas', e => { const R = rows(); if (!R.length) { e.replaceChildren(); return; }
+    const sell = R.reduce((t, r) => t + r.sellin, 0), pipe = R.reduce((t, r) => t + r.pipeline, 0);
+    const funil = (lab, a, b, txt) => { const d = el('span', 'px-bdr-fn'); d.append(el('span', 'fl', lab), bar(a, b || 1), el('span', 'fv', txt)); return d; };
+    const cols = ONDAS.map(o => { const rs = R.filter(r => r.onda === o.n); if (!rs.length) return null; const Sm = f => rs.reduce((t, r) => t + f(r), 0);
+      const l = Sm(r => r.leads), c = Sm(r => r.conv), ops = Sm(r => r.opsq), g = Sm(r => r.ganhas), f = Sm(r => r.fech);
+      const b = el('button', 'px-bdr-onda px-bdr-w' + o.n); b.type = 'button'; b.setAttribute('aria-pressed', S.onda === o.n ? 'true' : 'false'); b.title = 'Clique para filtrar o ranking por ' + o.nome;
+      b.append(el('span', 'oh', o.nome + ' · ' + o.desc), el('span', 'ou', rs.slice(0, 8).map(r => r.uf).join(' · ') + (rs.length > 8 ? ' +' + (rs.length - 8) : '')),
+        el('span', 'ov', P.short(Sm(r => r.sellin)) + ' sell-in (' + pc(Sm(r => r.sellin), sell) + ') · ' + P.short(Sm(r => r.pipeline)) + ' pipeline (' + pc(Sm(r => r.pipeline), pipe) + ')'),
+        funil('Leads → convertidos', c, l, P.int(c) + ' de ' + P.int(l) + ' (' + pc(c, l) + ')'),
+        funil('OPs fechadas → ganhas', g, f, P.int(g) + ' de ' + P.int(f) + ' (' + pc(g, f) + ')'));
+      b.onclick = () => { S.onda = S.onda === o.n ? null : o.n; redraw(); }; return b; }).filter(Boolean);
+    e.replaceChildren(...cols); });
+
+  // ---------- CSV ----------
+  function csv(ufs) { const R = rows().filter(r => !ufs || ufs.indexOf(r.uf) >= 0), C = cidMap();
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; const n = v => String(Math.round((v || 0) * 100) / 100).replace('.', ',');
+    const L = [['Prioridade', 'Onda', 'UF', 'Score', 'Cidade', 'Pedidos (cidade)', 'Clientes (cidade)', 'Sell-in pedidos (cidade) R$', 'Produto predominante (cidade)', 'Principais clientes (cidade)', 'OPs (UF)', 'Ganhas (UF)', 'Fechadas (UF)', 'Sell-in OPs (UF) R$', 'Pipeline aberto (UF) R$', 'Leitura (UF)']];
+    R.forEach(r => { const cs = (C.get(r.uf) || []).filter(c => c.cid !== SEM_CID); const base = [r.rank, ondaTxt(r.onda), r.uf, n(r.score)];
+      const uf = [r.opsq, r.ganhas, r.fech, n(r.sellin), n(r.pipeline), r.leitura];
+      if (!cs.length) L.push([...base, '', '', '', '', '', '', ...uf]); cs.forEach(c => L.push([...base, c.nome, c.ped, c.clientes, n(c.sell), c.produto, c.top.join(' / '), ...uf])); });
+    const blob = new Blob(['﻿' + L.map(l => l.map(q).join(';')).join('\r\n')], {type: 'text/csv;charset=utf-8'}); const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'plano_bdr_' + (ufs && ufs.length === 1 ? ufs[0] : 'todas_ufs') + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+
+  // ---------- barra de comandos: ordenar, visão, produto, CSV ----------
+  const ORD = [['score', 'Score', r => r.score], ['sellin', 'Sell-in', r => r.sellin], ['pipeline', 'Pipeline', r => r.pipeline], ['win', 'Taxa de ganho', r => r.win], ['opsq', 'OPs', r => r.opsq], ['leads', 'Leads', r => r.leads]];
+  const visiveis = () => { const k = ORD.find(o => o[0] === S.ordem) || ORD[0]; return rows().filter(r => (S.onda === null || r.onda === S.onda) && (!S.prod || r.produto === S.prod)).sort((a, b) => k[2](b) - k[2](a)); };
+  dash.draw('bdr-tools', e => { const R = rows(); if (!R.length) { e.replaceChildren(); return; }
+    const grp = (lab, ...kids) => { const g = el('div', 'px-bdr-grp'); g.append(el('span', 'px-xf-lbl', lab)); const w = el('div', 'px-bdr-btns'); w.append(...kids); g.appendChild(w); return g; };
+    const prods = [...R.reduce((m, r) => m.set(r.produto, (m.get(r.produto) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
+    const filtrado = S.onda !== null || S.prod;
+    e.replaceChildren(
+      grp('Ordenar por', ...ORD.map(o => btn(o[1], S.ordem === o[0], () => { S.ordem = o[0]; redraw(); }, 'px-bdr-btn'))),
+      grp('Visão', btn('Cards', S.view === 'cards', () => { S.view = 'cards'; redraw(); }, 'px-bdr-btn'), btn('Tabela', S.view === 'tabela', () => { S.view = 'tabela'; redraw(); }, 'px-bdr-btn')),
+      grp('Produto líder da UF', ...prods.map(([p, n]) => btn(p + ' · ' + n, S.prod === p, () => { S.prod = S.prod === p ? null : p; redraw(); }, 'px-bdr-btn'))),
+      grp('Ações', btn('Limpar filtros', null, () => { S.onda = null; S.prod = null; S.ordem = 'score'; redraw(); }, 'px-bdr-btn' + (filtrado ? ' px-bdr-hot' : '')),
+        btn('Baixar CSV (todas as UFs)', null, () => csv(null), 'px-bdr-btn px-bdr-prim'), btn('CSV só do filtro atual', null, () => csv(visiveis().map(r => r.uf)), 'px-bdr-btn px-bdr-prim'))); });
+
+  // ---------- painel de cidades de uma UF ----------
+  function painel(r, C) { const p = el('div', 'px-bdr-panel'); const cs = C.get(r.uf) || [], sem = cs.find(c => c.cid === SEM_CID), com = cs.filter(c => c.cid !== SEM_CID), tot = cs.reduce((t, c) => t + c.sell, 0);
+    const h = el('div', 'px-bdr-ph'); const tt = el('div'); tt.append(el('b', null, r.uf + ' · ' + ondaTxt(r.onda) + ' · score ' + f1(r.score)), el('span', 'sub', r.leitura));
+    const ac = el('div', 'px-bdr-btns'); ac.append(btn('Baixar CSV de ' + r.uf, null, () => csv([r.uf]), 'px-bdr-btn px-bdr-prim'), btn('Fechar ×', null, () => window.PX_BDR.toggle(r.uf), 'px-bdr-btn')); h.append(tt, ac); p.appendChild(h);
+    if (!com.length) { p.appendChild(el('p', 'note', 'Sem pedidos com cidade informada nesta UF para o período.')); return p; }
+    const sel = CID.get(r.uf) && com.find(c => c.cid === CID.get(r.uf)) ? CID.get(r.uf) : com[0].cid;
+    p.appendChild(el('p', 'note', 'Cidades pelos pedidos (sell-in). As ' + P.int(r.opsq) + ' OPs e os ' + P.int(r.leads) + ' leads da UF não têm cidade na base. Clique numa cidade para ver os clientes.'));
+    const chips = el('div', 'px-bdr-cids'); com.slice(0, 15).forEach((c, i) => { const b = el('button', 'px-bdr-cid'); b.type = 'button'; b.setAttribute('aria-pressed', c.cid === sel ? 'true' : 'false');
+      b.append(el('span', 'cn', (i + 1) + '. ' + c.nome), el('span', 'cv', P.short(c.sell) + ' · ' + pc(c.sell, tot)), bar(c.sell, com[0].sell)); b.onclick = () => { CID.set(r.uf, c.cid); dash.draw('bdr-tab'); }; chips.appendChild(b); });
+    p.appendChild(chips);
+    const c = com.find(x => x.cid === sel); const d = el('div', 'px-bdr-cdet');
+    d.append(el('b', null, c.nome + ' (' + r.uf + ')'), el('span', null, P.int(c.ped) + ' pedidos · ' + P.int(c.clientes) + ' clientes · ' + P.brl(c.sell) + ' · produto líder: ' + c.produto + ' · último pedido ' + P.dt(c.ult)));
+    const ul = el('ul'); c.top.forEach(t => ul.appendChild(el('li', null, t))); d.append(el('span', 'tl', 'Maiores clientes (já compram, bons para buscar empresas semelhantes)'), ul); p.appendChild(d);
+    p.appendChild(el('p', 'note', 'Mostrando ' + Math.min(15, com.length) + ' de ' + com.length + ' cidades' + (sem ? ' · fora do ranking: ' + P.brl(sem.sell) + ' em ' + P.int(sem.ped) + ' pedidos sem cidade/exterior' : '') + '. O CSV traz todas.'));
+    return p; }
+
+  // ---------- cards de UF ----------
+  function tile(r, mx) { const b = el('button', 'px-bdr-tile px-bdr-w' + r.onda); b.type = 'button'; const aberto = OPEN.has(r.uf); b.setAttribute('aria-pressed', aberto ? 'true' : 'false'); b.setAttribute('aria-label', r.uf + ', ' + ondaTxt(r.onda) + ', score ' + f1(r.score) + '. Abrir cidades');
+    const top = el('span', 'tt'); top.append(el('span', 'rk', '#' + r.rank), el('span', 'wv', ondaTxt(r.onda)));
+    const mid = el('span', 'tm'); const nm = el('span', 'tn'); nm.append(el('span', 'uf', r.uf), el('span', 'pr', r.produto)); mid.append(ring(r.score, r.onda), nm);
+    const m = (lab, val, v, mxv) => { const d = el('span', 'tr'); d.append(el('span', 'tl', lab), el('span', 'tv', val), bar(v, mxv)); return d; };
+    b.append(top, mid,
+      m('Sell-in', P.short(r.sellin), r.sellin, mx.sell), m('Pipeline', P.short(r.pipeline), r.pipeline, mx.pipe),
+      m('Taxa de ganho', (r.fech ? P.pct(r.ganhas / r.fech) : '—') + ' · ' + P.int(r.ganhas) + '/' + P.int(r.fech), r.fech ? r.ganhas / r.fech : 0, 1),
+      m('Leads convertidos', P.int(r.conv) + '/' + P.int(r.leads), r.conv, mx.conv),
+      el('span', 'tf', aberto ? 'Fechar cidades ▴' : 'Ver cidades ▾'));
+    b.onclick = () => window.PX_BDR.toggle(r.uf); return b; }
+  function tilt(host) { if (host._tilt) return; host._tilt = true; const ok = !matchMedia('(prefers-reduced-motion: reduce)').matches; if (!ok) return;
+    host.addEventListener('pointermove', ev => { const t = ev.target.closest && ev.target.closest('.px-bdr-tile'); if (!t) return; const b = t.getBoundingClientRect(); const x = (ev.clientX - b.left) / b.width - .5, y = (ev.clientY - b.top) / b.height - .5; t.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg'); t.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg'); });
+    host.addEventListener('pointerout', ev => { const t = ev.target.closest && ev.target.closest('.px-bdr-tile'); if (t) { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); } }); }
+
+  // ---------- tabela (visão alternativa) ----------
+  function tabela(V, C) { const t = el('table', 'px-table'), hd = el('tr'); [['#', 'Posição no score'], ['UF', ''], ['Onda', ''], ['Score', 'Média ponderada dos indicadores em relação à UF líder (0 a 100)'], ['OPs', 'Todas as fases no período'], ['Ganhas / fechadas', 'Taxa de ganho = ganhas ÷ (ganhas + perdidas)'], ['Sell-in', 'OPs em Fechado Ganho'], ['Pipeline', 'OPs abertas'], ['Ponderado', 'Pipeline × probabilidade'], ['Leads (conv.)', 'Leads criados e convertidos'], ['Produto', 'Família líder em valor nos pedidos'], ['Leitura (recomendação)', '']].forEach(([x, tt]) => { const h = el('th', null, x); if (tt) h.title = tt; hd.appendChild(h); });
+    const th = el('thead'); th.appendChild(hd); t.appendChild(th); const tb = el('tbody');
+    V.forEach(r => { const aberto = OPEN.has(r.uf); const tr = el('tr'); const c0 = el('td'); const b = btn(aberto ? '−' : '+', null, ev => { ev.stopPropagation(); window.PX_BDR.toggle(r.uf); }, 'px-ldbtn');
+      b.setAttribute('aria-expanded', aberto ? 'true' : 'false'); b.setAttribute('aria-label', (aberto ? 'Recolher' : 'Expandir') + ' cidades de ' + r.uf); c0.append(b, document.createTextNode(String(r.rank))); tr.appendChild(c0);
+      [r.uf, ondaTxt(r.onda), f1(r.score), P.int(r.opsq), P.int(r.ganhas) + ' / ' + P.int(r.fech) + ' (' + pc(r.ganhas, r.fech) + ')', P.short(r.sellin), P.short(r.pipeline), P.short(r.ponderado), P.int(r.leads) + ' (' + P.int(r.conv) + ')', r.produto, r.leitura]
+        .forEach((v, i) => { const td = el('td', i === 10 ? 'px-bdr-lei' : null, String(v)); if (i === 1) td.className = 'px-bdr-wt px-bdr-w' + r.onda; tr.appendChild(td); });
+      tb.appendChild(tr); if (aberto) { const d = el('tr', 'px-ldet'), td = el('td'); td.colSpan = 12; td.appendChild(painel(r, C)); d.appendChild(td); tb.appendChild(d); } });
+    t.appendChild(tb); const w = el('div', 'px-tablewrap'); w.appendChild(t); return w; }
+
+  dash.draw('bdr-tab', e => { const R = rows(), C = cidMap(); if (!R.length) { e.replaceChildren(el('div', 'px-msg', 'Sem dados para esta seleção.')); return; }
+    const V = visiveis(); const k = ORD.find(o => o[0] === S.ordem) || ORD[0];
+    const info = el('p', 'note px-bdr-info', 'Mostrando ' + V.length + ' de ' + R.length + ' UFs' + (S.onda !== null ? ' · ' + ondaTxt(S.onda) : '') + (S.prod ? ' · produto líder ' + S.prod : '') + ' · ordenado por ' + k[1].toLowerCase() + '. O número no card (#) é a posição no score.');
+    if (!V.length) { e.replaceChildren(info, el('div', 'px-msg', 'Nenhuma UF com esses filtros. Use "Limpar filtros".')); return; }
+    if (S.view === 'tabela') { e.replaceChildren(info, tabela(V, C)); return; }
+    const mx = {sell: Math.max(1, ...R.map(r => r.sellin)), pipe: Math.max(1, ...R.map(r => r.pipeline)), conv: Math.max(1, ...R.map(r => r.conv))};
+    const grid = el('div', 'px-bdr-grid'); V.forEach(r => grid.appendChild(tile(r, mx))); tilt(grid);
+    const open = V.filter(r => OPEN.has(r.uf)); const pan = el('div', 'px-bdr-panels'); open.forEach(r => pan.appendChild(painel(r, C)));
+    e.replaceChildren(info, grid, pan); });
+
+  dash.draw('bdr-score', e => { e.textContent = 'Score = ' + [['OPs', PESO.ops], ['OPs ganhas', PESO.gan], ['sell-in', PESO.sell], ['pipeline aberto', PESO.pipe], ['taxa de ganho', PESO.win], ['leads convertidos', PESO.lead]].map(([n, v]) => n + ' ' + Math.round(v * 100) + '%').join(' · ') +
+    '. Cada indicador é medido contra a UF líder naquele indicador. A taxa de ganho é suavizada com a média geral (peso de ' + K_WIN + ' OPs) para que UF com 3 OPs fechadas não pareça 100%. As ondas seguem o ranking: 1º ao 5º, 6º ao 8º, 9º ao 12º; as demais ficam em monitoramento.'; });
+})();
+</script>
 <script>dash._drawAll();</script>
 
 
